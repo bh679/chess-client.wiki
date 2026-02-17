@@ -8,6 +8,7 @@
 - [ ] [[Roadmap Agent]] — AI system to manage, prioritize, and orchestrate feature implementation
 - [ ] [[Feature Agent]] — AI agent that implements approved features in dev branches via Claude Code CLI
 - [ ] [[Issue-Triggered Claude CLI]] — GitHub Action triggers Claude CLI on new issues to auto-implement in a dev branch
+- [[Dev Agent Prompts]] — standard rules for all dev agents: versioning (V.MM.PPPP), commit messages, README updates
 
 ## Core Gameplay
 - [ ] [[Local-First Game Persistence]] — save to localStorage first, sync to server in background
