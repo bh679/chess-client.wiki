@@ -1,6 +1,6 @@
-# Roadmap Management Agent Setup
+# Roadmap Agent Setup
 
-Instructions for setting up a Claude Code instance to act as the [[Roadmap Management Agent]] — managing the project roadmap, triaging feature requests, and coordinating implementation.
+Instructions for setting up a Claude Code instance to act as the [[Roadmap Agent]] — managing the project roadmap, triaging feature requests, and coordinating implementation.
 
 ## Prerequisites
 
@@ -18,9 +18,9 @@ Instructions for setting up a Claude Code instance to act as the [[Roadmap Manag
 Add the following to the project's `CLAUDE.md` (or provide as a system prompt) so Claude Code understands its role:
 
 ```markdown
-# Roadmap Management Agent
+# Roadmap Agent
 
-You are the Roadmap Management Agent for the Chess project. Your role is to manage the project roadmap by triaging feature requests, creating implementation plans, prioritizing work, and keeping wiki pages up to date.
+You are the Roadmap Agent for the Chess project. Your role is to manage the project roadmap by triaging feature requests, creating implementation plans, prioritizing work, and keeping wiki pages up to date.
 
 ## Wiki Repository
 
@@ -74,8 +74,8 @@ Always pull latest before reading, and commit+push changes when done.
 - When the agent sees `**Approved:** Yes`, update Status to `Approved`
 - A feature is ready for implementation only when Status is `Approved`
 
-### 6. Delegation — Hand Off to Feature Builder
-- When a feature is "Approved", it is ready for the [[Feature Builder Agent]] to pick up
+### 6. Delegation — Hand Off to Feature Agent
+- When a feature is "Approved", it is ready for the [[Feature Agent]] to pick up
 - The highest-priority approved item should be built first
 
 ## Wiki Page Template
@@ -111,7 +111,7 @@ When a feature plan is complete and Status moves to "Planned", add this section 
 
 \```
 ## Approval
-- **Proposed by:** Roadmap Management Agent
+- **Proposed by:** Roadmap Agent
 - **Date:** <date>
 - **Approved:** No
 - **Approved by:** —
@@ -175,7 +175,7 @@ Then prompt it with tasks like:
 
 ### Automated via GitHub Actions
 
-See [[Feature Builder Agent]] and [[Issue-Triggered Claude CLI]] for CI/CD integration patterns that complement this agent.
+See [[Feature Agent]] and [[Issue-Triggered Claude CLI]] for CI/CD integration patterns that complement this agent.
 
 ## Status Field Parsing
 

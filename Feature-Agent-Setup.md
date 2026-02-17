@@ -1,10 +1,10 @@
-# Feature Builder Agent — Implementation Plan
+# Feature Agent — Implementation Plan
 
-How to implement and run the [[Feature Builder Agent]] — a Claude Code agent that builds approved features one at a time, deploys them to dev sites, and submits them for user testing.
+How to implement and run the [[Feature Agent]] — a Claude Code agent that builds approved features one at a time, deploys them to dev sites, and submits them for user testing.
 
 ## Overview
 
-The Feature Builder Agent is a Claude Code CLI session that runs **on the deployment server** (`brennan.games`). This simplifies deployment — the agent builds locally on the server and copies files directly to the web root, with no SSH or remote deploy needed.
+The Feature Agent is a Claude Code CLI session that runs **on the deployment server** (`brennan.games`). This simplifies deployment — the agent builds locally on the server and copies files directly to the web root, with no SSH or remote deploy needed.
 
 It runs as a **single sequential process** — one feature at a time, no idle waiting.
 
@@ -63,9 +63,9 @@ Each feature gets its own subdirectory:
 Create a `CLAUDE.md` in the Chess project root with the agent's role and instructions:
 
 ```markdown
-# Feature Builder Agent
+# Feature Agent
 
-You are the Feature Builder Agent for the Chess project. You implement approved features from the roadmap one at a time. You are running directly on the deployment server (brennan.games).
+You are the Feature Agent for the Chess project. You implement approved features from the roadmap one at a time. You are running directly on the deployment server (brennan.games).
 
 ## Repositories
 
@@ -185,7 +185,7 @@ claude
 ```
 
 Then prompt:
-> "You are the Feature Builder Agent. Scan the wiki for the next approved feature with all dependencies met. Build it, deploy to the dev site, and submit for testing. Then check for the next feature."
+> "You are the Feature Agent. Scan the wiki for the next approved feature with all dependencies met. Build it, deploy to the dev site, and submit for testing. Then check for the next feature."
 
 #### Cron / Scheduled Mode (Future)
 
@@ -193,7 +193,7 @@ Once the workflow is proven, trigger via cron or a webhook:
 
 ```bash
 # Run feature builder every 6 hours (if features are available)
-0 */6 * * * cd /home/<user>/projects/Chess && ./wiki-scanner.sh ./Wiki | grep -q "Approved" && claude --prompt "You are the Feature Builder Agent. Build the next approved feature."
+0 */6 * * * cd /home/<user>/projects/Chess && ./wiki-scanner.sh ./Wiki | grep -q "Approved" && claude --prompt "You are the Feature Agent. Build the next approved feature."
 ```
 
 ### Step 6: Status Flow
@@ -203,8 +203,8 @@ Once the workflow is proven, trigger via cron or a webhook:
 | `Idea` | Anyone | Feature suggested |
 | `Planned` | Roadmap Agent | Plan written, `Approved: No` |
 | `Approved` | User | User sets `Approved: Yes` |
-| `In Development` | Feature Builder | Agent is actively coding on the server |
-| `Testing` | Feature Builder | Code deployed to `brennan.games/chess/dev/<slug>/`, awaiting user testing |
+| `In Development` | Feature Agent | Agent is actively coding on the server |
+| `Testing` | Feature Agent | Code deployed to `brennan.games/chess/dev/<slug>/`, awaiting user testing |
 | `Done` | User | User tested, approved, and merged to main |
 
 ### Step 7: User Testing & Merge Flow
@@ -218,17 +218,17 @@ When a feature is in `Testing` status:
    - Updates the wiki page to `**Status:** Done`
    - Deploys main to the production site
    - Cleans up: `rm -rf /var/www/chess/dev/<feature-slug>`
-   - The Feature Builder can now pick up features that depended on this one
+   - The Feature Agent can now pick up features that depended on this one
 4. If changes needed:
    - Comments on the PR with feedback
    - Sets the wiki page back to `**Status:** In Development`
-   - The Feature Builder picks it back up on its next run
+   - The Feature Agent picks it back up on its next run
 
 ## Considerations
 
 - **Cost management** — set token/time limits on Claude CLI runs. A single feature should not exceed a reasonable budget.
 - **Scope limits** — some features are too large for a single session. The wiki plan should break them into smaller pieces.
 - **Rollback** — if a feature breaks, clean up the dev site: `rm -rf /var/www/chess/dev/<feature-slug>`
-- **Concurrent runs** — only one Feature Builder should run at a time to avoid conflicts. Use a lock file if running via cron.
+- **Concurrent runs** — only one Feature Agent should run at a time to avoid conflicts. Use a lock file if running via cron.
 - **Branch cleanup** — after merge, delete the dev branch and the dev site directory.
 - **Server resources** — Claude Code CLI needs Node.js and sufficient memory. Monitor server load during builds.

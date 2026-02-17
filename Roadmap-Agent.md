@@ -1,10 +1,10 @@
 **Status:** Idea | **Priority:** High
 
-_Previously "AI Roadmap Manager"_
+_Full name: Roadmap Management Agent. Previously "AI Roadmap Manager"._
 
 An AI instance and system that manages building and prioritizing the roadmap — orchestrating the full lifecycle from feature suggestion to implementation.
 
-**Setup:** [[Roadmap Management Agent Setup]]
+**Setup:** [[Roadmap Agent Setup]]
 
 ## Workflow
 1. **User suggests a feature** — via GitHub Issue, wiki page, or chat
@@ -12,20 +12,20 @@ An AI instance and system that manages building and prioritizing the roadmap —
 3. **Agent submits for approval** — sets `Approved: No` on the metadata line, adds an `## Approval` section with checkboxes
 4. **User approves the plan** — reviews the page, checks the boxes, changes `Approved: No` → `Approved: Yes`
 5. **Agent detects approval** — sees `Approved: Yes`, updates Status to `Approved`, prioritizes among other approved items
-6. **[[Feature Builder Agent]] picks it up** — builds the feature on `dev/<feature-slug>` branch, deploys to dev site for testing
-7. **Feature Builder opens a PR** — `dev/<feature-slug>` → `main`, links to wiki page and dev site URL
+6. **[[Feature Agent]] picks it up** — builds the feature on `dev/<feature-slug>` branch, deploys to dev site for testing
+7. **Feature Agent opens a PR** — `dev/<feature-slug>` → `main`, links to wiki page and dev site URL
 8. **User tests and merges** — reviews the dev site, merges the PR into main if satisfied
 
 ## Responsibilities
 - **Intake** — monitor for new feature suggestions (issues, wiki edits)
 - **Planning** — generate implementation plans for new suggestions
 - **Prioritization** — rank approved items by priority, dependencies, and effort
-- **Delegation** — hand off prioritized work to [[Feature Builder Agent]] and [[Issue-Triggered Claude CLI]]
+- **Delegation** — hand off prioritized work to [[Feature Agent]] and [[Issue-Triggered Claude CLI]]
 - **Approval checking** — check for `Approved: Yes` before delegating any feature for implementation
 - **Tracking** — update wiki page statuses as work progresses (Idea → Planned → Approved → In Progress → Done)
 
-## How It Differs from Feature Builder Agent
-| | Roadmap Management Agent | Feature Builder Agent |
+## How It Differs from Feature Agent
+| | Roadmap Agent | Feature Agent |
 |---|---|---|
 | **Role** | Strategist — decides *what* to build and *when* | Builder — *implements* the feature |
 | **Trigger** | Monitors roadmap continuously | Triggered per-feature by the manager |
@@ -36,11 +36,11 @@ An AI instance and system that manages building and prioritizing the roadmap —
   1. Reads wiki pages for status/priority metadata
   2. Builds a dependency graph from `[[wiki links]]`
   3. Scores items by priority + dependency readiness
-  4. Triggers [[Feature Builder Agent]] for the top item
+  4. Triggers [[Feature Agent]] for the top item
   5. Updates wiki page status fields as work progresses
 
 ## Dependencies
-- [[Feature Builder Agent]] — the execution layer
+- [[Feature Agent]] — the execution layer
 - [[Issue-Triggered Claude CLI]] — alternative trigger path
 - Structured wiki pages with parseable Status/Priority fields
 

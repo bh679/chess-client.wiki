@@ -106,7 +106,7 @@ A lightweight viewer similar to `ReplayViewer` but designed for live games:
 - None required to start — spectating can work with AI games initially, multiplayer enhances it later
 
 ## Approval
-- **Proposed by:** Roadmap Management Agent
+- **Proposed by:** Roadmap Agent
 - **Date:** 2026-02-17
 - **Approved:** No
 - **Approved by:** —

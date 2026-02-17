@@ -22,7 +22,7 @@ Set up GitHub Actions so that creating a new issue automatically triggers a Clau
 - **Cost management:** Set token/time limits on Claude CLI runs
 - **Review process:** Auto-PRs still need human review before merge
 - **Scope limits:** Some issues are too large for a single CLI session
-- Could integrate with [[Roadmap Management Agent]] for prioritized work
+- Could integrate with [[Roadmap Agent]] for prioritized work
 
 ## Files Likely Affected
 - `.github/workflows/issue-claude.yml` — new workflow

@@ -1,10 +1,10 @@
 **Status:** Idea | **Priority:** High
 
-_Previously "Roadmap Automation"_
+_Full name: Feature Builder Agent. Previously "Roadmap Automation"._
 
 A Claude Code agent that runs **on the deployment server** (`brennan.games`) and takes approved features from the roadmap, implementing them one at a time — creating dev branches, building the feature, deploying to a live dev site, and submitting for user testing.
 
-**Setup & Implementation Plan:** [[Feature Builder Agent Setup]]
+**Setup & Implementation Plan:** [[Feature Agent Setup]]
 
 ## Workflow
 
@@ -44,9 +44,9 @@ The agent runs directly on `brennan.games`, so deployment is a local file copy �
 - Built and copied locally on the server to `/var/www/chess/dev/<feature-slug>/`
 - Allows the user to test the feature in isolation before merging
 
-## How It Differs from Roadmap Management Agent
+## How It Differs from Roadmap Agent
 
-| | Feature Builder Agent | Roadmap Management Agent |
+| | Feature Agent | Roadmap Agent |
 |---|---|---|
 | **Role** | Builder — *implements* the feature | Strategist — decides *what* to build and *when* |
 | **Trigger** | Runs when approved features are available | Monitors roadmap continuously |
@@ -54,7 +54,7 @@ The agent runs directly on `brennan.games`, so deployment is a local file copy �
 | **Scope** | One feature at a time | All features across the roadmap |
 
 ## Dependencies
-- [[Roadmap Management Agent]] — provides approved, prioritized features
+- [[Roadmap Agent]] — provides approved, prioritized features
 - Wiki pages with structured Status/Priority/Approved fields
 - Claude Code CLI installed on `brennan.games`
 - Write access to `/var/www/chess/dev/` on the server

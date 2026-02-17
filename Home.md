@@ -5,8 +5,8 @@
 > Only features with `Approved: Yes` can be picked up for implementation.
 
 ## Automation & Agents
-- [ ] [[Roadmap Management Agent]] — AI system to manage, prioritize, and orchestrate feature implementation
-- [ ] [[Feature Builder Agent]] — AI agent that implements approved features in dev branches via Claude Code CLI
+- [ ] [[Roadmap Agent]] — AI system to manage, prioritize, and orchestrate feature implementation
+- [ ] [[Feature Agent]] — AI agent that implements approved features in dev branches via Claude Code CLI
 - [ ] [[Issue-Triggered Claude CLI]] — GitHub Action triggers Claude CLI on new issues to auto-implement in a dev branch
 
 ## Core Gameplay
