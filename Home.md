@@ -1,24 +1,27 @@
 # Chess — Roadmap
 
-## Up Next
+## Core Gameplay
 - [ ] [[Local-First Game Persistence]] — save to localStorage first, sync to server in background
-- [ ] [[Live Spectating]] — "Live" tab in game browser, watch games in real-time
-- [ ] [[Online Multiplayer]] — real-time online play between two human players via WebSockets
 - [ ] [[User Account System]] — persistent player identity, stats, and game history
+- [ ] [[Premoves]] — queue moves before your turn
+
+## Multiplayer & Social
+- [ ] [[Online Multiplayer]] — real-time online play between two human players via WebSockets
+- [ ] [[Live Spectating]] — "Live" tab in game browser, watch games in real-time
+- [ ] [[Chess Meets Omegle]] — video-call-enabled chess with random matchmaking
+
+## Analysis & UX
 - [ ] [[Evaluation Bar]] — live favor score bar like chess.com
 - [ ] [[Post-Game Summary]] — classify moves as brilliant/great/best/book/good/inaccuracy/mistake/blunder
 - [ ] [[Analysis and Review]] — post-game analysis tools
 - [ ] [[Arrow Tools]] — draw arrows and highlight squares on the board
-- [ ] [[Premoves]] — queue moves before your turn
 
-## AI
+## AI Engines
 - [ ] [[AI Engine Selection]] — add engine selector with Torch 4 support
 - [ ] [[Stockfish Version Display]] — show engine name/version in AI selection
 
-## Automation
+## Automation & Agents
+- [ ] [[Roadmap Management Agent]] — AI system to manage, prioritize, and orchestrate feature implementation
 - [ ] [[Feature Builder Agent]] — AI agent that implements approved features in dev branches via Claude Code CLI
 - [ ] [[Issue-Triggered Claude CLI]] — GitHub Action triggers Claude CLI on new issues to auto-implement in a dev branch
-- [ ] [[Roadmap Management Agent]] — AI system to manage, prioritize, and orchestrate feature implementation
 
-## Out There Ideas
-- [ ] [[Chess Meets Omegle]] — video-call-enabled chess with random matchmaking
