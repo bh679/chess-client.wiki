@@ -4,6 +4,11 @@
 > **Idea** → **Planned** (plan written, `Approved: No`) → **Approved** (user sets `Approved: Yes`) → **In Progress** → **Done**
 > Only features with `Approved: Yes` can be picked up for implementation.
 
+## Automation & Agents
+- [ ] [[Roadmap Management Agent]] — AI system to manage, prioritize, and orchestrate feature implementation
+- [ ] [[Feature Builder Agent]] — AI agent that implements approved features in dev branches via Claude Code CLI
+- [ ] [[Issue-Triggered Claude CLI]] — GitHub Action triggers Claude CLI on new issues to auto-implement in a dev branch
+
 ## Core Gameplay
 - [ ] [[Local-First Game Persistence]] — save to localStorage first, sync to server in background
 - [ ] [[User Account System]] — persistent player identity, stats, and game history
@@ -23,9 +28,3 @@
 ## AI Engines
 - [ ] [[AI Engine Selection]] — add engine selector with Torch 4 support
 - [ ] [[Stockfish Version Display]] — show engine name/version in AI selection
-
-## Automation & Agents
-- [ ] [[Roadmap Management Agent]] — AI system to manage, prioritize, and orchestrate feature implementation
-- [ ] [[Feature Builder Agent]] — AI agent that implements approved features in dev branches via Claude Code CLI
-- [ ] [[Issue-Triggered Claude CLI]] — GitHub Action triggers Claude CLI on new issues to auto-implement in a dev branch
-
