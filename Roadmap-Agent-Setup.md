@@ -59,32 +59,11 @@ gh project item-list 1 --owner bh679 --format json
 
 ### Scoring
 
-The **Score** field is auto-calculated by a GitHub Action. It ranks features by surfacing high-impact, low-effort items.
+See **[[Scoring]]** for the full formula, point values, status bonus table, and how the GitHub Action works.
 
-**Formula:** `Score = (Priority × 2) + Time Estimate + Complexity + Status Bonus`
+**Quick reference:** `Score = (Priority × 2) + Time Estimate + Complexity + Status Bonus`. Done = 0. Range 0–24.
 
-Items with Status **Done** get **Score = 0** (they no longer need to be prioritized).
-
-| Priority | Points | | Time Estimate | Points | | Complexity | Points |
-|---|---|---|---|---|---|---|---|
-| High | 5 ×2 = **10** | | 1-2 hours | **5** | | Trivial | **5** |
-| Medium | 3 ×2 = **6** | | 3-5 hours | **4** | | Easy | **4** |
-| Low | 1 ×2 = **2** | | 1 day | **3** | | Medium | **3** |
-| | | | 2-3 days | **2** | | Hard | **2** |
-| | | | 1 week+ | **1** | | Complex | **1** |
-
-| Status | Bonus |
-|---|---|
-| Idea | +0 |
-| Planned | +1 |
-| Approved | +2 |
-| In Development | +3 |
-| Testing | +4 |
-| Done | Score = 0 |
-
-**Range:** 0 (Done) or 4–24 (active items)
-
-**How it updates:** The Score is recalculated by the `update-scores.yml` GitHub Action. Trigger it after changing any item's Priority, Time Estimate, Complexity, or Status:
+Trigger recalculation after changing any item's fields:
 ```bash
 gh workflow run update-scores.yml --repo bh679/Chess
 ```
@@ -128,7 +107,7 @@ gh workflow run update-scores.yml --repo bh679/Chess
   1. Update the first line to: `**Status:** Planned | **Priority:** <priority> | **Approved:** No`
   2. Add an `## Approval` section at the bottom of the page (see Approval Template below)
   3. Refine the estimation (Time Estimate, Complexity, Dependencies) based on the detailed plan
-  4. **Assign the user** to the project item so they know it needs approval
+  4. Assign the user to the project item so they know it needs approval (see Assignee Workflow under Delegation)
   5. Trigger score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
 
 ### 3. Estimation — Set Time, Complexity & Dependencies
@@ -160,7 +139,7 @@ gh workflow run update-scores.yml --repo bh679/Chess
 - ONLY the user can set Approved to Yes — the agent must NEVER do this (in wiki or project board)
 - When the agent sees `**Approved:** Yes`:
   1. Update Status to `Approved` in both the wiki page and the GitHub Project item
-  2. **Remove the user as assignee** (approval is complete)
+  2. Remove the user as assignee (see Assignee Workflow under Delegation)
   3. Trigger score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
 - A feature is ready for implementation only when Status is `Approved`
 
@@ -183,6 +162,12 @@ This is important because GitHub Issues can trigger Claude Code Action (`@claude
 - When a feature is "Approved" and has a GitHub Issue, it is ready for the [[Dev Agent]] to pick up
 - The Dev Agent is powered by Claude Code GitHub Action (`claude-code-action`) — it triggers automatically when an issue is assigned to `claude[bot]` or `@claude` is mentioned
 - The highest-priority approved item should be built first
+
+#### Assignee Workflow
+Project items are assigned to the user **only** when action is needed from them:
+- **Assign the user** when a plan is complete and Status moves to `Planned` — this signals that the feature is awaiting their approval
+- **Remove the user as assignee** once they have approved the plan (`Approved: Yes`) — approval is complete and the item moves to implementation
+- The agent must never leave the user assigned after approval is granted
 
 ## Wiki Page Template
 

@@ -39,7 +39,7 @@ Generate implementation plans for each feature. The plan is written directly int
 When the plan is complete, the agent:
 1. Sets the wiki page status to `Planned` and adds an `## Approval` section
 2. Refines the **estimation** (Time Estimate, Complexity, Dependencies) based on the detailed plan
-3. **Assigns the user** to the project item so they know it needs approval
+3. Assigns the user to the project item so they know it needs approval (see [[#Delegation|Assignee Workflow]])
 4. The plan then **waits for user approval** — the agent must not proceed until the user sets `Approved: Yes`
 
 ### Estimation
@@ -48,7 +48,7 @@ For each feature on the project board, set:
 - **Complexity** — Trivial / Easy / Medium / Hard / Complex
 - **Dependencies** — which other features must be done first
 
-The **Score** field is auto-calculated by a GitHub Action: `Score = (Priority × 2) + Time + Complexity + Status Bonus`. Items with Status "Done" get Score = 0. See [[Roadmap Agent Setup#Scoring]] for the full formula.
+The **Score** field is auto-calculated by a GitHub Action: `Score = (Priority × 2) + Time + Complexity + Status Bonus`. Items with Status "Done" get Score = 0. See [[Scoring]] for the full formula.
 
 ### Prioritization
 Rank items by **Score** (highest first). Use dependencies as a secondary filter — a high-score item can't be built if its dependencies aren't done. Keep the [[Roadmap]] page ordered with highest-score items first in each section.
@@ -56,7 +56,7 @@ Rank items by **Score** (highest first). Use dependencies as a secondary filter 
 ### Approval Checking
 Before any feature can be built, verify that `Approved: Yes` is set on the wiki page's first line. Only the **user** can set this — the agent must never approve plans. When the agent detects approval:
 1. Update Status to `Approved` in both the wiki and the project board
-2. **Remove the user as assignee** (approval is complete)
+2. Remove the user as assignee (see [[#Delegation|Assignee Workflow]])
 
 ### Delegation
 Hand off approved features to the [[Dev Agent]] for implementation:
@@ -66,6 +66,13 @@ Hand off approved features to the [[Dev Agent]] for implementation:
 4. The Dev Agent (powered by `claude-code-action`) picks up the issue automatically
 
 The highest-score approved item with all dependencies met should be delegated first.
+
+#### Assignee Workflow
+Project items are assigned to the user **only** when action is needed from them:
+- **Assign the user** when a plan is complete and Status moves to `Planned` — this signals that the feature is awaiting their approval
+- **Remove the user as assignee** once they have approved the plan (`Approved: Yes`) — approval is complete and the item moves to implementation
+
+The agent must never leave the user assigned after approval is granted. This keeps the user's assignment list clean and actionable.
 
 ### Tracking
 Update wiki page statuses as work progresses through the lifecycle:
