@@ -39,6 +39,9 @@ An AI instance and system that manages building and prioritizing the roadmap —
   4. Triggers [[Feature Agent]] for the top item
   5. Updates wiki page status fields as work progresses
 
+## Known Issues
+- **Approval tracking isn't smooth** — the current wiki-based approval system (editing `Approved: No` → `Approved: Yes` in markdown) is clunky. Consider migrating to GitHub Projects custom fields or GitHub Issue labels for structured approval workflows.
+
 ## Dependencies
 - [[Feature Agent]] — the execution layer
 - [[Issue-Triggered Claude CLI]] — alternative trigger path

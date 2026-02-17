@@ -53,6 +53,9 @@ The agent runs directly on `brennan.games`, so deployment is a local file copy �
 | **Output** | Code changes, dev deployments, PRs | Prioritized queue, updated statuses |
 | **Scope** | One feature at a time | All features across the roadmap |
 
+## Known Issues
+- **Building on live server may crash the site** — even when working on a separate dev branch and the client app isn't live in the dev folder, build processes (e.g. `npm run build`, file copies) can affect the live server. Needs a sandboxed build environment or a separate build server.
+
 ## Dependencies
 - [[Roadmap Agent]] — provides approved, prioritized features
 - Wiki pages with structured Status/Priority/Approved fields
