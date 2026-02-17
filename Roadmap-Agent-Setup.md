@@ -128,7 +128,7 @@ This is important because GitHub Issues can trigger Claude Code Action (`@claude
 
 ### 7. Delegation — Hand Off to Dev Agent
 - When a feature is "Approved" and has a GitHub Issue, it is ready for the [[Dev Agent]] to pick up
-- The Dev Agent and Issue-Triggered Claude CLI may be the same agent — both implement features via Claude Code CLI, just triggered differently (scheduled scan vs. GitHub Action on issue events)
+- The Dev Agent is powered by Claude Code GitHub Action (`claude-code-action`) — it triggers automatically when an issue is assigned to `claude[bot]` or `@claude` is mentioned
 - The highest-priority approved item should be built first
 
 ## Wiki Page Template
@@ -240,7 +240,7 @@ Then prompt it with tasks like:
 
 ### Automated via GitHub Actions
 
-See [[Dev Agent]] and [[Issue-Triggered Claude CLI]] for CI/CD integration patterns that complement this agent.
+See [[Dev Agent]] for CI/CD integration patterns that complement this agent.
 
 ## Status Field Parsing
 

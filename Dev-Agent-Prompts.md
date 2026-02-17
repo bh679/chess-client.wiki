@@ -1,6 +1,6 @@
 **Status:** Idea | **Priority:** High
 
-Standard prompts, rules, and conventions that all dev agents (Dev Agent, Issue-Triggered Claude CLI, and any future agents) must follow when working on the Chess project.
+Standard prompts, rules, and conventions that the Dev Agent (and any future agents) must follow when working on the Chess project.
 
 These should be included in the `CLAUDE.md` of every repo, or provided as system instructions.
 

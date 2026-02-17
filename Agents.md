@@ -7,12 +7,7 @@ AI agents that manage and build the Chess project. Each agent has a dedicated pa
 | Agent | Role | Instructions |
 |---|---|---|
 | [[Roadmap Agent]] | Strategist — manages the roadmap, triages features, creates plans, tracks statuses | [[Roadmap Agent Setup]] |
-| [[Dev Agent]] | Builder — implements approved features, deploys to dev sites, opens PRs | [[Dev Agent Setup]] |
-| [[Issue-Triggered Claude CLI]] | Responder — GitHub Action triggers Claude on new issues to auto-implement | [[Issue-Triggered Claude CLI]] _(instructions on main page)_ |
-
-## Shared Rules
-
-- [[Dev Agent Prompts]] — standard rules all agents follow: versioning (V.MM.PPPP), commit message conventions, README updates on feature merges
+| [[Dev Agent]] | Builder — implements approved features via Claude Code GitHub Action, triggered by issues, opens PRs | [[Dev Agent Setup]] |
 
 ## How They Work Together
 
@@ -23,9 +18,11 @@ User suggests feature
         ↓
   User approves the plan (Approved: Yes)
         ↓
-  Dev Agent picks it up, builds it, deploys to dev site
+  Roadmap Agent converts to GitHub Issue
         ↓
-  Dev Agent opens PR(s), user tests and merges
+  Dev Agent (claude-code-action) picks it up, implements it, opens PR
+        ↓
+  User reviews PR, tests, and merges
 ```
 
 ## Repos

@@ -21,7 +21,7 @@ An AI instance and system that manages building and prioritizing the roadmap —
 - **Planning** — generate implementation plans for new suggestions, including which repos are affected (`bh679/Chess`, `bh679/chess-api`, or both)
 - **Repo scoping** — every feature plan must include a `## Repos Affected` section so the Dev Agent knows which repos to branch and deploy
 - **Prioritization** — rank approved items by priority, dependencies, and effort
-- **Delegation** — hand off prioritized work to [[Dev Agent]] and [[Issue-Triggered Claude CLI]]
+- **Delegation** — hand off prioritized work to the [[Dev Agent]]
 - **Approval checking** — check for `Approved: Yes` before delegating any feature for implementation
 - **Tracking** — update wiki page statuses as work progresses (Idea → Planned → Approved → In Progress → Done)
 
@@ -44,8 +44,7 @@ An AI instance and system that manages building and prioritizing the roadmap —
 - **Approval tracking isn't smooth** — the current wiki-based approval system (editing `Approved: No` → `Approved: Yes` in markdown) is clunky. Consider migrating to GitHub Projects custom fields or GitHub Issue labels for structured approval workflows.
 
 ## Dependencies
-- [[Dev Agent]] — the execution layer
-- [[Issue-Triggered Claude CLI]] — alternative trigger path
+- [[Dev Agent]] — the execution layer (via Claude Code GitHub Action on issues)
 - Structured wiki pages with parseable Status/Priority fields
 
 ## Files Likely Affected
