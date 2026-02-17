@@ -48,10 +48,10 @@ For each feature on the project board, set:
 - **Complexity** — Trivial / Easy / Medium / Hard / Complex
 - **Dependencies** — which other features must be done first
 
-The **Score** field is auto-calculated by a GitHub Action: `Score = (Priority × 2) + Time + Complexity + Status Bonus`. Items with Status "Done" get Score = 0. See [[Scoring]] for the full formula.
+The **Score** field is auto-calculated by a GitHub Action: `Score = (Priority × 2) + Time + Complexity + Status Bonus + Dependency Bonus`. Items with Status "Done" get Score = 0. See [[Scoring]] for the full formula.
 
 ### Prioritization
-Rank items by **Score** (highest first). Use dependencies as a secondary filter — a high-score item can't be built if its dependencies aren't done. Keep the [[Roadmap]] page ordered with highest-score items first in each section.
+Rank items by **Score** (highest first). Dependencies are factored into the Score via the dependency bonus, but still check that an item's dependencies are actually done before building it. Keep the [[Roadmap]] page ordered with highest-score items first in each section.
 
 ### Approval Checking
 Before any feature can be built, verify that `Approved: Yes` is set on the wiki page's first line. Only the **user** can set this — the agent must never approve plans. When the agent detects approval:

@@ -41,7 +41,7 @@ You manage TWO systems that must stay in sync:
 | Time Estimate | Single select | 1-2 hours, 3-5 hours, 1 day, 2-3 days, 1 week+ |
 | Complexity | Single select | Trivial, Easy, Medium, Hard, Complex |
 | Dependencies | Text | Free-form — list dependency names or link to other roadmap items |
-| Score | Number | Auto-calculated: (Priority×2) + Time + Complexity + Status Bonus. Done=0. Range 0–24. **Do not set manually.** |
+| Score | Number | Auto-calculated: (Priority×2) + Time + Complexity + Status Bonus + Dependency Bonus. Done=0. Range 0+. **Do not set manually.** See [[Scoring]]. |
 
 ### Keeping In Sync
 
@@ -61,7 +61,7 @@ gh project item-list 1 --owner bh679 --format json
 
 See **[[Scoring]]** for the full formula, point values, status bonus table, and how the GitHub Action works.
 
-**Quick reference:** `Score = (Priority × 2) + Time Estimate + Complexity + Status Bonus`. Done = 0. Range 0–24.
+**Quick reference:** `Score = (Priority × 2) + Time Estimate + Complexity + Status Bonus + Dependency Bonus`. Done = 0. Range 0+.
 
 Trigger recalculation after changing any item's fields:
 ```bash

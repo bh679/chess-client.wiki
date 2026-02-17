@@ -1,11 +1,11 @@
 # Scoring
 
-The **Score** field on the GitHub Project board auto-ranks features by surfacing high-impact, low-effort items that are furthest along in the pipeline.
+The **Score** field on the GitHub Project board auto-ranks features by surfacing high-impact, low-effort items that are furthest along in the pipeline and that unlock the most downstream work.
 
 ## Formula
 
 ```
-Score = (Priority × 2) + Time Estimate + Complexity + Status Bonus
+Score = (Priority × 2) + Time Estimate + Complexity + Status Bonus + Dependency Bonus
 ```
 
 Items with Status **Done** get **Score = 0** (they no longer need to be prioritized).
@@ -31,10 +31,31 @@ Items with Status **Done** get **Score = 0** (they no longer need to be prioriti
 | Testing | +4 |
 | Done | Score = 0 |
 
+### Dependency Bonus
+
+The dependency bonus rewards items that are **blocking other work**. If other items list this item in their Dependencies field, the bonus equals the **sum of the base scores** of those dependant items.
+
+- **Base score** = `(Priority × 2) + Time + Complexity + Status Bonus` (the score _without_ the dependency bonus)
+- Only **direct** dependants are counted (not transitive/recursive)
+- Done and skipped items do not contribute to the bonus
+- Items with no dependants get a bonus of **0**
+
+#### Example
+
+Board Analysis has a base score of 13. Three items depend on it:
+- Evaluation Bar (base 6)
+- Post-Game Summary (base 10)
+- Analysis Review (base 13)
+
+Dependency bonus = 6 + 10 + 13 = **29**
+Final score = 13 + 29 = **42**
+
+This makes Board Analysis the top-priority item because completing it unblocks the most downstream value.
+
 ## Range
 
 - **0** — Done items (no longer need prioritization)
-- **4–24** — Active items (higher = build first)
+- **4+** — Active items (higher = build first; no upper cap)
 
 ## How It Works
 
@@ -42,19 +63,17 @@ Items with Status **Done** get **Score = 0** (they no longer need to be prioriti
 - Time Estimate rewards **shorter tasks** — quick wins score higher
 - Complexity rewards **easier tasks** — simpler items are more likely to succeed and ship fast
 - Status Bonus gives a **small boost** to items further along in the pipeline, preventing them from being deprioritized by newer items
+- Dependency Bonus surfaces **bottleneck items** — features that many other features depend on score higher, ensuring they get built first to unlock downstream work
 
-Together, these factors surface items that are high-priority, quick to build, easy to implement, and already in progress.
+Together, these factors surface items that are high-priority, quick to build, easy to implement, already in progress, and unlock the most other work.
 
 ## How It Updates
 
-The Score is recalculated by the `update-scores.yml` GitHub Action (in the `bh679/Chess` repo). The action runs a bash script (`.github/scripts/update-scores.sh`) that:
+The Score is recalculated by the `update-scores.yml` GitHub Action (in the `bh679/Chess` repo). The action runs a bash script (`.github/scripts/update-scores.sh`) in three passes:
 
-1. Fetches all project items via GraphQL
-2. Reads each item's Priority, Time Estimate, Complexity, and Status fields
-3. Maps field values to point values
-4. Calculates the score using the formula
-5. Only updates items whose score has actually changed
-6. Skips items missing any of the three input fields (Priority, Time Estimate, Complexity)
+1. **Pass 1 — Base scores:** Fetches all project items via GraphQL. Reads Priority, Time Estimate, Complexity, Status, and Dependencies fields. Calculates base scores.
+2. **Pass 2 — Dependency bonuses:** For each item, scans all other items to find those whose Dependencies field mentions this item. Sums their base scores as the dependency bonus.
+3. **Pass 3 — Write final scores:** Adds base + dependency bonus. Only updates items whose score has actually changed. Skips items missing any required input fields.
 
 ### Triggers
 
@@ -65,7 +84,7 @@ The action runs automatically on:
 
 ### Triggering Manually
 
-After changing any item's Priority, Time Estimate, Complexity, or Status, trigger a recalculation:
+After changing any item's Priority, Time Estimate, Complexity, Status, or Dependencies, trigger a recalculation:
 
 ```bash
 gh workflow run update-scores.yml --repo bh679/Chess
@@ -81,7 +100,7 @@ gh api repos/bh679/Chess/dispatches -f event_type=recalculate-scores
 - **NEVER set the Score field manually** — it is always overwritten by the GitHub Action
 - **Always trigger score recalculation** after adding or editing project items
 - The [[Roadmap Agent]] uses Score as the **primary ranking signal** when prioritizing the roadmap
-- **Dependencies** act as a secondary filter — a high-score item can't be built if its dependencies aren't done
+- **Dependencies** are now factored directly into the Score via the dependency bonus — items blocking the most work rank highest
 
 ## Token Requirement
 
