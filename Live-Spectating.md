@@ -95,8 +95,8 @@ A lightweight viewer similar to `ReplayViewer` but designed for live games:
 8. Test end-to-end with two browser windows
 
 ## Edge Cases
-- Game ends while user is on the Live tab list → remove from list on next refresh
-- Game ends while spectating → show result, stop polling, offer "Review from start"
-- No live games → show "No games in progress" message
-- Spectator opens game that already ended → redirect to replay viewer
-- Network hiccup during polling → silent retry, don't break UI
+- Game ends while user is on the Live tab list — remove from list on next refresh
+- Game ends while spectating — show result, stop polling, offer "Review from start"
+- No live games — show "No games in progress" message
+- Spectator opens game that already ended — redirect to replay viewer
+- Network hiccup during polling — silent retry, don't break UI
