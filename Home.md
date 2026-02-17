@@ -1,8 +1,8 @@
 # Chess — Roadmap
 
 ## Up Next
-- [ ] [[Local-First Game Persistence]] — save to localStorage first, sync to server in background ([plan](https://github.com/bh679/Chess/blob/main/plans/local-first-sync.md))
-- [ ] [[Live Spectating]] — "Live" tab in game browser, watch games in real-time ([plan](https://github.com/bh679/Chess/blob/main/plans/live-spectating.md))
+- [ ] [[Local-First Game Persistence]] — save to localStorage first, sync to server in background
+- [ ] [[Live Spectating]] — "Live" tab in game browser, watch games in real-time
 - [ ] [[Online Multiplayer]] — real-time online play between two human players via WebSockets
 - [ ] [[User Account System]] — persistent player identity, stats, and game history
 - [ ] [[Evaluation Bar]] — live favor score bar like chess.com
@@ -18,6 +18,7 @@
 ## Automation
 - [ ] [[Roadmap Automation]] — CI/CD to scan roadmap, prioritize next item, start working in a dev branch
 - [ ] [[Issue-Triggered Claude CLI]] — GitHub Action triggers Claude CLI on new issues to auto-implement in a dev branch
+- [ ] [[AI Roadmap Manager]] — AI instance and system to manage building and prioritizing the roadmap
 
 ## Out There Ideas
 - [ ] [[Chess Meets Omegle]] — video-call-enabled chess with random matchmaking
