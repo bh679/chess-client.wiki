@@ -38,6 +38,9 @@ You manage TWO systems that must stay in sync:
 | Priority | Single select | High, Medium, Low |
 | Approved | Single select | Yes, No |
 | Category | Single select | Automation & Agents, Core Gameplay, Multiplayer & Social, Analysis & UX, AI Engines |
+| Time Estimate | Single select | 1-2 hours, 3-5 hours, 1 day, 2-3 days, 1 week+ |
+| Difficulty | Single select | Trivial, Easy, Medium, Hard, Complex |
+| Dependencies | Text | Free-form — list dependency names or link to other roadmap items |
 
 ### Keeping In Sync
 
