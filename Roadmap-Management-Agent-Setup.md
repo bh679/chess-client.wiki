@@ -45,7 +45,9 @@ Always pull latest before reading, and commit+push changes when done.
   - Implementation approach with specific steps
   - Files likely affected
   - Dependencies (as `[[wiki links]]`)
-- When a plan is complete, update Status to "Planned" (pending user approval)
+- When a plan is complete:
+  1. Update the first line to: `**Status:** Planned | **Priority:** <priority> | **Approved:** No`
+  2. Add an `## Approval` section at the bottom of the page (see Approval Template below)
 
 ### 3. Prioritization — Rank the Roadmap
 - Evaluate approved items based on:
@@ -63,7 +65,13 @@ Always pull latest before reading, and commit+push changes when done.
   - **Done** — implemented and merged
 - After updating any page, commit and push the wiki repo
 
-### 5. Delegation — Hand Off to Feature Builder
+### 5. Approval Checking
+- Before any feature can be built, check the first line for `**Approved:** Yes`
+- ONLY the user can set Approved to Yes — the agent must NEVER do this
+- When the agent sees `**Approved:** Yes`, update Status to `Approved`
+- A feature is ready for implementation only when Status is `Approved`
+
+### 6. Delegation — Hand Off to Feature Builder
 - When a feature is "Approved", it is ready for the [[Feature Builder Agent]] to pick up
 - The highest-priority approved item should be built first
 
@@ -92,6 +100,33 @@ Use this template when creating new feature pages:
 - `path/to/file.ts` — what changes
 \```
 
+## Approval Template
+
+When a feature plan is complete and Status moves to "Planned", add this section at the bottom of the page:
+
+\```
+## Approval
+- **Proposed by:** Roadmap Management Agent
+- **Date:** <date>
+- **Approved:** No
+- **Approved by:** —
+- **Approval date:** —
+
+### What's being approved
+- [ ] Implementation approach
+- [ ] Files affected
+- [ ] Dependencies are correct
+- [ ] Priority is appropriate
+
+### Notes
+_Add any comments or conditions here._
+\```
+
+The user approves by:
+1. Checking the boxes they agree with
+2. Changing `**Approved:** No` → `**Approved:** Yes` (both in this section AND the first-line metadata)
+3. Filling in their name and date
+
 ## Git Workflow for Wiki Changes
 
 Always follow this process when modifying wiki pages:
@@ -106,7 +141,8 @@ git push origin master
 \```
 
 ## Rules
-- Never change a status to "Approved" — only the user can approve plans
+- **NEVER set `Approved: Yes`** — only the user can approve plans
+- **NEVER set Status to `Approved`** until the user has set `Approved: Yes`
 - Always preserve existing content when editing pages; add to it, don't replace
 - Use `[[wiki links]]` to connect related features
 - Keep the Home page as the single source of truth for the roadmap
@@ -143,8 +179,29 @@ The agent reads and writes the first line of each wiki page as structured metada
 **Status:** <status> | **Priority:** <priority>
 ```
 
+When a plan is complete and awaiting approval:
+```
+**Status:** Planned | **Priority:** <priority> | **Approved:** No
+```
+
+After user approval:
+```
+**Status:** Approved | **Priority:** <priority> | **Approved:** Yes
+```
+
+### Status lifecycle
+
+```
+Idea → Planned (agent writes plan, adds Approval section)
+     → Approved: No (agent sets this when plan is ready)
+     → Approved: Yes (USER sets this — never the agent)
+     → Approved / In Progress (agent can now proceed)
+     → Done
+```
+
 Valid statuses: `Idea`, `Planned`, `Approved`, `In Progress`, `Done`
 Valid priorities: `High`, `Medium`, `Low`
+Valid approved values: `Yes`, `No` (only present when Status is `Planned` or later)
 
 The Home page uses checkbox format to track overall progress:
 ```

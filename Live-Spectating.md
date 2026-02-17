@@ -1,4 +1,4 @@
-**Status:** Planned | **Priority:** High
+**Status:** Planned | **Priority:** High | **Approved:** No
 
 ## Overview
 Add a **"Live"** tab to the game browser that lists all in-progress games on the server. Clicking a live game opens a spectating view that starts from the **current position** (not the beginning) and receives new moves in real-time.
@@ -100,3 +100,19 @@ A lightweight viewer similar to `ReplayViewer` but designed for live games:
 - No live games — show "No games in progress" message
 - Spectator opens game that already ended — redirect to replay viewer
 - Network hiccup during polling — silent retry, don't break UI
+
+## Approval
+- **Proposed by:** Roadmap Management Agent
+- **Date:** 2026-02-17
+- **Approved:** No
+- **Approved by:** —
+- **Approval date:** —
+
+### What's being approved
+- [ ] Implementation approach
+- [ ] Files affected
+- [ ] Dependencies are correct
+- [ ] Priority is appropriate
+
+### Notes
+_Add any comments or conditions here._

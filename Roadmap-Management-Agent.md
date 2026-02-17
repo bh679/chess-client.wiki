@@ -8,18 +8,20 @@ An AI instance and system that manages building and prioritizing the roadmap —
 
 ## Workflow
 1. **User suggests a feature** — via GitHub Issue, wiki page, or chat
-2. **Claude creates a plan** — designs the implementation, writes a wiki page with status, priority, files affected, and implementation steps
-3. **User approves the plan** — reviews and marks it as "Planned" / approved
-4. **Roadmap Management Agent prioritizes** — evaluates approved items based on dependencies, priority, and complexity
-5. **[[Feature Builder Agent]] picks it up** — takes the highest-priority approved item and starts building it in a dev branch via Claude Code CLI
-6. **PR opened for review** — human reviews, provides feedback, merges
+2. **Agent creates a plan** — designs the implementation, writes a wiki page with status, priority, files affected, and implementation steps
+3. **Agent submits for approval** — sets `Approved: No` on the metadata line, adds an `## Approval` section with checkboxes
+4. **User approves the plan** — reviews the page, checks the boxes, changes `Approved: No` → `Approved: Yes`
+5. **Agent detects approval** — sees `Approved: Yes`, updates Status to `Approved`, prioritizes among other approved items
+6. **[[Feature Builder Agent]] picks it up** — takes the highest-priority approved item and starts building it in a dev branch via Claude Code CLI
+7. **PR opened for review** — human reviews, provides feedback, merges
 
 ## Responsibilities
 - **Intake** — monitor for new feature suggestions (issues, wiki edits)
 - **Planning** — generate implementation plans for new suggestions
 - **Prioritization** — rank approved items by priority, dependencies, and effort
 - **Delegation** — hand off prioritized work to [[Feature Builder Agent]] and [[Issue-Triggered Claude CLI]]
-- **Tracking** — update wiki page statuses as work progresses (Idea → Planned → In Progress → Done)
+- **Approval checking** — check for `Approved: Yes` before delegating any feature for implementation
+- **Tracking** — update wiki page statuses as work progresses (Idea → Planned → Approved → In Progress → Done)
 
 ## How It Differs from Feature Builder Agent
 | | Roadmap Management Agent | Feature Builder Agent |
