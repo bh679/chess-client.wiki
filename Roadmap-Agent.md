@@ -12,21 +12,21 @@ An AI instance and system that manages building and prioritizing the roadmap —
 3. **Agent submits for approval** — sets `Approved: No` on the metadata line, adds an `## Approval` section with checkboxes
 4. **User approves the plan** — reviews the page, checks the boxes, changes `Approved: No` → `Approved: Yes`
 5. **Agent detects approval** — sees `Approved: Yes`, updates Status to `Approved`, prioritizes among other approved items
-6. **[[Feature Agent]] picks it up** — builds the feature on `dev/<feature-slug>` branch, deploys to dev site for testing
-7. **Feature Agent opens a PR** — `dev/<feature-slug>` → `main`, links to wiki page and dev site URL
+6. **[[Dev Agent]] picks it up** — builds the feature on `dev/<feature-slug>` branch, deploys to dev site for testing
+7. **Dev Agent opens a PR** — `dev/<feature-slug>` → `main`, links to wiki page and dev site URL
 8. **User tests and merges** — reviews the dev site, merges the PR into main if satisfied
 
 ## Responsibilities
 - **Intake** — monitor for new feature suggestions (issues, wiki edits)
 - **Planning** — generate implementation plans for new suggestions, including which repos are affected (`bh679/Chess`, `bh679/chess-api`, or both)
-- **Repo scoping** — every feature plan must include a `## Repos Affected` section so the Feature Agent knows which repos to branch and deploy
+- **Repo scoping** — every feature plan must include a `## Repos Affected` section so the Dev Agent knows which repos to branch and deploy
 - **Prioritization** — rank approved items by priority, dependencies, and effort
-- **Delegation** — hand off prioritized work to [[Feature Agent]] and [[Issue-Triggered Claude CLI]]
+- **Delegation** — hand off prioritized work to [[Dev Agent]] and [[Issue-Triggered Claude CLI]]
 - **Approval checking** — check for `Approved: Yes` before delegating any feature for implementation
 - **Tracking** — update wiki page statuses as work progresses (Idea → Planned → Approved → In Progress → Done)
 
-## How It Differs from Feature Agent
-| | Roadmap Agent | Feature Agent |
+## How It Differs from Dev Agent
+| | Roadmap Agent | Dev Agent |
 |---|---|---|
 | **Role** | Strategist — decides *what* to build and *when* | Builder — *implements* the feature |
 | **Trigger** | Monitors roadmap continuously | Triggered per-feature by the manager |
@@ -37,14 +37,14 @@ An AI instance and system that manages building and prioritizing the roadmap —
   1. Reads wiki pages for status/priority metadata
   2. Builds a dependency graph from `[[wiki links]]`
   3. Scores items by priority + dependency readiness
-  4. Triggers [[Feature Agent]] for the top item
+  4. Triggers [[Dev Agent]] for the top item
   5. Updates wiki page status fields as work progresses
 
 ## Known Issues
 - **Approval tracking isn't smooth** — the current wiki-based approval system (editing `Approved: No` → `Approved: Yes` in markdown) is clunky. Consider migrating to GitHub Projects custom fields or GitHub Issue labels for structured approval workflows.
 
 ## Dependencies
-- [[Feature Agent]] — the execution layer
+- [[Dev Agent]] — the execution layer
 - [[Issue-Triggered Claude CLI]] — alternative trigger path
 - Structured wiki pages with parseable Status/Priority fields
 

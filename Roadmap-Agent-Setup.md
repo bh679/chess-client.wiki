@@ -126,9 +126,9 @@ When a feature reaches `Approved` status, convert the draft project item to a Gi
 
 This is important because GitHub Issues can trigger Claude Code Action (`@claude`), can be assigned, and get linked to PRs.
 
-### 7. Delegation — Hand Off to Feature Agent
-- When a feature is "Approved" and has a GitHub Issue, it is ready for the [[Feature Agent]] to pick up
-- The Feature Agent and Issue-Triggered Claude CLI may be the same agent — both implement features via Claude Code CLI, just triggered differently (scheduled scan vs. GitHub Action on issue events)
+### 7. Delegation — Hand Off to Dev Agent
+- When a feature is "Approved" and has a GitHub Issue, it is ready for the [[Dev Agent]] to pick up
+- The Dev Agent and Issue-Triggered Claude CLI may be the same agent — both implement features via Claude Code CLI, just triggered differently (scheduled scan vs. GitHub Action on issue events)
 - The highest-priority approved item should be built first
 
 ## Wiki Page Template
@@ -240,7 +240,7 @@ Then prompt it with tasks like:
 
 ### Automated via GitHub Actions
 
-See [[Feature Agent]] and [[Issue-Triggered Claude CLI]] for CI/CD integration patterns that complement this agent.
+See [[Dev Agent]] and [[Issue-Triggered Claude CLI]] for CI/CD integration patterns that complement this agent.
 
 ## Status Field Parsing
 

@@ -1,10 +1,12 @@
 **Status:** Idea | **Priority:** High
 
-_Full name: Feature Builder Agent. Previously "Roadmap Automation"._
+_Full name: Dev Agent. Previously "Feature Agent", "Feature Builder Agent", "Roadmap Automation"._
 
 A Claude Code agent that runs **on the deployment server** (`brennan.games`) and takes approved features from the roadmap, implementing them one at a time. Features may span multiple repositories — the agent coordinates across all affected repos, creating matching dev branches, building the feature, deploying to a live dev site, and submitting for user testing.
 
-**Setup & Implementation Plan:** [[Feature Agent Setup]]
+The Dev Agent and Issue-Triggered Claude CLI may be the same agent — both implement features via Claude Code CLI, just triggered differently (scheduled scan vs. GitHub Action on issue events via `claude-code-action`).
+
+**Setup & Implementation Plan:** [[Dev Agent Setup]]
 
 ## Repositories
 
@@ -67,10 +69,10 @@ The agent runs directly on `brennan.games`, so deployment is local — no SSH or
 
 ## How It Differs from Roadmap Agent
 
-| | Feature Agent | Roadmap Agent |
+| | Dev Agent | Roadmap Agent |
 |---|---|---|
 | **Role** | Builder — *implements* the feature | Strategist — decides *what* to build and *when* |
-| **Trigger** | Runs when approved features are available | Monitors roadmap continuously |
+| **Trigger** | Runs when approved features are available (scan or issue event) | Monitors roadmap continuously |
 | **Output** | Code changes, dev deployments, linked PRs across repos | Prioritized queue, updated statuses |
 | **Scope** | One feature at a time, across one or more repos | All features across the roadmap |
 
@@ -86,6 +88,6 @@ The agent runs directly on `brennan.games`, so deployment is local — no SSH or
 - `pm2` installed for managing API dev processes
 
 ## Files Likely Affected
-- `.github/workflows/feature-builder.yml` — GitHub Action workflow (optional, for automation)
+- `.github/workflows/claude.yml` — Claude Code GitHub Action (auto-triggers on issues)
 - `CLAUDE.md` — agent instructions for Claude Code CLI
 - Wiki pages — status updates as features progress

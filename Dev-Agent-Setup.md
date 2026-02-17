@@ -1,10 +1,10 @@
-# Feature Agent — Implementation Plan
+# Dev Agent — Implementation Plan
 
-How to implement and run the [[Feature Agent]] — a Claude Code agent that builds approved features one at a time, deploying them to dev sites and submitting them for user testing. Features may span multiple repos.
+How to implement and run the [[Dev Agent]] — a Claude Code agent that builds approved features one at a time, deploying them to dev sites and submitting them for user testing. Features may span multiple repos.
 
 ## Overview
 
-The Feature Agent is a Claude Code CLI session that runs **on the deployment server** (`brennan.games`). This simplifies deployment — the agent builds locally on the server, with no SSH or remote deploy needed.
+The Dev Agent is a Claude Code CLI session that runs **on the deployment server** (`brennan.games`). This simplifies deployment — the agent builds locally on the server, with no SSH or remote deploy needed.
 
 It runs as a **single sequential process** — one feature at a time, no idle waiting. Features can span multiple repos (client + server).
 
@@ -69,9 +69,9 @@ Each feature gets its own subdirectory:
 Create a `CLAUDE.md` in the Chess project root with the agent's role and instructions:
 
 ```markdown
-# Feature Agent
+# Dev Agent
 
-You are the Feature Agent for the Chess project. You implement approved features from the roadmap one at a time. You are running directly on the deployment server (brennan.games). Features may span multiple repos.
+You are the Dev Agent for the Chess project. You implement approved features from the roadmap one at a time. You are running directly on the deployment server (brennan.games). Features may span multiple repos.
 
 ## Repositories
 
@@ -216,15 +216,26 @@ claude
 ```
 
 Then prompt:
-> "You are the Feature Agent. Scan the wiki for the next approved feature with all dependencies met. Check the Repos Affected section, create matching dev branches in all affected repos, build the feature (server first, then client), deploy to the dev site, and submit for testing with linked PRs. Then check for the next feature."
+> "You are the Dev Agent. Scan the wiki for the next approved feature with all dependencies met. Check the Repos Affected section, create matching dev branches in all affected repos, build the feature (server first, then client), deploy to the dev site, and submit for testing with linked PRs. Then check for the next feature."
+
+#### Via Claude Code GitHub Action (Issue-Triggered)
+
+The Dev Agent can also be triggered automatically via the [Claude Code GitHub Action](https://github.com/anthropics/claude-code-action) (`anthropics/claude-code-action@v1`). When the Roadmap Agent converts an approved feature to a GitHub Issue (Step 6 of [[Roadmap Agent Setup]]), the action triggers Claude to implement it.
+
+The workflow file at `.github/workflows/claude.yml` handles this:
+- Triggers on `@claude` mentions in issues/PRs
+- Triggers when issues are assigned to `claude[bot]`
+- Triggers when new issues contain `@claude` in the body
+
+This is the same agent — just triggered by GitHub events instead of a manual scan.
 
 #### Cron / Scheduled Mode (Future)
 
 Once the workflow is proven, trigger via cron or a webhook:
 
 ```bash
-# Run feature agent every 6 hours (if features are available)
-0 */6 * * * cd /home/<user>/projects && ./Wiki/wiki-scanner.sh ./Wiki | grep -q "Approved" && claude --prompt "You are the Feature Agent. Build the next approved feature across all affected repos."
+# Run dev agent every 6 hours (if features are available)
+0 */6 * * * cd /home/<user>/projects && ./Wiki/wiki-scanner.sh ./Wiki | grep -q "Approved" && claude --prompt "You are the Dev Agent. Build the next approved feature across all affected repos."
 ```
 
 ### Step 6: Status Flow
@@ -234,8 +245,8 @@ Once the workflow is proven, trigger via cron or a webhook:
 | `Idea` | Anyone | Feature suggested |
 | `Planned` | Roadmap Agent | Plan written, `Approved: No` |
 | `Approved` | User | User sets `Approved: Yes` |
-| `In Development` | Feature Agent | Agent is actively coding on the server |
-| `Testing` | Feature Agent | Code deployed to `brennan.games/chess/dev/<slug>/`, awaiting user testing |
+| `In Development` | Dev Agent | Agent is actively coding on the server |
+| `Testing` | Dev Agent | Code deployed to `brennan.games/chess/dev/<slug>/`, awaiting user testing |
 | `Done` | User | User tested, approved, and merged to main |
 
 ### Step 7: User Testing & Merge Flow
@@ -249,18 +260,19 @@ When a feature is in `Testing` status:
    - Updates the wiki page to `**Status:** Done`
    - Deploys main to the production site
    - Cleans up: `rm -rf /var/www/chess/dev/<feature-slug>` and `pm2 delete chess-api-dev-<slug>` if applicable
-   - The Feature Agent can now pick up features that depended on this one
+   - The Dev Agent can now pick up features that depended on this one
 4. If changes needed:
    - Comments on the PR(s) with feedback
    - Sets the wiki page back to `**Status:** In Development`
-   - The Feature Agent picks it back up on its next run
+   - The Dev Agent picks it back up on its next run
 
 ## Considerations
 
+- **Claude Code GitHub Action (`claude-code-action`)** — the Dev Agent can be triggered automatically via [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action). When the Roadmap Agent converts an approved feature to a GitHub Issue, the action can trigger Claude to implement it directly on GitHub. This means the Dev Agent has two trigger paths: (1) scheduled/manual scan on the deployment server, and (2) issue-triggered via GitHub Action. The GitHub Action path runs on GitHub-hosted runners (not `brennan.games`), so it can create PRs but cannot deploy to the dev site. Consider using the server-based agent for features that need dev site deployment, and the GitHub Action for simpler changes or PR-only work.
 - **Cost management** — set token/time limits on Claude CLI runs. A single feature should not exceed a reasonable budget.
 - **Scope limits** — some features are too large for a single session. The wiki plan should break them into smaller pieces.
 - **Rollback** — if a feature breaks, clean up the dev site: `rm -rf /var/www/chess/dev/<feature-slug>`
-- **Concurrent runs** — only one Feature Agent should run at a time to avoid conflicts. Use a lock file if running via cron.
+- **Concurrent runs** — only one Dev Agent should run at a time to avoid conflicts. Use a lock file if running via cron.
 - **Branch cleanup** — after merge, delete dev branches in all affected repos, the dev site directory, and any dev API pm2 processes.
 - **Server resources** — Claude Code CLI needs Node.js and sufficient memory. Monitor server load during builds.
 - **Cross-repo atomicity** — for multi-repo features, all PRs should be merged together. If one is rejected, both go back to In Development.

@@ -5,7 +5,7 @@ A chess game built to practice working with Claude. Runs in the browser with a c
 ## Wiki
 
 - [[Roadmap]] — feature tracker with statuses, priorities, and approval workflow
-- [[Agents]] — AI agents that manage and build the project (Roadmap Agent, Feature Agent, Issue-Triggered Claude CLI)
+- [[Agents]] — AI agents that manage and build the project (Roadmap Agent, Dev Agent, Issue-Triggered Claude CLI)
 
 ## Repos
 
