@@ -44,7 +44,10 @@ Always pull latest before reading, and commit+push changes when done.
   - Workflow / how it works
   - Implementation approach with specific steps
   - Files likely affected
-  - Dependencies (as `[[wiki links]]`)
+  - **Dependencies** — list each dependency with its current status and whether the wiki page exists:
+    - Check if a wiki page exists for each dependency
+    - Read the first line of each dependency page to get its status
+    - Mark whether the dependency is met (Status: Done), in progress, or missing
 - When a plan is complete:
   1. Update the first line to: `**Status:** Planned | **Priority:** <priority> | **Approved:** No`
   2. Add an `## Approval` section at the bottom of the page (see Approval Template below)
@@ -94,7 +97,9 @@ Use this template when creating new feature pages:
 - Architecture decisions
 
 ## Dependencies
-- [[Related Feature]] — why it depends on this
+- [[Related Feature]] — why it depends on this | **Status:** Idea | **Page exists:** Yes
+- [[Another Feature]] — reason | **Status:** Done | **Page exists:** Yes
+- Non-existent Dependency — reason | **Page exists:** No (needs to be created)
 
 ## Files Likely Affected
 - `path/to/file.ts` — what changes
@@ -115,7 +120,8 @@ When a feature plan is complete and Status moves to "Planned", add this section 
 ### What's being approved
 - [ ] Implementation approach
 - [ ] Files affected
-- [ ] Dependencies are correct
+- [ ] Dependencies are listed with correct statuses
+- [ ] All dependency pages exist (or are flagged as missing)
 - [ ] Priority is appropriate
 
 ### Notes

@@ -101,6 +101,10 @@ A lightweight viewer similar to `ReplayViewer` but designed for live games:
 - Spectator opens game that already ended — redirect to replay viewer
 - Network hiccup during polling — silent retry, don't break UI
 
+## Dependencies
+- [[Online Multiplayer]] — spectating requires active multiplayer games to watch | **Status:** Idea | **Page exists:** Yes
+- None required to start — spectating can work with AI games initially, multiplayer enhances it later
+
 ## Approval
 - **Proposed by:** Roadmap Management Agent
 - **Date:** 2026-02-17
@@ -111,7 +115,8 @@ A lightweight viewer similar to `ReplayViewer` but designed for live games:
 ### What's being approved
 - [ ] Implementation approach
 - [ ] Files affected
-- [ ] Dependencies are correct
+- [ ] Dependencies are listed with correct statuses
+- [ ] All dependency pages exist (or are flagged as missing)
 - [ ] Priority is appropriate
 
 ### Notes
