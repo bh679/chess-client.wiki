@@ -1,7 +1,7 @@
 # Chess — Roadmap
 
 > **Status key:** Each feature page has a status on its first line.
-> **Idea** → **Planned** (plan written, `Approved: No`) → **Approved** (user sets `Approved: Yes`) → **In Progress** → **Done**
+> **Idea** → **Planned** (`Approved: No`) → **Approved** (user sets `Approved: Yes`) → **In Development** → **Testing** (deployed to dev site) → **Done**
 > Only features with `Approved: Yes` can be picked up for implementation.
 
 ## Automation & Agents
