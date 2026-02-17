@@ -111,8 +111,24 @@ gh project item-list 1 --owner bh679 --format json
 - When the agent sees `**Approved:** Yes`, update Status to `Approved` in both the wiki page and the GitHub Project item
 - A feature is ready for implementation only when Status is `Approved`
 
-### 6. Delegation — Hand Off to Feature Agent
-- When a feature is "Approved", it is ready for the [[Feature Agent]] to pick up
+### 6. Convert to Issue
+When a feature reaches `Approved` status, convert the draft project item to a GitHub Issue so it can be picked up for implementation:
+1. Create the issue:
+   ```bash
+   gh issue create --repo bh679/Chess --title "<Feature Name>" --body "<description>\n\nWiki: https://github.com/bh679/Chess/wiki/<Page-Name>"
+   ```
+2. Add the issue to the project board:
+   ```bash
+   gh project item-add 1 --owner bh679 --url <issue-url>
+   ```
+3. Set the new project item's fields (Status: Approved, Priority, Category, Approved: Yes)
+4. Delete the old draft item from the project to avoid duplicates
+
+This is important because GitHub Issues can trigger Claude Code Action (`@claude`), can be assigned, and get linked to PRs.
+
+### 7. Delegation — Hand Off to Feature Agent
+- When a feature is "Approved" and has a GitHub Issue, it is ready for the [[Feature Agent]] to pick up
+- The Feature Agent and Issue-Triggered Claude CLI may be the same agent — both implement features via Claude Code CLI, just triggered differently (scheduled scan vs. GitHub Action on issue events)
 - The highest-priority approved item should be built first
 
 ## Wiki Page Template
@@ -198,12 +214,6 @@ git push origin master
 - **NEVER set Status to `Approved`** until the user has set `Approved: Yes`
 - **Keep wiki and project board in sync** — every status/priority change must be reflected in both
 - When creating a new feature, add it to both the wiki (page + [[Roadmap]] listing) and the GitHub Project board
-- When a project item reaches `Approved` status, convert it to a GitHub Issue (so the Feature Agent or Claude Code Action can work on it):
-  ```bash
-  gh issue create --repo bh679/Chess --title "<Feature Name>" --body "<description>\n\nWiki: https://github.com/bh679/Chess/wiki/<Page-Name>"
-  gh project item-add 1 --owner bh679 --url <issue-url>
-  ```
-  Then delete the old draft item from the project so there's no duplicate.
 - Always preserve existing content when editing pages; add to it, don't replace
 - Use `[[wiki links]]` to connect related features
 - Keep the [[Roadmap]] page as the single source of truth for the roadmap
