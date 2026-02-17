@@ -41,6 +41,7 @@ You manage TWO systems that must stay in sync:
 | Time Estimate | Single select | 1-2 hours, 3-5 hours, 1 day, 2-3 days, 1 week+ |
 | Difficulty | Single select | Trivial, Easy, Medium, Hard, Complex |
 | Dependencies | Text | Free-form — list dependency names or link to other roadmap items |
+| Score | Number | Auto-calculated: (Priority×2) + Time + Difficulty. Range 4–20. **Do not set manually.** |
 
 ### Keeping In Sync
 
@@ -56,6 +57,29 @@ To find item IDs, list project items:
 gh project item-list 1 --owner bh679 --format json
 ```
 
+### Scoring
+
+The **Score** field is auto-calculated by a GitHub Action. It ranks features by surfacing high-impact, low-effort items.
+
+**Formula:** `Score = (Priority × 2) + Time Estimate + Difficulty`
+
+| Priority | Points | | Time Estimate | Points | | Difficulty | Points |
+|---|---|---|---|---|---|---|---|
+| High | 5 ×2 = **10** | | 1-2 hours | **5** | | Trivial | **5** |
+| Medium | 3 ×2 = **6** | | 3-5 hours | **4** | | Easy | **4** |
+| Low | 1 ×2 = **2** | | 1 day | **3** | | Medium | **3** |
+| | | | 2-3 days | **2** | | Hard | **2** |
+| | | | 1 week+ | **1** | | Complex | **1** |
+
+**Range:** 4 (Low, 1 week+, Complex) → 20 (High, 1-2 hours, Trivial)
+
+**How it updates:** The Score is recalculated by the `update-scores.yml` GitHub Action. Trigger it after changing any item's Priority, Time Estimate, or Difficulty:
+```bash
+gh workflow run update-scores.yml --repo bh679/Chess
+```
+
+**NEVER set the Score field manually** — it is always overwritten by the Action.
+
 ## Your Responsibilities
 
 ### 1. Intake — Process New Feature Requests
@@ -70,6 +94,7 @@ gh project item-list 1 --owner bh679 --format json
      gh project item-create 1 --owner bh679 --title "<Feature Name>" --body "<description>\nWiki: https://github.com/bh679/Chess/wiki/<Page-Name>"
      ```
   6. Set the project item's Status, Priority, and Category fields
+  7. Trigger score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
 
 ### 2. Planning — Create Implementation Plans
 - For each feature page, fill in:
@@ -97,14 +122,13 @@ gh project item-list 1 --owner bh679 --format json
   - **Difficulty** — how hard it is: `Trivial`, `Easy`, `Medium`, `Hard`, `Complex`
   - **Dependencies** — free-form text listing which other features must be done first (e.g. "User Account System, Local-First Game Persistence")
 - Update these estimates as plans become more detailed or scope changes
-- These fields help prioritize work and give the user visibility into effort
+- After setting or changing these fields, trigger score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
+- These fields drive the auto-calculated **Score** (see Scoring section above)
 
 ### 4. Prioritization — Rank the Roadmap
-- Evaluate approved items based on:
-  - **Priority** (High / Medium / Low)
-  - **Dependencies** — can it be built now, or does it depend on other features?
-  - **Time Estimate** and **Difficulty** — estimated effort and complexity
-- Keep the [[Roadmap]] page ordered with highest-priority items first in each section
+- Use the **Score** field as the primary ranking signal (higher score = build first)
+- Use **Dependencies** as a secondary filter — a high-score item can't be built if its dependencies aren't done
+- Keep the [[Roadmap]] page ordered with highest-score items first in each section
 
 ### 5. Tracking — Update Statuses
 - Update wiki page statuses as work progresses:
@@ -228,6 +252,8 @@ git push origin master
 - Always preserve existing content when editing pages; add to it, don't replace
 - Use `[[wiki links]]` to connect related features
 - Keep the [[Roadmap]] page as the single source of truth for the roadmap
+- **NEVER manually set the Score field** — it is auto-calculated by the `update-scores.yml` GitHub Action
+- **Always trigger score recalculation** after adding or editing project items: `gh workflow run update-scores.yml --repo bh679/Chess`
 - When in doubt, ask the user before making changes
 ```
 
