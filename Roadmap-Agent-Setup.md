@@ -42,8 +42,13 @@ Always pull latest before reading, and commit+push changes when done.
   - **Status** and **Priority** metadata on the first line
   - A clear description of what the feature does
   - Workflow / how it works
+  - **Repos Affected** — which repos need changes for this feature:
+    - `bh679/Chess` — client (static HTML/CSS/JS)
+    - `bh679/chess-api` — server (Express + SQLite REST API)
+    - List only the repos that need changes. Client-only features list only Chess.
   - Implementation approach with specific steps
-  - Files likely affected
+  - For cross-repo features, specify **implementation order** (typically: server first, client second)
+  - Files likely affected (organized by repo if multi-repo)
   - **Dependencies** — list each dependency with its current status and whether the wiki page exists:
     - Check if a wiki page exists for each dependency
     - Read the first line of each dependency page to get its status
@@ -92,9 +97,14 @@ Use this template when creating new feature pages:
 2. Step two
 3. ...
 
+## Repos Affected
+- `bh679/Chess` — <what client changes are needed>
+- `bh679/chess-api` — <what server changes are needed>
+
 ## Implementation Approach
 - Technical details
 - Architecture decisions
+- For cross-repo features: server changes first, then client changes
 
 ## Dependencies
 - [[Related Feature]] — why it depends on this | **Status:** Idea | **Page exists:** Yes
@@ -102,7 +112,12 @@ Use this template when creating new feature pages:
 - Non-existent Dependency — reason | **Page exists:** No (needs to be created)
 
 ## Files Likely Affected
-- `path/to/file.ts` — what changes
+
+### Chess (client)
+- `js/file.js` — what changes
+
+### chess-api (server)
+- `routes/file.js` — what changes
 \```
 
 ## Approval Template

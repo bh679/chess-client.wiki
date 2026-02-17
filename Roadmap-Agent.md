@@ -18,7 +18,8 @@ An AI instance and system that manages building and prioritizing the roadmap —
 
 ## Responsibilities
 - **Intake** — monitor for new feature suggestions (issues, wiki edits)
-- **Planning** — generate implementation plans for new suggestions
+- **Planning** — generate implementation plans for new suggestions, including which repos are affected (`bh679/Chess`, `bh679/chess-api`, or both)
+- **Repo scoping** — every feature plan must include a `## Repos Affected` section so the Feature Agent knows which repos to branch and deploy
 - **Prioritization** — rank approved items by priority, dependencies, and effort
 - **Delegation** — hand off prioritized work to [[Feature Agent]] and [[Issue-Triggered Claude CLI]]
 - **Approval checking** — check for `Approved: Yes` before delegating any feature for implementation
@@ -29,7 +30,7 @@ An AI instance and system that manages building and prioritizing the roadmap —
 |---|---|---|
 | **Role** | Strategist — decides *what* to build and *when* | Builder — *implements* the feature |
 | **Trigger** | Monitors roadmap continuously | Triggered per-feature by the manager |
-| **Output** | Prioritized queue, updated statuses | Code changes, PRs |
+| **Output** | Prioritized queue, updated statuses, repo scoping | Code changes, linked PRs across repos |
 
 ## Technical Approach
 - GitHub Action or long-running service that:
