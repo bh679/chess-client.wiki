@@ -20,6 +20,7 @@
 - [ ] [[Chess Meets Omegle]] — video-call-enabled chess with random matchmaking
 
 ## Analysis & UX
+- [ ] [[Game Review Filters]] — filter game history by completion status, winner, player type, and more
 - [ ] [[Evaluation Bar]] — live favor score bar like chess.com
 - [ ] [[Post-Game Summary]] — classify moves as brilliant/great/best/book/good/inaccuracy/mistake/blunder
 - [ ] [[Analysis and Review]] — post-game analysis tools
