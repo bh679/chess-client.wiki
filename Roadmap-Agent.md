@@ -19,7 +19,11 @@ An AI instance and system that manages building and prioritizing the roadmap —
 ## Responsibilities
 
 ### Intake
-Process features suggested directly by the user in conversation. When the user describes a feature, create a wiki page using the standard template, add it to the [[Roadmap]], and add a draft item to the GitHub Project board with Status set to `Idea`.
+Process features suggested directly by the user in conversation. When the user describes a feature:
+1. Create a wiki page using the standard template
+2. Add it to the [[Roadmap]]
+3. Add a draft item to the GitHub Project board with Status set to `Idea`
+4. Perform an initial **estimation** (Time Estimate, Complexity, Dependencies — see Estimation below)
 
 > See [[Roadmap Agent v2]] for a future automated version that monitors GitHub Issues and wiki edits.
 
@@ -32,21 +36,27 @@ Generate implementation plans for each feature. The plan is written directly int
 - Files likely affected (organized by repo if multi-repo)
 - Dependencies with their current statuses
 
-When the plan is complete, the agent sets the wiki page status to `Planned` and adds an `## Approval` section. The plan then **waits for user approval** — the agent must not proceed until the user sets `Approved: Yes`.
+When the plan is complete, the agent:
+1. Sets the wiki page status to `Planned` and adds an `## Approval` section
+2. Refines the **estimation** (Time Estimate, Complexity, Dependencies) based on the detailed plan
+3. **Assigns the user** to the project item so they know it needs approval
+4. The plan then **waits for user approval** — the agent must not proceed until the user sets `Approved: Yes`
 
 ### Estimation
 For each feature on the project board, set:
 - **Time Estimate** — 1-2 hours / 3-5 hours / 1 day / 2-3 days / 1 week+
-- **Difficulty** — Trivial / Easy / Medium / Hard / Complex
+- **Complexity** — Trivial / Easy / Medium / Hard / Complex
 - **Dependencies** — which other features must be done first
 
-The **Score** field is auto-calculated by a GitHub Action: `Score = (Priority × 2) + Time + Difficulty`. See [[Roadmap Agent Setup#Scoring]] for the full formula.
+The **Score** field is auto-calculated by a GitHub Action: `Score = (Priority × 2) + Time + Complexity + Status Bonus`. Items with Status "Done" get Score = 0. See [[Roadmap Agent Setup#Scoring]] for the full formula.
 
 ### Prioritization
 Rank items by **Score** (highest first). Use dependencies as a secondary filter — a high-score item can't be built if its dependencies aren't done. Keep the [[Roadmap]] page ordered with highest-score items first in each section.
 
 ### Approval Checking
-Before any feature can be built, verify that `Approved: Yes` is set on the wiki page's first line. Only the **user** can set this — the agent must never approve plans. When the agent detects approval, it updates Status to `Approved` in both the wiki and the project board.
+Before any feature can be built, verify that `Approved: Yes` is set on the wiki page's first line. Only the **user** can set this — the agent must never approve plans. When the agent detects approval:
+1. Update Status to `Approved` in both the wiki and the project board
+2. **Remove the user as assignee** (approval is complete)
 
 ### Delegation
 Hand off approved features to the [[Dev Agent]] for implementation:

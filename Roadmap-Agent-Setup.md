@@ -39,9 +39,9 @@ You manage TWO systems that must stay in sync:
 | Approved | Single select | Yes, No |
 | Category | Single select | Automation & Agents, Core Gameplay, Multiplayer & Social, Analysis & UX, AI Engines |
 | Time Estimate | Single select | 1-2 hours, 3-5 hours, 1 day, 2-3 days, 1 week+ |
-| Difficulty | Single select | Trivial, Easy, Medium, Hard, Complex |
+| Complexity | Single select | Trivial, Easy, Medium, Hard, Complex |
 | Dependencies | Text | Free-form — list dependency names or link to other roadmap items |
-| Score | Number | Auto-calculated: (Priority×2) + Time + Difficulty. Range 4–20. **Do not set manually.** |
+| Score | Number | Auto-calculated: (Priority×2) + Time + Complexity + Status Bonus. Done=0. Range 0–24. **Do not set manually.** |
 
 ### Keeping In Sync
 
@@ -61,9 +61,11 @@ gh project item-list 1 --owner bh679 --format json
 
 The **Score** field is auto-calculated by a GitHub Action. It ranks features by surfacing high-impact, low-effort items.
 
-**Formula:** `Score = (Priority × 2) + Time Estimate + Difficulty`
+**Formula:** `Score = (Priority × 2) + Time Estimate + Complexity + Status Bonus`
 
-| Priority | Points | | Time Estimate | Points | | Difficulty | Points |
+Items with Status **Done** get **Score = 0** (they no longer need to be prioritized).
+
+| Priority | Points | | Time Estimate | Points | | Complexity | Points |
 |---|---|---|---|---|---|---|---|
 | High | 5 ×2 = **10** | | 1-2 hours | **5** | | Trivial | **5** |
 | Medium | 3 ×2 = **6** | | 3-5 hours | **4** | | Easy | **4** |
@@ -71,9 +73,18 @@ The **Score** field is auto-calculated by a GitHub Action. It ranks features by 
 | | | | 2-3 days | **2** | | Hard | **2** |
 | | | | 1 week+ | **1** | | Complex | **1** |
 
-**Range:** 4 (Low, 1 week+, Complex) → 20 (High, 1-2 hours, Trivial)
+| Status | Bonus |
+|---|---|
+| Idea | +0 |
+| Planned | +1 |
+| Approved | +2 |
+| In Development | +3 |
+| Testing | +4 |
+| Done | Score = 0 |
 
-**How it updates:** The Score is recalculated by the `update-scores.yml` GitHub Action. Trigger it after changing any item's Priority, Time Estimate, or Difficulty:
+**Range:** 0 (Done) or 4–24 (active items)
+
+**How it updates:** The Score is recalculated by the `update-scores.yml` GitHub Action. Trigger it after changing any item's Priority, Time Estimate, Complexity, or Status:
 ```bash
 gh workflow run update-scores.yml --repo bh679/Chess
 ```
@@ -94,7 +105,8 @@ gh workflow run update-scores.yml --repo bh679/Chess
      gh project item-create 1 --owner bh679 --title "<Feature Name>" --body "<description>\nWiki: https://github.com/bh679/Chess/wiki/<Page-Name>"
      ```
   6. Set the project item's Status, Priority, and Category fields
-  7. Trigger score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
+  7. Perform initial estimation: set Time Estimate, Complexity, and Dependencies fields
+  8. Trigger score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
 
 ### 2. Planning — Create Implementation Plans
 - For each feature page, fill in:
@@ -115,11 +127,14 @@ gh workflow run update-scores.yml --repo bh679/Chess
 - When a plan is complete:
   1. Update the first line to: `**Status:** Planned | **Priority:** <priority> | **Approved:** No`
   2. Add an `## Approval` section at the bottom of the page (see Approval Template below)
+  3. Refine the estimation (Time Estimate, Complexity, Dependencies) based on the detailed plan
+  4. **Assign the user** to the project item so they know it needs approval
+  5. Trigger score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
 
-### 3. Estimation — Set Time, Difficulty & Dependencies
+### 3. Estimation — Set Time, Complexity & Dependencies
 - For every feature on the project board, fill in these fields:
   - **Time Estimate** — how long to implement: `1-2 hours`, `3-5 hours`, `1 day`, `2-3 days`, `1 week+`
-  - **Difficulty** — how hard it is: `Trivial`, `Easy`, `Medium`, `Hard`, `Complex`
+  - **Complexity** — how hard it is: `Trivial`, `Easy`, `Medium`, `Hard`, `Complex`
   - **Dependencies** — free-form text listing which other features must be done first (e.g. "User Account System, Local-First Game Persistence")
 - Update these estimates as plans become more detailed or scope changes
 - After setting or changing these fields, trigger score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
@@ -143,7 +158,10 @@ gh workflow run update-scores.yml --repo bh679/Chess
 ### 6. Approval Checking
 - Before any feature can be built, check the first line for `**Approved:** Yes`
 - ONLY the user can set Approved to Yes — the agent must NEVER do this (in wiki or project board)
-- When the agent sees `**Approved:** Yes`, update Status to `Approved` in both the wiki page and the GitHub Project item
+- When the agent sees `**Approved:** Yes`:
+  1. Update Status to `Approved` in both the wiki page and the GitHub Project item
+  2. **Remove the user as assignee** (approval is complete)
+  3. Trigger score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
 - A feature is ready for implementation only when Status is `Approved`
 
 ### 7. Convert to Issue
@@ -254,6 +272,7 @@ git push origin master
 - Keep the [[Roadmap]] page as the single source of truth for the roadmap
 - **NEVER manually set the Score field** — it is auto-calculated by the `update-scores.yml` GitHub Action
 - **Always trigger score recalculation** after adding or editing project items: `gh workflow run update-scores.yml --repo bh679/Chess`
+- **Assign the user** when a plan needs approval (Status moves to Planned). **Remove the user as assignee** after approval is granted.
 - When in doubt, ask the user before making changes
 ```
 
