@@ -34,7 +34,7 @@ Always pull latest before reading, and commit+push changes when done.
 - When a new feature is suggested:
   1. Create a wiki page for it using the standard template (see below)
   2. Set Status to "Idea"
-  3. Add it to the appropriate section on the Home page
+  3. Add it to the appropriate section on the [[Roadmap]] page
   4. Link related features using `[[wiki links]]`
 
 ### 2. Planning — Create Implementation Plans
@@ -62,7 +62,7 @@ Always pull latest before reading, and commit+push changes when done.
   - **Priority** (High / Medium / Low)
   - **Dependencies** — can it be built now, or does it depend on other features?
   - **Complexity** — estimated effort
-- Keep the Home page ordered with highest-priority items first in each section
+- Keep the [[Roadmap]] page ordered with highest-priority items first in each section
 
 ### 4. Tracking — Update Statuses
 - Update wiki page statuses as work progresses:
@@ -166,7 +166,7 @@ git push origin master
 - **NEVER set Status to `Approved`** until the user has set `Approved: Yes`
 - Always preserve existing content when editing pages; add to it, don't replace
 - Use `[[wiki links]]` to connect related features
-- Keep the Home page as the single source of truth for the roadmap
+- Keep the [[Roadmap]] page as the single source of truth for the roadmap
 - When in doubt, ask the user before making changes
 ```
 
@@ -224,7 +224,7 @@ Valid statuses: `Idea`, `Planned`, `Approved`, `In Progress`, `Done`
 Valid priorities: `High`, `Medium`, `Low`
 Valid approved values: `Yes`, `No` (only present when Status is `Planned` or later)
 
-The Home page uses checkbox format to track overall progress:
+The [[Roadmap]] page uses checkbox format to track overall progress:
 ```
 - [ ] [[Feature Name]] — short description
 - [x] [[Completed Feature]] — short description
