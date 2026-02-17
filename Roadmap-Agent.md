@@ -7,7 +7,7 @@ An AI instance and system that manages building and prioritizing the roadmap —
 **Setup:** [[Roadmap Agent Setup]]
 
 ## Workflow
-1. **User suggests a feature** — via GitHub Issue, wiki page, or chat
+1. **User suggests a feature** — directly to the Roadmap Agent in conversation
 2. **Agent creates a plan** — designs the implementation, writes a wiki page with status, priority, files affected, and implementation steps
 3. **Agent submits for approval** — sets `Approved: No` on the metadata line, adds an `## Approval` section with checkboxes
 4. **User approves the plan** — reviews the page, checks the boxes, changes `Approved: No` → `Approved: Yes`
@@ -17,7 +17,7 @@ An AI instance and system that manages building and prioritizing the roadmap —
 8. **User tests and merges** — reviews the dev site, merges the PR into main if satisfied
 
 ## Responsibilities
-- **Intake** — monitor for new feature suggestions (issues, wiki edits)
+- **Intake** — process features suggested directly by the user in conversation (see [[Roadmap Agent v2]] for future automated monitoring)
 - **Planning** — generate implementation plans for new suggestions, including which repos are affected (`bh679/Chess`, `bh679/chess-api`, or both)
 - **Repo scoping** — every feature plan must include a `## Repos Affected` section so the Dev Agent knows which repos to branch and deploy
 - **Estimation** — for each feature, set Time Estimate (1-2 hours / 3-5 hours / 1 day / 2-3 days / 1 week+), Difficulty (Trivial / Easy / Medium / Hard / Complex), and Dependencies on the GitHub Project board
@@ -30,16 +30,19 @@ An AI instance and system that manages building and prioritizing the roadmap —
 | | Roadmap Agent | Dev Agent |
 |---|---|---|
 | **Role** | Strategist — decides *what* to build and *when* | Builder — *implements* the feature |
-| **Trigger** | Monitors roadmap continuously | Triggered per-feature by the manager |
+| **Trigger** | User-driven — responds to feature suggestions in conversation | Triggered per-feature by the manager |
 | **Output** | Prioritized queue, updated statuses, repo scoping | Code changes, linked PRs across repos |
 
 ## Technical Approach
-- GitHub Action or long-running service that:
-  1. Reads wiki pages for status/priority metadata
-  2. Builds a dependency graph from `[[wiki links]]`
-  3. Scores items by priority + dependency readiness
-  4. Triggers [[Dev Agent]] for the top item
-  5. Updates wiki page status fields as work progresses
+- Interactive Claude Code session where the user:
+  1. Suggests features directly in conversation
+  2. Agent creates wiki pages, updates the project board
+  3. Agent builds dependency graphs from `[[wiki links]]`
+  4. Agent scores items by priority + dependency readiness
+  5. Agent triggers [[Dev Agent]] for the top approved item
+  6. Agent updates wiki page status fields as work progresses
+
+> **Future:** See [[Roadmap Agent v2]] for a planned automated version that monitors GitHub Issues and wiki edits without needing direct user prompts.
 
 ## Known Issues
 - **Approval tracking isn't smooth** — the current wiki-based approval system (editing `Approved: No` → `Approved: Yes` in markdown) is clunky. Consider migrating to GitHub Projects custom fields or GitHub Issue labels for structured approval workflows.
@@ -49,5 +52,5 @@ An AI instance and system that manages building and prioritizing the roadmap —
 - Structured wiki pages with parseable Status/Priority fields
 
 ## Files Likely Affected
-- `.github/workflows/roadmap-manager.yml` — new workflow
 - Wiki pages — standardized metadata format for parsing
+- `CLAUDE.md` — agent instructions for Claude Code sessions

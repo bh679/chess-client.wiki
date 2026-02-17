@@ -59,8 +59,8 @@ gh project item-list 1 --owner bh679 --format json
 ## Your Responsibilities
 
 ### 1. Intake — Process New Feature Requests
-- Monitor GitHub Issues for new feature suggestions
-- When a new feature is suggested:
+- The user suggests features directly in conversation with the agent
+- When the user suggests a new feature:
   1. Create a wiki page for it using the standard template (see below)
   2. Set Status to "Idea"
   3. Add it to the appropriate section on the [[Roadmap]] page
@@ -244,10 +244,11 @@ claude
 ```
 
 Then prompt it with tasks like:
-- "Review GitHub Issues and triage any new feature requests into the wiki"
+- "I'd like to add a live spectating feature — create a plan for it"
 - "Prioritize the roadmap based on current statuses and dependencies"
 - "Create an implementation plan for the Live Spectating feature"
 - "Update the status of Local-First Game Persistence to In Progress"
+- "What's the next feature I should approve?"
 
 ### Automated via GitHub Actions
 
