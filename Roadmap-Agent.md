@@ -17,14 +17,51 @@ An AI instance and system that manages building and prioritizing the roadmap —
 8. **User tests and merges** — reviews the dev site, merges the PR into main if satisfied
 
 ## Responsibilities
-- **Intake** — process features suggested directly by the user in conversation (see [[Roadmap Agent v2]] for future automated monitoring)
-- **Planning** — generate implementation plans for new suggestions, including which repos are affected (`bh679/Chess`, `bh679/chess-api`, or both)
-- **Repo scoping** — every feature plan must include a `## Repos Affected` section so the Dev Agent knows which repos to branch and deploy
-- **Estimation** — for each feature, set Time Estimate, Difficulty, and Dependencies on the GitHub Project board. The **Score** field is auto-calculated by a GitHub Action (see [[Roadmap Agent Setup#Scoring]])
-- **Prioritization** — rank approved items by **Score** (highest first), with dependencies as a secondary filter
-- **Delegation** — hand off prioritized work to the [[Dev Agent]]
-- **Approval checking** — check for `Approved: Yes` before delegating any feature for implementation
-- **Tracking** — update wiki page statuses as work progresses (Idea → Planned → Approved → In Progress → Done)
+
+### Intake
+Process features suggested directly by the user in conversation. When the user describes a feature, create a wiki page using the standard template, add it to the [[Roadmap]], and add a draft item to the GitHub Project board with Status set to `Idea`.
+
+> See [[Roadmap Agent v2]] for a future automated version that monitors GitHub Issues and wiki edits.
+
+### Planning
+Generate implementation plans for each feature. The plan is written directly into the feature's wiki page and includes:
+- A clear description of what the feature does
+- Workflow steps
+- **Repos Affected** — which repos need changes (`bh679/Chess`, `bh679/chess-api`, or both)
+- Implementation approach with specific steps
+- Files likely affected (organized by repo if multi-repo)
+- Dependencies with their current statuses
+
+When the plan is complete, the agent sets the wiki page status to `Planned` and adds an `## Approval` section. The plan then **waits for user approval** — the agent must not proceed until the user sets `Approved: Yes`.
+
+### Estimation
+For each feature on the project board, set:
+- **Time Estimate** — 1-2 hours / 3-5 hours / 1 day / 2-3 days / 1 week+
+- **Difficulty** — Trivial / Easy / Medium / Hard / Complex
+- **Dependencies** — which other features must be done first
+
+The **Score** field is auto-calculated by a GitHub Action: `Score = (Priority × 2) + Time + Difficulty`. See [[Roadmap Agent Setup#Scoring]] for the full formula.
+
+### Prioritization
+Rank items by **Score** (highest first). Use dependencies as a secondary filter — a high-score item can't be built if its dependencies aren't done. Keep the [[Roadmap]] page ordered with highest-score items first in each section.
+
+### Approval Checking
+Before any feature can be built, verify that `Approved: Yes` is set on the wiki page's first line. Only the **user** can set this — the agent must never approve plans. When the agent detects approval, it updates Status to `Approved` in both the wiki and the project board.
+
+### Delegation
+Hand off approved features to the [[Dev Agent]] for implementation:
+1. Convert the draft project item to a **GitHub Issue** (so it can trigger the Dev Agent)
+2. Set the issue's project fields (Status: Approved, Priority, Category, etc.)
+3. Remove the old draft item to avoid duplicates
+4. The Dev Agent (powered by `claude-code-action`) picks up the issue automatically
+
+The highest-score approved item with all dependencies met should be delegated first.
+
+### Tracking
+Update wiki page statuses as work progresses through the lifecycle:
+- **Idea** → **Planned** → **Approved** → **In Progress** → **Done**
+
+After updating any wiki page, commit and push. Also update the corresponding GitHub Project item to keep both systems in sync.
 
 ## How It Differs from Dev Agent
 | | Roadmap Agent | Dev Agent |
