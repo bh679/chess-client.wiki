@@ -18,7 +18,7 @@
 ## Automation
 - [ ] [[Feature Builder Agent]] — AI agent that implements approved features in dev branches via Claude Code CLI
 - [ ] [[Issue-Triggered Claude CLI]] — GitHub Action triggers Claude CLI on new issues to auto-implement in a dev branch
-- [ ] [[AI Roadmap Manager]] — AI system to manage, prioritize, and orchestrate feature implementation
+- [ ] [[Roadmap Management Agent]] — AI system to manage, prioritize, and orchestrate feature implementation
 
 ## Out There Ideas
 - [ ] [[Chess Meets Omegle]] — video-call-enabled chess with random matchmaking

@@ -1,12 +1,16 @@
 **Status:** Idea | **Priority:** High
 
+_Previously "AI Roadmap Manager"_
+
 An AI instance and system that manages building and prioritizing the roadmap — orchestrating the full lifecycle from feature suggestion to implementation.
+
+**Setup:** [[Roadmap Management Agent Setup]]
 
 ## Workflow
 1. **User suggests a feature** — via GitHub Issue, wiki page, or chat
 2. **Claude creates a plan** — designs the implementation, writes a wiki page with status, priority, files affected, and implementation steps
 3. **User approves the plan** — reviews and marks it as "Planned" / approved
-4. **AI Roadmap Manager prioritizes** — evaluates approved items based on dependencies, priority, and complexity
+4. **Roadmap Management Agent prioritizes** — evaluates approved items based on dependencies, priority, and complexity
 5. **[[Feature Builder Agent]] picks it up** — takes the highest-priority approved item and starts building it in a dev branch via Claude Code CLI
 6. **PR opened for review** — human reviews, provides feedback, merges
 
@@ -18,7 +22,7 @@ An AI instance and system that manages building and prioritizing the roadmap —
 - **Tracking** — update wiki page statuses as work progresses (Idea → Planned → In Progress → Done)
 
 ## How It Differs from Feature Builder Agent
-| | AI Roadmap Manager | Feature Builder Agent |
+| | Roadmap Management Agent | Feature Builder Agent |
 |---|---|---|
 | **Role** | Strategist — decides *what* to build and *when* | Builder — *implements* the feature |
 | **Trigger** | Monitors roadmap continuously | Triggered per-feature by the manager |
