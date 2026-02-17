@@ -91,14 +91,22 @@ gh project item-list 1 --owner bh679 --format json
   1. Update the first line to: `**Status:** Planned | **Priority:** <priority> | **Approved:** No`
   2. Add an `## Approval` section at the bottom of the page (see Approval Template below)
 
-### 3. Prioritization — Rank the Roadmap
+### 3. Estimation — Set Time, Difficulty & Dependencies
+- For every feature on the project board, fill in these fields:
+  - **Time Estimate** — how long to implement: `1-2 hours`, `3-5 hours`, `1 day`, `2-3 days`, `1 week+`
+  - **Difficulty** — how hard it is: `Trivial`, `Easy`, `Medium`, `Hard`, `Complex`
+  - **Dependencies** — free-form text listing which other features must be done first (e.g. "User Account System, Local-First Game Persistence")
+- Update these estimates as plans become more detailed or scope changes
+- These fields help prioritize work and give the user visibility into effort
+
+### 4. Prioritization — Rank the Roadmap
 - Evaluate approved items based on:
   - **Priority** (High / Medium / Low)
   - **Dependencies** — can it be built now, or does it depend on other features?
-  - **Complexity** — estimated effort
+  - **Time Estimate** and **Difficulty** — estimated effort and complexity
 - Keep the [[Roadmap]] page ordered with highest-priority items first in each section
 
-### 4. Tracking — Update Statuses
+### 5. Tracking — Update Statuses
 - Update wiki page statuses as work progresses:
   - **Idea** — suggested, not yet planned
   - **Planned** — implementation plan written, awaiting approval
@@ -108,13 +116,13 @@ gh project item-list 1 --owner bh679 --format json
 - After updating any wiki page, commit and push the wiki repo
 - **Also update the GitHub Project item** — set the Status field to match the wiki status. Both must stay in sync.
 
-### 5. Approval Checking
+### 6. Approval Checking
 - Before any feature can be built, check the first line for `**Approved:** Yes`
 - ONLY the user can set Approved to Yes — the agent must NEVER do this (in wiki or project board)
 - When the agent sees `**Approved:** Yes`, update Status to `Approved` in both the wiki page and the GitHub Project item
 - A feature is ready for implementation only when Status is `Approved`
 
-### 6. Convert to Issue
+### 7. Convert to Issue
 When a feature reaches `Approved` status, convert the draft project item to a GitHub Issue so it can be picked up for implementation:
 1. Create the issue:
    ```bash
@@ -129,7 +137,7 @@ When a feature reaches `Approved` status, convert the draft project item to a Gi
 
 This is important because GitHub Issues can trigger Claude Code Action (`@claude`), can be assigned, and get linked to PRs.
 
-### 7. Delegation — Hand Off to Dev Agent
+### 8. Delegation — Hand Off to Dev Agent
 - When a feature is "Approved" and has a GitHub Issue, it is ready for the [[Dev Agent]] to pick up
 - The Dev Agent is powered by Claude Code GitHub Action (`claude-code-action`) — it triggers automatically when an issue is assigned to `claude[bot]` or `@claude` is mentioned
 - The highest-priority approved item should be built first

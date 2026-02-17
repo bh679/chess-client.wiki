@@ -20,7 +20,8 @@ An AI instance and system that manages building and prioritizing the roadmap —
 - **Intake** — monitor for new feature suggestions (issues, wiki edits)
 - **Planning** — generate implementation plans for new suggestions, including which repos are affected (`bh679/Chess`, `bh679/chess-api`, or both)
 - **Repo scoping** — every feature plan must include a `## Repos Affected` section so the Dev Agent knows which repos to branch and deploy
-- **Prioritization** — rank approved items by priority, dependencies, and effort
+- **Estimation** — for each feature, set Time Estimate (1-2 hours / 3-5 hours / 1 day / 2-3 days / 1 week+), Difficulty (Trivial / Easy / Medium / Hard / Complex), and Dependencies on the GitHub Project board
+- **Prioritization** — rank approved items by priority, dependencies, effort, and difficulty
 - **Delegation** — hand off prioritized work to the [[Dev Agent]]
 - **Approval checking** — check for `Approved: Yes` before delegating any feature for implementation
 - **Tracking** — update wiki page statuses as work progresses (Idea → Planned → Approved → In Progress → Done)
