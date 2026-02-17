@@ -12,8 +12,9 @@ An AI instance and system that manages building and prioritizing the roadmap —
 3. **Agent submits for approval** — sets `Approved: No` on the metadata line, adds an `## Approval` section with checkboxes
 4. **User approves the plan** — reviews the page, checks the boxes, changes `Approved: No` → `Approved: Yes`
 5. **Agent detects approval** — sees `Approved: Yes`, updates Status to `Approved`, prioritizes among other approved items
-6. **[[Feature Builder Agent]] picks it up** — takes the highest-priority approved item and starts building it in a dev branch via Claude Code CLI
-7. **PR opened for review** — human reviews, provides feedback, merges
+6. **[[Feature Builder Agent]] picks it up** — builds the feature on `dev/<feature-slug>` branch, deploys to dev site for testing
+7. **Feature Builder opens a PR** — `dev/<feature-slug>` → `main`, links to wiki page and dev site URL
+8. **User tests and merges** — reviews the dev site, merges the PR into main if satisfied
 
 ## Responsibilities
 - **Intake** — monitor for new feature suggestions (issues, wiki edits)
