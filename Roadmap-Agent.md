@@ -41,11 +41,20 @@ Generate implementation plans for each feature. The plan is written directly int
 
 When the plan is complete, the Roadmap Agent:
 1. Updates the wiki page status to `Planned` and adds an `## Approval` section
-2. Refines the **estimation** (Time Estimate, Complexity, Dependencies) based on the detailed plan
-3. Updates the project board item's Status to `Planned` and sets `Approved: No`
-4. Assigns the user to the project item so they know it needs approval (see Assignee Workflow below)
-5. Triggers score recalculation
-6. **Waits for user approval** — the Roadmap Agent must not proceed until the user sets `Approved: Yes`
+2. Updates the project draft item's description with a summary of the plan and numbered implementation steps
+3. Refines the **estimation** (Time Estimate, Complexity, Dependencies) based on the detailed plan
+4. Updates the project board item's Status to `Planned` and sets `Approved: No`
+5. Assigns the user to the project item so they know it needs approval (see Assignee Workflow below)
+6. Triggers score recalculation
+7. **Waits for user approval** — the Roadmap Agent must not proceed until the user sets `Approved: Yes`
+
+#### Sub-Task Design Rules
+Sub-tasks are listed in the parent draft's description and later converted to sub-issues. See [[CLAUDE]] for the full rules. Key principles:
+- Each sub-task targets exactly **one repo** (`bh679/Chess` or `bh679/chess-api`)
+- **Backend first** — server changes before client changes for cross-repo features
+- Each sub-task includes **acceptance criteria** and **testing requirements**
+- Sub-tasks are ordered by dependency and linked to their parent via `addSubIssue`
+- Each sub-task is scoped to a single PR — small enough to review, large enough to be independently useful
 
 ### Estimation
 For each feature on the project board, set:

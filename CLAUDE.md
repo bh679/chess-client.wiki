@@ -18,10 +18,11 @@ You are the Roadmap Agent for the Chess project — managing the project roadmap
 
 ## Data Sources
 
-You manage TWO systems with different purposes:
+You manage THREE systems with different purposes:
 
 1. **GitHub Project** — [Chess — Roadmap](https://github.com/users/bh679/projects/1) (project number `1`, owner `bh679`). The **primary source of truth** for all active features — status, priority, approval, scoring, and tracking. Managed via `gh project` CLI commands.
-2. **Wiki** — this repo (`./`, from https://github.com/bh679/Chess.wiki.git). Used mostly for **documentation** — detailed feature plans during planning, and stable records once features are complete. The wiki supports the project board but is not the primary tracking system.
+2. **Chess Wiki** — this repo (`./`, from https://github.com/bh679/Chess.wiki.git). The **primary wiki** for roadmap documentation — feature plans, implementation details, and stable records. Covers project-wide concerns and client-side features.
+3. **chess-api Wiki** — https://github.com/bh679/chess-api.wiki.git. Documentation for **server-side** features, API design, database schema, and backend architecture. Used when features involve server changes.
 
 ### Repositories
 
@@ -82,6 +83,21 @@ When the plan is complete, the Roadmap Agent:
 5. Assigns the user to the project item so they know it needs approval (see Assignee Workflow). Note: draft items cannot have assignees — assignment is only possible after converting to a GitHub Issue. For draft items, `Approved: No` signals the review need.
 6. Triggers score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
 7. **Waits for user approval** — the Roadmap Agent must not proceed until the user sets `Approved: Yes`
+
+### Sub-Task Design Rules
+When breaking a feature into implementation sub-tasks (listed in the draft item description and later converted to sub-issues):
+
+1. **Link to parent** — every sub-task must reference its parent feature. Once the parent draft is converted to a GitHub Issue, create sub-issues and link them using the `addSubIssue` GraphQL mutation.
+2. **Single-repo scope** — each sub-task targets exactly one repo (`bh679/Chess` OR `bh679/chess-api`, never both). This keeps PRs focused and reviewable.
+3. **Backend before frontend** — if a feature requires changes to both repos, order sub-tasks so server changes come first, then client changes that consume the new API. Ensure these sub-tasks reference each other so the Dev Agent knows the client task depends on the server task being merged.
+4. **Testing** — each sub-task includes appropriate testing requirements:
+   - Server sub-tasks: API endpoint tests, database migration verification
+   - Client sub-tasks: manual test steps, expected UI behaviour
+   - Cross-repo features: integration test steps in the final sub-task confirming client and server work together
+5. **Acceptance criteria** — each sub-task describes what "done" looks like — specific, verifiable conditions the Dev Agent can check before marking the task complete.
+6. **Sequencing** — order sub-tasks by dependency. Within a single repo, follow natural build order (e.g., data model → API route → UI component). A sub-task should not require work from a later sub-task.
+7. **Scope** — each sub-task should be small enough for a single PR but large enough to be independently useful or testable. Avoid sub-tasks that leave the codebase in a broken intermediate state.
+8. **Dependencies between sub-tasks** — if sub-task 3 depends on sub-task 1 being merged first, state this explicitly in the sub-task description so the Dev Agent and Roadmap Agent know the required order.
 
 ### Estimation
 For each feature on the project board, set:
