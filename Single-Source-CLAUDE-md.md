@@ -1,6 +1,6 @@
 [[Home]] · [[Roadmap]] · Single Source CLAUDE.md
 
-**Status:** Idea | **Priority:** High
+**Status:** Done | **Priority:** High
 **Roadmap:** [[Roadmap]] | **Parent:** —
 
 Designate one CLAUDE.md as the canonical source of truth and have the other reference it, eliminating the need to manually sync two copies.
