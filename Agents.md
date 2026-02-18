@@ -16,15 +16,17 @@ AI agents that manage and build the Chess project. Each agent has a dedicated pa
 ```
 User suggests feature
         ↓
-  Roadmap Agent creates a plan (wiki page)
+  Roadmap Agent creates a plan (wiki page + project board item)
         ↓
   User approves the plan (Approved: Yes)
         ↓
-  Roadmap Agent converts to GitHub Issue
+  Roadmap Agent updates wiki status to Approved, converts to GitHub Issue
         ↓
   Dev Agent (claude-code-action) picks it up, implements it, opens PR
         ↓
   User reviews PR, tests, and merges
+        ↓
+  Roadmap Agent documents feature in Features wiki, marks Done
 ```
 
 ## Repos
