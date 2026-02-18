@@ -1,4 +1,5 @@
-**Status:** Idea | **Priority:** Medium
+**Status:** Planned | **Priority:** Medium | **Approved:** No
+**Roadmap:** [[Roadmap]] | **Parent:** —
 
 Add filter controls to the Game Browser (Game History modal) so users can narrow down the game list by completion status, winner, player type, and other criteria.
 
