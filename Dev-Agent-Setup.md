@@ -156,8 +156,10 @@ For features that span both `Chess` and `chess-api`:
 | `Planned` | Roadmap Agent | Plan written, `Approved: No` |
 | `Approved` | User | User sets `Approved: Yes` |
 | `In Development` | Roadmap Agent | Issue created, Dev Agent working |
-| `Testing` | Roadmap Agent | PR open, awaiting user review |
-| `Done` | User/Roadmap Agent | User merged PR, Roadmap Agent updates status |
+| `Ready for Testing` | Roadmap Agent | PR open, deployed to dev site, awaiting user testing |
+| `Testing` | User/Roadmap Agent | User is actively testing |
+| `Merge Approved` | User | User approved PR, merged |
+| `Done` | Roadmap Agent | Feature documented, status updated |
 
 ## User Testing & Merge Flow
 

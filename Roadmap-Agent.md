@@ -14,7 +14,7 @@ The Roadmap Agent is the project strategist — an AI agent that manages the ful
 - **Estimation** — sets Time Estimate, Complexity, and Dependencies; triggers [[Scoring]]
 - **Approval** — submits plans for user approval, never approves its own work
 - **Delegation** — converts approved items to GitHub Issues and assigns [[Dev Agent]]
-- **Tracking** — updates statuses through the lifecycle: Idea → Planned → Approved → In Development → Testing → Merge Approved → Done
+- **Tracking** — updates statuses through the lifecycle: Idea → Planned → Approved → In Development → Ready for Testing → Testing → Merge Approved → Done
 
 ## How It Differs from Dev Agent
 

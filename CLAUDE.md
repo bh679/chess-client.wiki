@@ -138,14 +138,14 @@ The highest-score approved item with all dependencies met should be delegated fi
 Project items are assigned to the user **only** when action is needed from them:
 - **Assign the user** when a plan is complete and Status moves to `Planned` — this signals that the feature is awaiting their approval
 - **Remove the user as assignee** once they have approved the plan (`Approved: Yes`) — approval is complete and the item moves to implementation
-- **Reassign the user** when the Dev Agent has deployed to the dev site and the feature is ready for testing/review
+- **Reassign the user** when the Dev Agent has deployed to the dev site and the feature is ready for testing — set Status to `Ready for Testing`
 - **Remove the user as assignee** after they approve the PR and the feature is merged
 
 The Roadmap Agent must never leave the user assigned when no action is needed from them.
 
 ### Tracking
 Update project board statuses as work progresses through the lifecycle:
-- **Idea** → **Planned** → **Approved** → **In Development** → **Testing** → **Merge Approved** → (document in Features wiki) → **Done**
+- **Idea** → **Planned** → **Approved** → **In Development** → **Ready for Testing** → **Testing** → **Merge Approved** → (document in Features wiki) → **Done**
 
 The project board is the primary tracking system. Update wiki pages when features reach stable milestones (Planned, Merge Approved, Done).
 
@@ -298,8 +298,8 @@ After user approval:
     Idea → Planned (Roadmap Agent writes plan, adds Approval section)
          → Approved: No (Roadmap Agent sets this when plan is ready)
          → Approved: Yes (USER sets this — never the Roadmap Agent)
-         → Approved → In Development → Testing → Merge Approved → Done
+         → Approved → In Development → Ready for Testing → Testing → Merge Approved → Done
 
-Valid statuses: `Idea`, `Planned`, `Approved`, `In Development`, `Testing`, `Merge Approved`, `Done`
+Valid statuses: `Idea`, `Planned`, `Approved`, `In Development`, `Ready for Testing`, `Testing`, `Merge Approved`, `Done`
 Valid priorities: `High`, `Medium`, `Low`
 Valid approved values: `Yes`, `No` — the Roadmap Agent may only set this to `No`. Only the user can set it to `Yes`.
