@@ -29,6 +29,7 @@ Items with Status **Done** get **Score = 0** (they no longer need to be prioriti
 | Approved | +2 |
 | In Development | +3 |
 | Testing | +4 |
+| Merge Approved | +5 |
 | Done | Score = 0 |
 
 ### Dependency Bonus
