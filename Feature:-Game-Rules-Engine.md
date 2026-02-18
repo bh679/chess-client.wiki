@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Game Rules Engine
 
 # Feature: Game Rules Engine
 

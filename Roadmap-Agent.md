@@ -1,4 +1,4 @@
-[[Home]] · [[Agents]]
+[[Home]] · [[Agents]] · Roadmap Agent
 
 **Status:** Idea | **Priority:** High
 

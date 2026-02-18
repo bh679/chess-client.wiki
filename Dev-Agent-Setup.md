@@ -1,4 +1,4 @@
-[[Home]] · [[Agents]] · [[Dev Agent]]
+[[Home]] · [[Agents]] · [[Dev Agent]] · Dev Agent Setup
 
 # Dev Agent — Setup Guide
 

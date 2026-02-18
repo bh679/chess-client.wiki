@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Settings Panel
 
 # Feature: Settings Panel
 

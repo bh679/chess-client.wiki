@@ -1,4 +1,4 @@
-[[Home]] · [[Roadmap]]
+[[Home]] · [[Roadmap]] · Local-First Game Persistence
 
 # Plan: Local-First Game Persistence with Server Sync
 

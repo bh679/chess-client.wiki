@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Server Sync
 
 # Feature: Server Sync
 

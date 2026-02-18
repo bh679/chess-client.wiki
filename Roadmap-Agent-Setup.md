@@ -1,4 +1,4 @@
-[[Home]] · [[Agents]] · [[Roadmap Agent]]
+[[Home]] · [[Agents]] · [[Roadmap Agent]] · Roadmap Agent Setup
 
 # Roadmap Agent Setup
 

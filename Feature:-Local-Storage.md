@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Local Storage
 
 # Feature: Local Storage
 

@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Combat Animations
 
 # Feature: Combat Animations
 

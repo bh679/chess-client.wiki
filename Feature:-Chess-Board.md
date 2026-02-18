@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Chess Board
 
 # Feature: Chess Board
 

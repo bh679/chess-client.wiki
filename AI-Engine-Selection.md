@@ -1,4 +1,4 @@
-[[Home]] · [[Roadmap]]
+[[Home]] · [[Roadmap]] · AI Engine Selection
 
 **Status:** Planned | **Priority:** Medium | **Approved:** No
 **Roadmap:** [[Roadmap]] | **Parent:** —

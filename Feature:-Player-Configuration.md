@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Player Configuration
 
 # Feature: Player Configuration
 

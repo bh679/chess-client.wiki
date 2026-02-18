@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Move Animations
 
 # Feature: Move Animations
 

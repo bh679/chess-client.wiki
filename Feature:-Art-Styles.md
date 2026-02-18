@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Art Styles
 
 # Feature: Art Styles
 

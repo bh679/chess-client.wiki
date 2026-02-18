@@ -1,4 +1,4 @@
-[[Home]] · [[Roadmap]]
+[[Home]] · [[Roadmap]] · Local-First Game Persistence
 
 **Status:** Planned | **Priority:** High
 

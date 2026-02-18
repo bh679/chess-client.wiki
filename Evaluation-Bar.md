@@ -1,4 +1,4 @@
-[[Home]] · [[Roadmap]]
+[[Home]] · [[Roadmap]] · Evaluation Bar
 
 **Status:** Planned | **Priority:** Medium | **Approved:** No
 **Roadmap:** [[Roadmap]] | **Parent:** —

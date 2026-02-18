@@ -1,4 +1,4 @@
-[[Home]] · [[Roadmap]]
+[[Home]] · [[Roadmap]] · Live Spectating
 
 **Status:** Planned | **Priority:** High | **Approved:** No
 

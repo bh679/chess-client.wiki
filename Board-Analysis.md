@@ -1,4 +1,4 @@
-[[Home]] · [[Roadmap]]
+[[Home]] · [[Roadmap]] · Board Analysis
 
 **Status:** Planned | **Priority:** Medium | **Approved:** No
 **Roadmap:** [[Roadmap]] | **Parent:** —

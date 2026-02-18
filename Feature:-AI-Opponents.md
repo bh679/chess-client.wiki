@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · AI Opponents
 
 # Feature: AI Opponents
 

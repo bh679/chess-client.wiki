@@ -1,4 +1,4 @@
-[[Home]] · [[Roadmap]]
+[[Home]] · [[Roadmap]] · Single Source CLAUDE.md
 
 **Status:** Idea | **Priority:** High
 **Roadmap:** [[Roadmap]] | **Parent:** —

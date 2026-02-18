@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Responsive Design
 
 # Feature: Responsive Design
 

@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Time Controls
 
 # Feature: Time Controls
 

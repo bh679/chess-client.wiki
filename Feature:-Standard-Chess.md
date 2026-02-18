@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Standard Chess
 
 # Feature: Standard Chess
 

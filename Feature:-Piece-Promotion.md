@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Piece Promotion
 
 # Feature: Piece Promotion
 

@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Archive Browser
 
 # Feature: Archive Browser
 

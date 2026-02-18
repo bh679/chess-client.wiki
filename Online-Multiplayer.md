@@ -1,4 +1,4 @@
-[[Home]] · [[Roadmap]]
+[[Home]] · [[Roadmap]] · Online Multiplayer
 
 **Status:** Planned | **Priority:** High | **Approved:** No
 **Roadmap:** [[Roadmap]] | **Parent:** —

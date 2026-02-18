@@ -1,4 +1,4 @@
-[[Home]] · [[Roadmap]]
+[[Home]] · [[Roadmap]] · Blogging Agent
 
 **Status:** Planned | **Priority:** Medium | **Approved:** No
 **Roadmap:** [[Roadmap]] | **Parent:** —

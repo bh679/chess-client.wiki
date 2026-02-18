@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · Game Browser
 
 # Feature: Game Browser
 

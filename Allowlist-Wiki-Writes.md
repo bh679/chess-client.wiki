@@ -1,4 +1,4 @@
-[[Home]] · [[Roadmap]]
+[[Home]] · [[Roadmap]] · Allowlist Wiki Writes
 
 **Status:** Idea | **Priority:** High
 **Roadmap:** [[Roadmap]] | **Parent:** —

@@ -1,4 +1,4 @@
-[[Home]] · [[Roadmap]]
+[[Home]] · [[Roadmap]] · User Account System
 
 **Status:** Planned | **Priority:** High | **Approved:** No
 **Roadmap:** [[Roadmap]] | **Parent:** —

@@ -1,4 +1,4 @@
-[[Home]] · [[Agents]] · [[Dev Agent]]
+[[Home]] · [[Agents]] · [[Dev Agent]] · Dev Agent Prompts
 
 **Status:** Idea | **Priority:** High
 

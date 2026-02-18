@@ -1,4 +1,4 @@
-[[Home]] · [[Features]]
+[[Home]] · [[Features]] · AI vs AI
 
 # Feature: AI vs AI
 
