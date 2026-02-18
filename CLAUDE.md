@@ -132,6 +132,12 @@ Update project board statuses as work progresses through the lifecycle:
 
 The project board is the primary tracking system. Update wiki pages when features reach stable milestones (Planned, Done).
 
+When a feature reaches **Done**:
+1. Close the GitHub Issue — verify it was auto-closed by the PR merge; if not, close it manually
+2. Set project board Status to `Done`
+3. Update wiki page status to `Done`
+4. Trigger score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
+
 After updating any wiki page, commit and push:
 
     git pull origin master
