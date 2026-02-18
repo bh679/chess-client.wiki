@@ -1,0 +1,40 @@
+# Features
+
+Comprehensive documentation of all implemented features in the Chess client application.
+
+## Core Gameplay
+- [[Feature: Chess Board]] — interactive board with drag-and-drop, click-to-move, and touch support
+- [[Feature: Game Rules Engine]] — move validation, check/checkmate/stalemate detection, draw conditions
+- [[Feature: Piece Promotion]] — modal dialog for pawn promotion choices
+
+## Game Modes
+- [[Feature: Standard Chess]] — classic chess with standard starting position
+- [[Feature: Chess960]] — Fischer Random Chess with randomized back rank
+- [[Feature: Combat Animations]] — dramatic capture animations with sprite effects
+
+## AI System
+- [[Feature: AI Opponents]] — Stockfish WASM engine with configurable ELO per side
+- [[Feature: AI vs AI]] — watch two AI opponents play each other
+
+## Time Controls
+- [[Feature: Time Controls]] — preset and custom time controls with increment support
+
+## Player Management
+- [[Feature: Player Configuration]] — editable names, player type toggling, ELO display
+
+## Visual Customisation
+- [[Feature: Art Styles]] — four piece design themes (Classic, Pixel, Neo, Fish)
+- [[Feature: Move Animations]] — smooth piece movement and last-move highlighting
+
+## Game History
+- [[Feature: Game Browser]] — browse and filter local and public game history
+- [[Feature: Replay Viewer]] — step-through game playback with clock reconstruction
+
+## Persistence
+- [[Feature: Local Storage]] — local-first game persistence with automatic save
+- [[Feature: Server Sync]] — background synchronisation with chess-api server
+
+## UI & Settings
+- [[Feature: Settings Panel]] — configurable game options and preferences
+- [[Feature: Responsive Design]] — mobile, tablet, and desktop layout support
+- [[Feature: Archive Browser]] — navigate to previous deployed versions
