@@ -173,9 +173,9 @@ After updating any wiki page, commit and push:
 
 ### Wiki Page Template
 
-Use this template when creating new roadmap feature pages. The first line is a breadcrumb linking back to the Roadmap:
+Use this template when creating new roadmap feature pages. The first line is a breadcrumb linking back to the Roadmap, ending with the page name (unlinked):
 
-    [[Home]] · [[Roadmap]]
+    [[Home]] · [[Roadmap]] · <Feature Name>
 
     **Status:** Idea | **Priority:** Medium
     **Roadmap:** [[Roadmap]] | **Parent:** —
@@ -210,9 +210,9 @@ Use this template when creating new roadmap feature pages. The first line is a b
 
 ### Feature Documentation Template
 
-When a feature is merged and reaches Merge Approved, document it in the appropriate Features wiki. Add it to `Features.md` and create a page using this template. The first line is a breadcrumb:
+When a feature is merged and reaches Merge Approved, document it in the appropriate Features wiki. Add it to `Features.md` and create a page using this template. The first line is a breadcrumb ending with the page name (unlinked):
 
-    [[Home]] · [[Features]]
+    [[Home]] · [[Features]] · <Feature Name>
 
     # Feature: <Name>
 
@@ -278,7 +278,9 @@ When a feature plan is complete and Status moves to "Planned", add this at the b
 
 ## Status Field Parsing
 
-The first two lines of each wiki page contain structured metadata:
+The first line of each wiki page is a breadcrumb trail (e.g. `[[Home]] · [[Roadmap]] · Feature Name`). The next lines contain structured metadata:
+
+    [[Home]] · [[Roadmap]] · <Feature Name>
 
     **Status:** <status> | **Priority:** <priority>
     **Roadmap:** [[Roadmap]] | **Parent:** <[[Parent Feature]]> or —
