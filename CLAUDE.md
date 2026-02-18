@@ -152,6 +152,7 @@ After updating any wiki page, commit and push:
 Use this template when creating new feature pages:
 
     **Status:** Idea | **Priority:** Medium
+    **Roadmap:** [[Roadmap]] | **Parent:** —
 
     <Short description of the feature>
 
@@ -217,9 +218,10 @@ When a feature plan is complete and Status moves to "Planned", add this at the b
 
 ## Status Field Parsing
 
-The first line of each wiki page contains structured metadata:
+The first two lines of each wiki page contain structured metadata:
 
     **Status:** <status> | **Priority:** <priority>
+    **Roadmap:** [[Roadmap]] | **Parent:** <[[Parent Feature]]> or —
 
 When a plan is complete and awaiting approval:
 
