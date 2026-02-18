@@ -79,7 +79,7 @@ When the plan is complete, the Roadmap Agent:
 2. Updates the project draft item's description with a summary of the plan, and ensures draft sub-items (with descriptions) are created and linked for each implementation step
 3. Refines the estimation (Time Estimate, Complexity, Dependencies) based on the detailed plan
 4. Updates the project board item's Status to `Planned` and sets `Approved: No`
-5. Assigns the user to the project item so they know it needs approval (see Assignee Workflow)
+5. Assigns the user to the project item so they know it needs approval (see Assignee Workflow). Note: draft items cannot have assignees — assignment is only possible after converting to a GitHub Issue. For draft items, `Approved: No` signals the review need.
 6. Triggers score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
 7. **Waits for user approval** — the Roadmap Agent must not proceed until the user sets `Approved: Yes`
 
