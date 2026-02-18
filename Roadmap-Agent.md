@@ -35,7 +35,7 @@ Generate implementation plans for each feature. The plan is written directly int
 - A clear description of what the feature does
 - Workflow steps
 - **Repos Affected** — which repos need changes (`bh679/Chess`, `bh679/chess-api`, or both)
-- Implementation approach with specific steps, broken into draft issues as sub-items on the project board (ordered by implementation sequence)
+- Implementation approach with specific numbered steps (included in the project draft item's description alongside the plan summary)
 - Files likely affected (organized by repo if multi-repo)
 - Dependencies with their current statuses
 

@@ -70,13 +70,13 @@ Generate implementation plans for each feature. The plan is written directly int
 - A clear description of what the feature does
 - Workflow steps
 - **Repos Affected** — which repos need changes (`bh679/Chess`, `bh679/chess-api`, or both)
-- Implementation approach with specific steps, broken into draft issues as sub-items on the project board. Always order sub-items by implementation sequence.
+- Implementation approach with specific numbered steps (included in the project draft item's description alongside the plan summary)
 - Files likely affected (organised by repo if multi-repo)
 - Dependencies with their current statuses
 
 When the plan is complete, the Roadmap Agent:
 1. Updates the wiki page status to `Planned` and adds an `## Approval` section (see Templates below)
-2. Updates the project draft item's description with a summary of the plan, and ensures draft sub-items (with descriptions) are created and linked for each implementation step
+2. Updates the project draft item's description with a summary of the plan and numbered implementation steps
 3. Refines the estimation (Time Estimate, Complexity, Dependencies) based on the detailed plan
 4. Updates the project board item's Status to `Planned` and sets `Approved: No`
 5. Assigns the user to the project item so they know it needs approval (see Assignee Workflow). Note: draft items cannot have assignees — assignment is only possible after converting to a GitHub Issue. For draft items, `Approved: No` signals the review need.
