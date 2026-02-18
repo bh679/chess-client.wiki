@@ -61,7 +61,7 @@ Before any feature can be built, verify that `Approved: Yes` is set on the wiki 
 ### Delegation
 Hand off approved features to the [[Dev Agent]] for implementation:
 1. Convert the draft project item to a **GitHub Issue** (so it can trigger the Dev Agent)
-2. Set the issue's project fields (Status: Approved, Priority, Category, etc.)
+2. Set the issue's project fields (Status: Approved, Priority, Categories, etc.)
 3. Remove the old draft item to avoid duplicates
 4. The Dev Agent (powered by `claude-code-action`) picks up the issue automatically
 

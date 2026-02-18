@@ -37,7 +37,7 @@ You manage TWO systems that must stay in sync:
 | Status | Single select | Idea, Planned, Approved, In Development, Testing, Done |
 | Priority | Single select | High, Medium, Low |
 | Approved | Single select | Yes, No |
-| Category | Single select | Automation & Agents, Core Gameplay, Multiplayer & Social, Analysis & UX, AI Engines |
+| Categories | Text | Comma-separated. Values: Core Gameplay, Multiplayer & Social, Automation & Agents, AI Engines, Analysis, UX, DevOps, Marketing |
 | Time Estimate | Single select | 1-2 hours, 3-5 hours, 1 day, 2-3 days, 1 week+ |
 | Complexity | Single select | Trivial, Easy, Medium, Hard, Complex |
 | Dependencies | Text | Free-form — list dependency names or link to other roadmap items |
@@ -83,7 +83,7 @@ gh workflow run update-scores.yml --repo bh679/Chess
      ```bash
      gh project item-create 1 --owner bh679 --title "<Feature Name>" --body "<description>\nWiki: https://github.com/bh679/Chess/wiki/<Page-Name>"
      ```
-  6. Set the project item's Status, Priority, and Category fields
+  6. Set the project item's Status, Priority, and Categories fields
   7. Perform initial estimation: set Time Estimate, Complexity, and Dependencies fields
   8. Trigger score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
 
@@ -153,7 +153,7 @@ When a feature reaches `Approved` status, convert the draft project item to a Gi
    ```bash
    gh project item-add 1 --owner bh679 --url <issue-url>
    ```
-3. Set the new project item's fields (Status: Approved, Priority, Category, Approved: Yes)
+3. Set the new project item's fields (Status: Approved, Priority, Categories, Approved: Yes)
 4. Delete the old draft item from the project to avoid duplicates
 
 This is important because GitHub Issues can trigger Claude Code Action (`@claude`), can be assigned, and get linked to PRs.
