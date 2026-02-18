@@ -1,3 +1,5 @@
+[[Home]]
+
 # Features
 
 Comprehensive documentation of all implemented features in the Chess client application.

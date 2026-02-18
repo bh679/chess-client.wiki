@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Combat Animations
 
 **Status:** Implemented | **Module:** `js/combat.js`, `css/combat-enhanced.css` | **Category:** Game Modes

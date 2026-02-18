@@ -1,3 +1,5 @@
+[[Home]] · [[Agents]] · [[Roadmap Agent]]
+
 # Roadmap Agent Setup
 
 Instructions for setting up a Claude Code instance to act as the [[Roadmap Agent]] — managing the project roadmap, triaging feature requests, and coordinating implementation.

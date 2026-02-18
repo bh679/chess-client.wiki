@@ -1,3 +1,5 @@
+[[Home]] · [[Roadmap]]
+
 # Plan: Local-First Game Persistence with Server Sync
 
 ## Context

@@ -1,3 +1,5 @@
+[[Home]] · [[Agents]]
+
 **Status:** Idea | **Priority:** Low
 
 _Future version of the [[Roadmap Agent]] that runs autonomously — monitoring GitHub Issues and wiki edits without needing direct user prompts._

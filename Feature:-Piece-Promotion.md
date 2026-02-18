@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Piece Promotion
 
 **Status:** Implemented | **Module:** `js/board.js` | **Category:** Core Gameplay

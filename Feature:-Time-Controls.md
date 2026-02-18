@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Time Controls
 
 **Status:** Implemented | **Module:** `js/timer.js`, `js/app.js` | **Category:** Time Controls

@@ -1,3 +1,5 @@
+[[Home]] · [[Agents]] · [[Dev Agent]]
+
 **Status:** Idea | **Priority:** High
 
 Standard prompts, rules, and conventions that the Dev Agent (and any future agents) must follow when working on the Chess project.

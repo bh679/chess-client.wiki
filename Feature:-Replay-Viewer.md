@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Replay Viewer
 
 **Status:** Implemented | **Module:** `js/replay.js` | **Category:** Game History

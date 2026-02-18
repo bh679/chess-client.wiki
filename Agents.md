@@ -1,3 +1,5 @@
+[[Home]]
+
 # Agents
 
 AI agents that manage and build the Chess project. Each agent has a dedicated page describing its role and a setup/instructions page for configuring Claude Code.

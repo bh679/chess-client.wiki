@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Move Animations
 
 **Status:** Implemented | **Module:** `js/board.js` | **Category:** Visual Customisation

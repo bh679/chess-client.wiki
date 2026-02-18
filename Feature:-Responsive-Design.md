@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Responsive Design
 
 **Status:** Implemented | **Module:** `css/style.css`, `index.html` | **Category:** UI & Settings

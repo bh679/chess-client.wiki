@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Game Rules Engine
 
 **Status:** Implemented | **Module:** `js/game.js`, `js/chess.js` | **Category:** Core Gameplay

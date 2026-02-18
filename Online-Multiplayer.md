@@ -1,3 +1,5 @@
+[[Home]] · [[Roadmap]]
+
 **Status:** Planned | **Priority:** High | **Approved:** No
 **Roadmap:** [[Roadmap]] | **Parent:** —
 

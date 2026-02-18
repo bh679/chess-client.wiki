@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Standard Chess
 
 **Status:** Implemented | **Module:** `js/game.js`, `js/app.js` | **Category:** Game Modes

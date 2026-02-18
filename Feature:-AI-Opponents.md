@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: AI Opponents
 
 **Status:** Implemented | **Module:** `js/ai.js` | **Category:** AI System

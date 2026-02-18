@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: AI vs AI
 
 **Status:** Implemented | **Module:** `js/ai.js`, `js/app.js` | **Category:** AI System

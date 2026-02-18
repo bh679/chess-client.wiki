@@ -1,3 +1,5 @@
+[[Home]] · [[Agents]]
+
 **Status:** Idea | **Priority:** High
 
 _Full name: Dev Agent. Previously "Feature Agent", "Feature Builder Agent", "Roadmap Automation"._

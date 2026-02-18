@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Chess Board
 
 **Status:** Implemented | **Module:** `js/board.js` | **Category:** Core Gameplay

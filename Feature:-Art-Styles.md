@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Art Styles
 
 **Status:** Implemented | **Module:** `js/board.js`, `js/app.js` | **Category:** Visual Customisation

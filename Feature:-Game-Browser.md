@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Game Browser
 
 **Status:** Implemented | **Module:** `js/browser.js` | **Category:** Game History

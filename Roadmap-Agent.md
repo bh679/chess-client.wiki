@@ -1,3 +1,5 @@
+[[Home]] · [[Agents]]
+
 **Status:** Idea | **Priority:** High
 
 _Full name: Roadmap Management Agent. Previously "AI Roadmap Manager"._

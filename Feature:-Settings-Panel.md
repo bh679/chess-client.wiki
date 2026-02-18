@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Settings Panel
 
 **Status:** Implemented | **Module:** `js/app.js` | **Category:** UI & Settings

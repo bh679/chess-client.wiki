@@ -1,3 +1,5 @@
+[[Home]]
+
 # Scoring
 
 The **Score** field on the GitHub Project board auto-ranks features by surfacing high-impact, low-effort items that are furthest along in the pipeline and that unlock the most downstream work.

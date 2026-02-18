@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Player Configuration
 
 **Status:** Implemented | **Module:** `js/app.js` | **Category:** Player Management

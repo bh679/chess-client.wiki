@@ -1,3 +1,5 @@
+[[Home]] · [[Agents]] · [[Dev Agent]]
+
 # Dev Agent — Setup Guide
 
 How to set up the [[Dev Agent]] — powered by [Claude Code GitHub Action](https://github.com/anthropics/claude-code-action) (`anthropics/claude-code-action@v1`). The agent is triggered by GitHub Issues and implements features by creating branches and opening PRs.

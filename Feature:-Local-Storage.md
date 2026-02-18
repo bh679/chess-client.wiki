@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Local Storage
 
 **Status:** Implemented | **Module:** `js/database.js` | **Category:** Persistence

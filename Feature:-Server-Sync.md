@@ -1,3 +1,5 @@
+[[Home]] · [[Features]]
+
 # Feature: Server Sync
 
 **Status:** Implemented | **Module:** `js/database.js` | **Category:** Persistence
