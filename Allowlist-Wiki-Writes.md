@@ -1,6 +1,6 @@
 [[Home]] · [[Roadmap]] · Allowlist Wiki Writes
 
-**Status:** Idea | **Priority:** High
+**Status:** Planned | **Priority:** High | **Approved:** No
 **Roadmap:** [[Roadmap]] | **Parent:** —
 
 Eliminate the repeated permission prompts when the Roadmap Agent creates new wiki pages, by configuring Claude Code's `allowedTools` to pre-authorise file writes within the wiki directories.
@@ -11,73 +11,68 @@ Every time the Roadmap Agent creates a new wiki page (feature plans, feature doc
 
 This friction slows down the workflow and requires the user to babysit the agent during bulk operations.
 
-## Proposed Solution
+## Workflow
 
-Add an `.claude/settings.json` (or `.claude/settings.local.json`) file in each wiki repo that pre-authorises write operations within the repo directory. Claude Code supports an `allowedTools` configuration that can grant blanket permission for specific tool+path patterns.
-
-### Option A: Project-level settings (recommended)
-
-Create `.claude/settings.json` in both wiki repos:
-
-**Chess wiki (`bh679/Chess.wiki`):**
-```json
-{
-  "permissions": {
-    "allow": [
-      "Write(/Users/*/Projects/Chess/Wiki/**)",
-      "Edit(/Users/*/Projects/Chess/Wiki/**)"
-    ]
-  }
-}
-```
-
-**chess-api wiki (`bh679/chess-api.wiki`):**
-```json
-{
-  "permissions": {
-    "allow": [
-      "Write(/Users/*/Projects/*/chess-api.wiki/**)",
-      "Edit(/Users/*/Projects/*/chess-api.wiki/**)"
-    ]
-  }
-}
-```
-
-### Option B: User-level settings
-
-Add to `~/.claude/settings.json`:
-```json
-{
-  "permissions": {
-    "allow": [
-      "Write(~/Projects/Chess/Wiki/**)",
-      "Edit(~/Projects/Chess/Wiki/**)"
-    ]
-  }
-}
-```
-
-This is broader but covers any wiki the user works with.
-
-### Option C: Per-session allowlist via CLI flag
-
-When launching Claude Code for roadmap work, pass:
-```bash
-claude --allowedTools "Write,Edit"
-```
-
-This grants write/edit permission for the entire session. Simplest but least granular.
-
-## Recommendation
-
-**Option A** is the best balance — it's scoped to the wiki directories only, persists across sessions, and doesn't require remembering CLI flags. It also self-documents the permission model in the repo.
+1. Create `.claude/settings.json` in the Chess wiki repo
+2. Add `Write` and `Edit` permission rules scoped to the wiki directory
+3. Test that new file writes no longer prompt
+4. Document the permission configuration in CLAUDE.md
 
 ## Repos Affected
 - `bh679/Chess` (wiki) — add `.claude/settings.json`
-- `bh679/chess-api` (wiki) — add `.claude/settings.json`
+
+## Implementation Approach
+
+Add a `.claude/settings.json` file in the Chess wiki repo that pre-authorises Write and Edit operations within the wiki directory. Claude Code reads this file on startup and grants the specified permissions automatically.
+
+### `.claude/settings.json`
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "Edit(//Users/brennanhatton/Projects/Chess/Wiki/**)",
+      "Write(//Users/brennanhatton/Projects/Chess/Wiki/**)"
+    ]
+  }
+}
+```
+
+### Why not chess-api wiki?
+
+The chess-api wiki's CLAUDE.md is now a reference to the Chess wiki (see [[Single Source CLAUDE.md]]). The Roadmap Agent rarely writes to the chess-api wiki — and when it does (feature documentation after merge), it's a small number of files. The Chess wiki is where the bulk of file creation happens.
+
+If needed later, a similar settings file can be added to the chess-api wiki.
+
+### Why not user-level settings?
+
+User-level settings (`~/.claude/settings.json`) would be broader and wouldn't be version-controlled with the project. Project-level settings are self-documenting and portable.
 
 ## Dependencies
 - None
 
 ## Files Likely Affected
-- New `.claude/settings.json` in each wiki repo
+
+### Chess wiki
+- New `.claude/settings.json` — permission configuration
+
+### CLAUDE.md
+- Add a note about the settings file under Data Sources or Rules
+
+## Approval
+- **Proposed by:** Roadmap Agent
+- **Date:** 2025-02-19
+- **Approved:** No
+- **Approved by:** —
+- **Approval date:** —
+
+### What's being approved
+- [ ] Implementation approach — `.claude/settings.json` with Write/Edit permissions
+- [ ] Files affected
+- [ ] Dependencies are listed with correct statuses
+- [ ] All dependency pages exist (or are flagged as missing)
+- [ ] Priority is appropriate
+- [ ] Permission scope is appropriate (wiki directory only, not broader)
+
+### Notes
+_The permission paths use absolute paths. If the project is cloned to a different location, the paths will need updating. Consider using a wildcard pattern like `//Users/*/Projects/Chess/Wiki/**` for portability._

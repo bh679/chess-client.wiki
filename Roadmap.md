@@ -35,6 +35,11 @@
 - [ ] [[Roadmap Agent]] — AI agent managing the project roadmap lifecycle
 - [ ] [[Dev Agent]] — AI agent implementing features via Claude Code GitHub Action
 - [ ] [[Blogging Agent]] — AI agent publishing weekly development blog posts
+- [ ] [[Roadmap Agent v2]] — autonomous version monitoring GitHub Issues and wiki edits
 
-## DevOps & Marketing
-- [ ] [[Blogging Agent]] — weekly blog posts on roadmap development progress
+## Tooling & Infrastructure
+- [ ] [[Allowlist Wiki Writes]] — pre-authorise file writes to eliminate permission prompts
+- [ ] [[Update READMEs with Wiki Links]] — add Documentation sections linking to wikis
+- [ ] [[Approval Workflow Improvement]] — streamline the approval process via project board fields
+- [x] [[Single Source CLAUDE.md]] — one canonical CLAUDE.md, chess-api references it
+- [x] [[Breadcrumb Page Name]] — breadcrumbs include current page name (unlinked)
