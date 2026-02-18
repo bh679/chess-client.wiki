@@ -8,13 +8,16 @@ An AI instance and system that manages building and prioritizing the roadmap —
 
 ## Workflow
 1. **User suggests a feature** — directly to the Roadmap Agent in conversation
-2. **Agent creates a plan** — designs the implementation, writes a wiki page with status, priority, files affected, and implementation steps
-3. **Agent submits for approval** — sets `Approved: No` on the metadata line, adds an `## Approval` section with checkboxes
-4. **User approves the plan** — reviews the page, checks the boxes, changes `Approved: No` → `Approved: Yes`
-5. **Agent detects approval** — sees `Approved: Yes`, updates Status to `Approved`, prioritizes among other approved items
-6. **[[Dev Agent]] picks it up** — builds the feature on `dev/<feature-slug>` branch, deploys to dev site for testing
-7. **Dev Agent opens a PR** — `dev/<feature-slug>` → `main`, links to wiki page and dev site URL
-8. **User tests and merges** — reviews the dev site, merges the PR into main if satisfied
+2. **Roadmap Agent creates a project item** — adds a draft item to the GitHub Project board, creates a wiki page, and writes an implementation plan with status, priority, files affected, and implementation steps
+3. **Roadmap Agent submits for approval** — sets `Approved: No` on the metadata line, adds an `## Approval` section with checkboxes
+4. **User reviews the plan** — may approve, ask clarifying questions, or request changes. The Roadmap Agent iterates on the plan until the user is satisfied.
+5. **User approves the plan** — checks the boxes, changes `Approved: No` → `Approved: Yes`
+6. **Roadmap Agent detects approval** — sees `Approved: Yes`, updates Status to `Approved`, converts the draft to a GitHub Issue and assigns it to the [[Dev Agent]]
+7. **[[Dev Agent]] picks it up** — builds the feature on `dev/<feature-slug>` branch
+8. **Dev Agent deploys to dev site** — deploys for testing, Roadmap Agent reassigns user for review
+9. **User tests and approves** — approves the PR or signals completion
+10. **Dev Agent merges the PR** — merges `dev/<feature-slug>` → `main`
+11. **Roadmap Agent marks feature as Done** — updates Status to `Done` in both the wiki and the project board
 
 ## Responsibilities
 
@@ -39,7 +42,7 @@ Generate implementation plans for each feature. The plan is written directly int
 When the plan is complete, the agent:
 1. Sets the wiki page status to `Planned` and adds an `## Approval` section
 2. Refines the **estimation** (Time Estimate, Complexity, Dependencies) based on the detailed plan
-3. Assigns the user to the project item so they know it needs approval (see [[#Delegation|Assignee Workflow]])
+3. Assigns the user to the project item so they know it needs approval (see Assignee Workflow below)
 4. The plan then **waits for user approval** — the agent must not proceed until the user sets `Approved: Yes`
 
 ### Estimation
@@ -56,7 +59,7 @@ Rank items by **Score** (highest first). Dependencies are factored into the Scor
 ### Approval Checking
 Before any feature can be built, verify that `Approved: Yes` is set on the wiki page's first line. Only the **user** can set this — the agent must never approve plans. When the agent detects approval:
 1. Update Status to `Approved` in both the wiki and the project board
-2. Remove the user as assignee (see [[#Delegation|Assignee Workflow]])
+2. Remove the user as assignee (see Assignee Workflow below)
 
 ### Delegation
 Hand off approved features to the [[Dev Agent]] for implementation:
