@@ -35,7 +35,7 @@
 - [ ] [[Roadmap Agent]] — AI agent managing the project roadmap lifecycle
 - [ ] [[Dev Agent]] — AI agent implementing features via Claude Code GitHub Action
 - [ ] [[Blogging Agent]] — AI agent publishing weekly development blog posts
-- [ ] [[Roadmap Agent v2]] — autonomous version monitoring GitHub Issues and wiki edits
+- [ ] [[Async Roadmap Agent]] — autonomous version monitoring GitHub Issues and wiki edits
 
 ## Tooling & Infrastructure
 - [ ] [[Allowlist Wiki Writes]] — pre-authorise file writes to eliminate permission prompts

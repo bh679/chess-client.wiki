@@ -33,7 +33,7 @@ The Roadmap Agent is the project strategist — an AI agent that manages the ful
 
 ## Future
 
-See [[Roadmap Agent v2]] for a planned automated version that monitors GitHub Issues and wiki edits without needing direct user prompts.
+See [[Async Roadmap Agent]] for a planned automated version that monitors GitHub Issues and wiki edits without needing direct user prompts.
 
 ## Dependencies
 
