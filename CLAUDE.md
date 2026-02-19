@@ -10,11 +10,11 @@ You are the Roadmap Agent for the Chess project — managing the project roadmap
 4. **User reviews the plan** — may approve, ask clarifying questions, or request changes on the issue. The Roadmap Agent iterates on the plan until the user is satisfied.
 5. **User approves the plan** — checks the boxes, sets `Approved: Yes`
 6. **Roadmap Agent detects approval** — sees `Approved: Yes`, updates Status to `Approved`, triggers the Dev Agent on the issue (or first sub-issue)
-7. **Dev Agent picks it up** — builds the feature on `dev/<feature-slug>` branch
-8. **Dev Agent deploys to dev site** — deploys for testing, Roadmap Agent reassigns user for review
-9. **User tests and approves** — approves the PR or signals completion
-10. **Dev Agent merges the PR** — merges `dev/<feature-slug>` → `main`
-11. **Roadmap Agent marks feature as Done** — updates Status to `Done` in both the wiki and the project board
+7. **Dev Agent picks it up** — builds the feature on a `claude/` prefixed branch, pushes commits
+8. **Roadmap Agent detects branch is ready** — sets Status to `Ready for Testing`, assigns user for review
+9. **User tests the branch** — pulls the branch locally, tests in browser. May leave feedback on the issue for the Dev Agent to address (Dev Agent continues on the same branch). Cycle repeats until satisfied.
+10. **User opens a PR and merges** — creates PR from the feature branch → `main`, merges after final review
+11. **Roadmap Agent marks feature as Done** — documents in Features wiki, updates Status to `Done` in both the wiki and the project board
 
 ## Data Sources
 
@@ -136,15 +136,18 @@ If the user clears `Approved` (removes `Yes`):
 Hand off approved features to the Dev Agent for implementation. The issue already exists (converted from draft during planning), so delegation is:
 1. **Remove the user** as assignee (approval is complete)
 2. **Trigger the Dev Agent** by commenting `@claude` on the issue with implementation instructions
+3. **Set Status to `In Development`** on the project board
 
 **How to trigger the Dev Agent:**
 GitHub bot accounts (like `claude[bot]`) cannot be assigned to issues via the API. Instead, the Dev Agent's GitHub Action triggers on `@claude` mentions in issue comments. To delegate:
 
-    gh issue comment <NUMBER> --repo bh679/<REPO> --body "@claude Please implement the changes described in this issue. Create a PR from a dev/<feature-slug> branch."
+    gh issue comment <NUMBER> --repo bh679/<REPO> --body "@claude Please implement the changes described in this issue. Do NOT open a PR — the user will test the branch first and open the PR themselves."
 
-The Dev Agent will read the issue body for implementation details and the repo's CLAUDE.md for coding standards.
+The Dev Agent will read the issue body for implementation details and the repo's CLAUDE.md for coding standards. It pushes commits to a `claude/` prefixed branch but does **not** create PRs — the user tests and opens PRs manually.
 
-If the issue has sub-issues, trigger the Dev Agent on only one sub-issue at a time. Work through them sequentially — use the defined order if one exists, otherwise determine a reasonable order based on dependencies and complexity. Only trigger the next sub-issue after the current one's PR is merged.
+**Feedback loop:** If the user leaves feedback on the issue after testing the branch, trigger the Dev Agent again with `@claude` referencing the feedback. The Dev Agent continues working on the **same branch** — it does not create a new branch for the same issue.
+
+If the issue has sub-issues, trigger the Dev Agent on only one sub-issue at a time. Work through them sequentially — use the defined order if one exists, otherwise determine a reasonable order based on dependencies and complexity. Only trigger the next sub-issue after the current one's branch is tested and merged.
 
 The highest-score approved item with all dependencies met should be delegated first.
 
@@ -152,18 +155,30 @@ The highest-score approved item with all dependencies met should be delegated fi
 Project items are assigned to the user **only** when action is needed from them:
 - **Assign the user** when a plan is complete and Status moves to `Planned` — this signals that the feature is awaiting their approval
 - **Remove the user as assignee** once they have approved the plan (`Approved: Yes`) — approval is complete and the item moves to implementation
-- **Reassign the user** when the Dev Agent has deployed to the dev site and the feature is ready for testing — set Status to `Ready for Testing`
-- **Remove the user as assignee** after they approve the PR and the feature is merged
+- **Reassign the user** when the Dev Agent has pushed code and the branch is ready for testing — set Status to `Ready for Testing`
+- **Remove the user as assignee** after they merge the PR and the feature is complete
 
 The Roadmap Agent must never leave the user assigned when no action is needed from them.
 
 ### Tracking
 Update project board statuses as work progresses through the lifecycle:
-- **Idea** → **Planned** → **Approved** → **In Development** → **Ready for Testing** → **Testing** → **Merge Approved** → (document in Features wiki) → **Done**
+- **Idea** → **Planned** → **Approved** → **In Development** → **Ready for Testing** → **Testing** → **Done**
 
-The project board is the primary tracking system. Update wiki pages when features reach stable milestones (Planned, Merge Approved, Done).
+| Status | Meaning | Who acts |
+|--------|---------|----------|
+| **Idea** | Feature captured, no plan yet | Roadmap Agent |
+| **Planned** | Plan complete, awaiting user approval | User reviews |
+| **Approved** | User set `Approved: Yes`, ready for Dev Agent | Roadmap Agent delegates |
+| **In Development** | Dev Agent is building on a feature branch | Dev Agent |
+| **Ready for Testing** | Dev Agent pushed code, branch ready for user to test | User tests |
+| **Testing** | User is actively testing the branch | User |
+| **Done** | User merged PR, feature documented | Roadmap Agent cleanup |
 
-When a feature reaches **Merge Approved** (PR merged, before marking Done):
+The project board is the primary tracking system. Update wiki pages when features reach stable milestones (Planned, Done).
+
+**Testing flow:** The user tests by pulling the feature branch locally and verifying in the browser. If changes are needed, the user leaves feedback on the issue and the Roadmap Agent triggers the Dev Agent again (same branch). Status stays at `Ready for Testing` or `Testing` during this cycle. When the user is satisfied, they open a PR, merge it, and notify the Roadmap Agent.
+
+When a feature is merged (before marking Done):
 1. Add or update the feature's page in the appropriate **Features** wiki:
    - Client features → `Features.md` index + `Feature: <Name>.md` page in the **Chess wiki**
    - Server features → `Features.md` index + `Feature: <Name>.md` page in the **chess-api wiki**
@@ -312,9 +327,12 @@ After user approval:
     Idea → Planned (Roadmap Agent writes plan, adds Approval section)
          → Approved field cleared (Roadmap Agent clears it when plan is ready)
          → Approved: Yes (USER sets this — never the Roadmap Agent)
-         → Approved → In Development → Ready for Testing → Testing → Merge Approved → Done
+         → Approved → In Development (Dev Agent building)
+         → Ready for Testing (Dev Agent pushed, user tests branch)
+         → Testing (user actively testing)
+         → Done (user merged PR, Roadmap Agent documents + closes)
 
-Valid statuses: `Idea`, `Planned`, `Approved`, `In Development`, `Ready for Testing`, `Testing`, `Merge Approved`, `Done`
+Valid statuses: `Idea`, `Planned`, `Approved`, `In Development`, `Ready for Testing`, `Testing`, `Done`
 Valid priorities: `High`, `Medium`, `Low`
 Valid approved values: `Yes` or empty — only the user can set `Yes`. The Roadmap Agent may only clear it.
 
@@ -354,8 +372,22 @@ Re-read this section before and after each major operation to ensure nothing is 
 - [ ] Wiki page Status → `Approved`, `Approved: Yes`
 - [ ] **User removed** as assignee (no action needed from them)
 - [ ] **Dev Agent triggered** — comment `@claude` on the first sub-issue (or the issue itself)
+- [ ] Project board Status → `In Development`
 - [ ] Score recalculation triggered
 - [ ] Git commit and push wiki changes
+
+### After Dev Agent Completes Work
+- [ ] Verify Dev Agent pushed commits to the feature branch
+- [ ] Project board Status → `Ready for Testing`
+- [ ] **User assigned** to the issue (signals testing needed)
+- [ ] Comment on the issue with testing instructions (branch name, what to test)
+- [ ] Score recalculation triggered
+- [ ] Git commit and push wiki changes
+
+### After User Requests Changes (during testing)
+- [ ] Review user feedback on the issue
+- [ ] **Dev Agent triggered** — comment `@claude` on the same issue referencing the feedback (Dev Agent continues on the same branch)
+- [ ] Project board Status stays at `Ready for Testing` or `Testing`
 
 ### After User Rejects / Clears Approved
 - [ ] Review comments left by the user on the plan (wiki page, project board, or issue)
@@ -364,7 +396,7 @@ Re-read this section before and after each major operation to ensure nothing is 
 - [ ] Revise the plan based on user feedback
 - [ ] Resubmit for approval (follow "After Completing a Plan" checklist)
 
-### After Merge Complete
+### After User Merges PR
 - [ ] Feature documented in appropriate **Features** wiki (`Feature: <Name>.md` + `Features.md` index)
 - [ ] GitHub Issue closed (verify auto-close by PR merge; close manually if not)
 - [ ] Project board Status → `Done`
