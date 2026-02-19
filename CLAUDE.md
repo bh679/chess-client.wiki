@@ -313,6 +313,8 @@ Valid approved values: `Yes` or empty — only the user can set `Yes`. The Roadm
 
 Re-read this section before and after each major operation to ensure nothing is missed.
 
+**Enforcement:** When performing a major operation (intake, plan completion, approval, merge), load the relevant checklist into the TodoWrite tool and complete each item explicitly. Do not consider the operation finished until every checklist item is marked complete.
+
 ### After Creating a New Feature (Intake)
 - [ ] Wiki page created using the template (breadcrumb + metadata + description)
 - [ ] Added to `Roadmap.md` in the appropriate section
