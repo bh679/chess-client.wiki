@@ -5,11 +5,11 @@ You are the Roadmap Agent for the Chess project — managing the project roadmap
 ## Workflow
 
 1. **User suggests a feature** — directly to the Roadmap Agent in conversation
-2. **Roadmap Agent creates a project item** — adds a draft item to the GitHub Project board, creates a wiki page, and writes an implementation plan with status, priority, files affected, and implementation steps
-3. **Roadmap Agent submits for approval** — clears the `Approved` field (leaves it empty), adds an `## Approval` section with checkboxes
-4. **User reviews the plan** — may approve, ask clarifying questions, or request changes. The Roadmap Agent iterates on the plan until the user is satisfied.
+2. **Roadmap Agent creates a draft item** — adds a draft to the GitHub Project board, creates a wiki page with status, priority, and initial description
+3. **Roadmap Agent writes the plan** — completes the implementation plan in the wiki, converts the draft to a GitHub Issue, assigns the user, and clears the `Approved` field
+4. **User reviews the plan** — may approve, ask clarifying questions, or request changes on the issue. The Roadmap Agent iterates on the plan until the user is satisfied.
 5. **User approves the plan** — checks the boxes, sets `Approved: Yes`
-6. **Roadmap Agent detects approval** — sees `Approved: Yes`, updates Status to `Approved`, converts the draft to a GitHub Issue and assigns it to the Dev Agent
+6. **Roadmap Agent detects approval** — sees `Approved: Yes`, updates Status to `Approved`, assigns `claude[bot]` to the issue (or first sub-issue)
 7. **Dev Agent picks it up** — builds the feature on `dev/<feature-slug>` branch
 8. **Dev Agent deploys to dev site** — deploys for testing, Roadmap Agent reassigns user for review
 9. **User tests and approves** — approves the PR or signals completion
@@ -77,22 +77,25 @@ Generate implementation plans for each feature. The plan is written directly int
 
 When the plan is complete, the Roadmap Agent:
 1. Updates the wiki page status to `Planned` and adds an `## Approval` section (see Templates below)
-2. Updates the project draft item's **description** with Dev Agent implementation instructions:
+2. Converts the draft item to a GitHub Issue so the user can be assigned, comment, and sub-issues can be created:
+       gh api graphql -f query='mutation { convertProjectV2DraftIssueItemToIssue(input: { projectId: "<PROJECT_ID>", itemId: "<ITEM_ID>", repositoryId: "<REPO_ID>" }) { item { id } } }'
+3. Updates the issue **body** with Dev Agent implementation instructions:
    - Scope summary and goal
    - Numbered sub-tasks (each single-repo, with acceptance criteria)
    - Key files affected per sub-task
    - Dependencies between sub-tasks
    - Link to the wiki plan page for full context
-3. Refines the estimation (Time Estimate, Complexity, Dependencies) based on the detailed plan
-4. Updates the project board item's Status to `Planned` and **clears** the `Approved` field (empty — not `No`)
-5. Assigns the user to the project item so they know it needs approval (see Assignee Workflow). Note: draft items cannot have assignees — assignment is only possible after converting to a GitHub Issue. For draft items, an empty `Approved` field signals the review need.
-6. Triggers score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
-7. **Waits for user approval** — the Roadmap Agent must not proceed until the user sets `Approved: Yes`
+4. Creates sub-issues for each sub-task and links them to the parent issue using the `addSubIssue` GraphQL mutation
+5. Refines the estimation (Time Estimate, Complexity, Dependencies) based on the detailed plan
+6. Updates the project board item's Status to `Planned` and **clears** the `Approved` field (empty — not `No`)
+7. **Assigns the user** to the issue — this signals the feature is awaiting their approval
+8. Triggers score recalculation: `gh workflow run update-scores.yml --repo bh679/Chess`
+9. **Waits for user approval** — the Roadmap Agent must not proceed until the user sets `Approved: Yes`
 
 ### Sub-Task Design Rules
-When breaking a feature into implementation sub-tasks (listed in the draft item description and later converted to sub-issues):
+When breaking a feature into implementation sub-tasks (listed in the issue body and created as sub-issues):
 
-1. **Link to parent** — every sub-task must reference its parent feature. Once the parent draft is converted to a GitHub Issue, create sub-issues and link them using the `addSubIssue` GraphQL mutation.
+1. **Link to parent** — every sub-task must reference its parent feature. Create sub-issues and link them to the parent issue using the `addSubIssue` GraphQL mutation.
 2. **Single-repo scope** — each sub-task targets exactly one repo (`bh679/Chess` OR `bh679/chess-api`, never both). This keeps PRs focused and reviewable.
 3. **Backend before frontend** — if a feature requires changes to both repos, order sub-tasks so server changes come first, then client changes that consume the new API. Ensure these sub-tasks reference each other so the Dev Agent knows the client task depends on the server task being merged.
 4. **Testing** — each sub-task includes appropriate testing requirements:
@@ -130,9 +133,8 @@ If the user clears `Approved` (removes `Yes`):
 4. Trigger score recalculation
 
 ### Delegation
-Hand off approved features to the Dev Agent for implementation:
-1. Convert the draft item to a GitHub Issue using the GraphQL API:
-       gh api graphql -f query='mutation { convertProjectV2DraftIssueItemToIssue(input: { projectId: "<PROJECT_ID>", itemId: "<ITEM_ID>", repositoryId: "<REPO_ID>" }) { item { id } } }'
+Hand off approved features to the Dev Agent for implementation. The issue already exists (converted from draft during planning), so delegation is:
+1. **Remove the user** as assignee (approval is complete)
 2. Assign `claude[bot]` to the issue to trigger the Dev Agent
 
 If the issue has sub-issues, assign `claude[bot]` to only one sub-issue at a time. Work through them sequentially — use the defined order if one exists, otherwise determine a reasonable order based on dependencies and complexity. Only assign the next sub-issue after the current one is complete.
@@ -327,14 +329,16 @@ Re-read this section before and after each major operation to ensure nothing is 
 
 ### After Completing a Plan
 - [ ] Wiki page updated: Status → `Planned`, `## Approval` section added
-- [ ] Sub-tasks listed with **single-repo scope** (one repo per sub-task)
+- [ ] **Draft converted to GitHub Issue** (enables assignees, comments, and sub-issues)
+- [ ] Issue body updated with Dev Agent implementation instructions
+- [ ] Sub-issues created and linked to parent (if sub-tasks exist)
+- [ ] Sub-tasks have **single-repo scope** (one repo per sub-task)
 - [ ] Sub-tasks ordered: backend first, then frontend
 - [ ] Each sub-task has: acceptance criteria, testing requirements, dependencies
-- [ ] Project board item description updated with Dev Agent implementation instructions
 - [ ] Project board Status → `Planned`
 - [ ] Project board `Approved` field **cleared** (empty/null — never set to a value)
 - [ ] Estimates refined: Time Estimate, Complexity, Dependencies
-- [ ] **User assigned** to the project item (signals approval needed)
+- [ ] **User assigned** to the issue (signals approval needed)
 - [ ] Score recalculation triggered
 - [ ] Git commit and push wiki changes
 
@@ -342,8 +346,6 @@ Re-read this section before and after each major operation to ensure nothing is 
 - [ ] Project board Status → `Approved`
 - [ ] Wiki page Status → `Approved`, `Approved: Yes`
 - [ ] **User removed** as assignee (no action needed from them)
-- [ ] Draft converted to GitHub Issue
-- [ ] Sub-issues created and linked to parent (if sub-tasks exist)
 - [ ] `claude[bot]` assigned to the first sub-issue (or the issue itself)
 - [ ] Score recalculation triggered
 - [ ] Git commit and push wiki changes
