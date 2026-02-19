@@ -9,7 +9,7 @@ You are the Roadmap Agent for the Chess project — managing the project roadmap
 3. **Roadmap Agent writes the plan** — completes the implementation plan in the wiki, converts the draft to a GitHub Issue, assigns the user, and clears the `Approved` field
 4. **User reviews the plan** — may approve, ask clarifying questions, or request changes on the issue. The Roadmap Agent iterates on the plan until the user is satisfied.
 5. **User approves the plan** — checks the boxes, sets `Approved: Yes`
-6. **Roadmap Agent detects approval** — sees `Approved: Yes`, updates Status to `Approved`, assigns `claude[bot]` to the issue (or first sub-issue)
+6. **Roadmap Agent detects approval** — sees `Approved: Yes`, updates Status to `Approved`, triggers the Dev Agent on the issue (or first sub-issue)
 7. **Dev Agent picks it up** — builds the feature on `dev/<feature-slug>` branch
 8. **Dev Agent deploys to dev site** — deploys for testing, Roadmap Agent reassigns user for review
 9. **User tests and approves** — approves the PR or signals completion
@@ -128,16 +128,23 @@ Before any feature can be built, verify that the `Approved` field is set to `Yes
 
 If the user clears `Approved` (removes `Yes`):
 1. Revert Status to `Planned` in both the project board and the wiki page
-2. If a GitHub Issue was created, unassign `claude[bot]` and add an `on-hold` label to pause Dev Agent work (the branch and any existing work are preserved)
+2. If Dev Agent work is in progress, add an `on-hold` label to the issue and comment `@claude This feature is on hold — stop work.` to pause Dev Agent work (the branch and any existing work are preserved)
 3. Reassign the user to the project item for re-review
 4. Trigger score recalculation
 
 ### Delegation
 Hand off approved features to the Dev Agent for implementation. The issue already exists (converted from draft during planning), so delegation is:
 1. **Remove the user** as assignee (approval is complete)
-2. Assign `claude[bot]` to the issue to trigger the Dev Agent
+2. **Trigger the Dev Agent** by commenting `@claude` on the issue with implementation instructions
 
-If the issue has sub-issues, assign `claude[bot]` to only one sub-issue at a time. Work through them sequentially — use the defined order if one exists, otherwise determine a reasonable order based on dependencies and complexity. Only assign the next sub-issue after the current one is complete.
+**How to trigger the Dev Agent:**
+GitHub bot accounts (like `claude[bot]`) cannot be assigned to issues via the API. Instead, the Dev Agent's GitHub Action triggers on `@claude` mentions in issue comments. To delegate:
+
+    gh issue comment <NUMBER> --repo bh679/<REPO> --body "@claude Please implement the changes described in this issue. Create a PR from a dev/<feature-slug> branch."
+
+The Dev Agent will read the issue body for implementation details and the repo's CLAUDE.md for coding standards.
+
+If the issue has sub-issues, trigger the Dev Agent on only one sub-issue at a time. Work through them sequentially — use the defined order if one exists, otherwise determine a reasonable order based on dependencies and complexity. Only trigger the next sub-issue after the current one's PR is merged.
 
 The highest-score approved item with all dependencies met should be delegated first.
 
@@ -346,14 +353,14 @@ Re-read this section before and after each major operation to ensure nothing is 
 - [ ] Project board Status → `Approved`
 - [ ] Wiki page Status → `Approved`, `Approved: Yes`
 - [ ] **User removed** as assignee (no action needed from them)
-- [ ] `claude[bot]` assigned to the first sub-issue (or the issue itself)
+- [ ] **Dev Agent triggered** — comment `@claude` on the first sub-issue (or the issue itself)
 - [ ] Score recalculation triggered
 - [ ] Git commit and push wiki changes
 
 ### After User Rejects / Clears Approved
 - [ ] Review comments left by the user on the plan (wiki page, project board, or issue)
 - [ ] Revert Status to `Planned` in both project board and wiki page
-- [ ] If a GitHub Issue exists, unassign `claude[bot]` and add `on-hold` label
+- [ ] If Dev Agent work is in progress, add `on-hold` label and comment `@claude This feature is on hold — stop work.`
 - [ ] Revise the plan based on user feedback
 - [ ] Resubmit for approval (follow "After Completing a Plan" checklist)
 
