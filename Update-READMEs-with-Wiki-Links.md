@@ -1,6 +1,6 @@
 [[Home]] · [[Roadmap]] · Update READMEs with Wiki Links
 
-**Status:** Planned | **Priority:** Medium
+**Status:** Approved | **Priority:** Medium | **Approved:** Yes
 **Roadmap:** [[Roadmap]] | **Parent:** —
 
 Add wiki links to both repo READMEs — inline on feature headings and individual bullet points, plus a compact Documentation section for cross-cutting links.
