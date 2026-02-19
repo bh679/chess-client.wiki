@@ -3,7 +3,7 @@
 # Roadmap
 
 > **Status key:** Each feature page has a status on its first line.
-> **Idea** → **Planned** (`Approved: No`) → **Approved** (user sets `Approved: Yes`) → **In Development** → **Ready for Testing** (deployed to dev site) → **Testing** (user actively testing) → **Merge Approved** → **Done**
+> **Idea** → **Planned** (Approved field empty) → **Approved** (user sets `Approved: Yes`) → **In Development** → **Ready for Testing** (deployed to dev site) → **Testing** (user actively testing) → **Merge Approved** → **Done**
 > Only features with `Approved: Yes` can be picked up for implementation.
 
 ## Core Gameplay
@@ -38,9 +38,9 @@
 - [ ] [[Async Roadmap Agent]] — autonomous version monitoring GitHub Issues and wiki edits
 
 ## Tooling & Infrastructure
-- [ ] [[Allowlist Wiki Writes]] — pre-authorise file writes to eliminate permission prompts
+- [x] [[Allowlist Wiki Writes]] — pre-authorise file writes to eliminate permission prompts
 - [ ] [[Update READMEs with Wiki Links]] — add Documentation sections linking to wikis
 - [ ] [[Approval Workflow Improvement]] — streamline the approval process via project board fields
 - [x] [[Single Source CLAUDE.md]] — one canonical CLAUDE.md, chess-api references it
 - [x] [[Breadcrumb Page Name]] — breadcrumbs include current page name (unlinked)
-- [ ] [[Roadmap Agent Context Retention]] — operation checklists to prevent forgetting steps
+- [x] [[Roadmap Agent Context Retention]] — operation checklists to prevent forgetting steps

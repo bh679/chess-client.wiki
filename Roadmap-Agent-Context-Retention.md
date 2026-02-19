@@ -1,6 +1,6 @@
 [[Home]] · [[Roadmap]] · Roadmap Agent Context Retention
 
-**Status:** Planned | **Priority:** High | **Approved:** No
+**Status:** Done | **Priority:** High
 **Roadmap:** [[Roadmap]] | **Parent:** [[Roadmap Agent]]
 
 Prevent the Roadmap Agent from forgetting or drifting from the specifics of its instructions (CLAUDE.md) during long sessions.
