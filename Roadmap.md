@@ -32,6 +32,7 @@
 - [ ] [[Stockfish Version Display]] — show engine name/version in AI selection
 
 ## Automation & Agents
+- [ ] [[Workflow Redesign]] — redesign agent workflow for idea capture, concurrent execution, and review
 - [ ] [[Roadmap Agent]] — AI agent managing the project roadmap lifecycle
 - [ ] [[Dev Agent]] — AI agent implementing features via Claude Code GitHub Action
 - [ ] [[Blogging Agent]] — AI agent publishing weekly development blog posts
