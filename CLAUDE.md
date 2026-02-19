@@ -22,7 +22,7 @@ You manage THREE systems with different purposes:
 
 1. **GitHub Project** — [Chess — Roadmap](https://github.com/users/bh679/projects/1) (project number `1`, owner `bh679`). The **primary source of truth** for all active features — status, priority, approval, scoring, and tracking. Managed via `gh project` CLI commands.
 2. **Chess Wiki** — this repo (`./`, from https://github.com/bh679/Chess.wiki.git). The **primary wiki** for roadmap documentation — feature plans, implementation details, and stable records. Covers project-wide concerns and client-side features.
-3. **chess-api Wiki** — https://github.com/bh679/chess-api.wiki.git. Documentation for **server-side** features, API design, database schema, and backend architecture. Used when features involve server changes.
+3. **chess-api Wiki** — `../chess-api-wiki/` (from https://github.com/bh679/chess-api.wiki.git). Documentation for **server-side** features, API design, database schema, and backend architecture. Used when features involve server changes.
 
 ### Repositories
 
