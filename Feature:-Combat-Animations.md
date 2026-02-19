@@ -52,9 +52,28 @@ Defined in `css/combat-enhanced.css`:
 - Effects are animated with CSS keyframes (scale, opacity, rotation)
 - Z-index above board pieces but below modals
 
+## Animation Toggle
+
+A checkbox labelled "Animations" in the settings panel controls all animations globally — both move animations and combat animations.
+
+### Behaviour
+
+- **Enabled (default):** move animations play (300ms CSS transform), combat scenes play (900ms) on captures
+- **Disabled:** moves and captures execute immediately with no visual animation
+- **Auto-disable for timed games:** when a time control is selected, animations are automatically disabled and the checkbox unchecked to reduce per-move overhead. Starting an untimed game restores the user's preference.
+
+### Technical Details
+
+| Component | File | Detail |
+|-----------|------|--------|
+| Toggle checkbox | `js/app.js` | `#animations-toggle` element, fires `change` event |
+| State storage | `js/board.js` | `_animationsEnabled` instance variable (in-memory, not persisted) |
+| Guard check | `js/board.js` | `_animateMove()` returns immediately if `_animationsEnabled` is `false` |
+| Auto-disable | `js/app.js` | `startNewGame()` disables animations when a time config is set |
+
 ## Configuration
 
-Combat animations are controlled by the global animations toggle. When animations are disabled (or during timed games where animations auto-disable), captures execute immediately without the combat scene.
+Combat animations are controlled by the global animations toggle described above. When animations are disabled (or during timed games where animations auto-disable), captures execute immediately without the combat scene.
 
 ## Integration
 

@@ -37,6 +37,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Server Sync]] — background synchronisation with chess-api server
 
 ## UI & Settings
+- [[Feature: Captured Pieces]] — captured pieces display with material advantage indicator
 - [[Feature: Settings Panel]] — configurable game options and preferences
 - [[Feature: Responsive Design]] — mobile, tablet, and desktop layout support
 - [[Feature: Archive Browser]] — navigate to previous deployed versions
