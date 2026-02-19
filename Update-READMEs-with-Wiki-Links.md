@@ -1,6 +1,6 @@
 [[Home]] · [[Roadmap]] · Update READMEs with Wiki Links
 
-**Status:** Planned | **Priority:** Medium | **Approved:** No
+**Status:** Planned | **Priority:** Medium
 **Roadmap:** [[Roadmap]] | **Parent:** —
 
 Add links to the relevant wiki pages (Features, Roadmap, Agents) from the README of each repo, so contributors and visitors can easily discover the detailed documentation.
@@ -62,7 +62,7 @@ Insert the Documentation section near the top of each README, after the project 
 ## Approval
 - **Proposed by:** Roadmap Agent
 - **Date:** 2025-02-19
-- **Approved:** No
+- **Approved:** —
 - **Approved by:** —
 - **Approval date:** —
 
