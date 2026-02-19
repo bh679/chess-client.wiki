@@ -1,6 +1,6 @@
 [[Home]] · [[Roadmap]] · Wiki Feature Audit
 
-**Status:** Planned | **Priority:** Medium
+**Status:** Done | **Priority:** Medium
 **Roadmap:** [[Roadmap]] | **Parent:** —
 
 Audit both wikis to ensure every implemented feature has a documented wiki page, every README feature bullet maps to a wiki page, and the Features index pages are complete. Includes scanning the full codebase and commit history to catch features not mentioned in the READMEs.
