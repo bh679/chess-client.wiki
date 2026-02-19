@@ -44,4 +44,5 @@
 - [x] [[Single Source CLAUDE.md]] — one canonical CLAUDE.md, chess-api references it
 - [x] [[Breadcrumb Page Name]] — breadcrumbs include current page name (unlinked)
 - [x] [[Roadmap Agent Context Retention]] — operation checklists to prevent forgetting steps
+- [ ] [[Wiki Feature Audit]] — ensure all features have wiki pages before linking
 - [ ] [[Automated Browser Testing]] — Playwright-based headless testing in CI
