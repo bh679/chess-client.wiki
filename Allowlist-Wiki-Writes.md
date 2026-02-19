@@ -1,6 +1,6 @@
 [[Home]] · [[Roadmap]] · Allowlist Wiki Writes
 
-**Status:** Planned | **Priority:** High | **Approved:** No
+**Status:** Done | **Priority:** High
 **Roadmap:** [[Roadmap]] | **Parent:** —
 
 Eliminate the repeated permission prompts when the Roadmap Agent creates new wiki pages, by configuring Claude Code's `allowedTools` to pre-authorise file writes within the wiki directories.
