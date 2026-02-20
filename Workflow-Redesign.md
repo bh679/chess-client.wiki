@@ -1,33 +1,47 @@
 [[Home]] · [[Roadmap]] · Workflow Redesign
 
-**Status:** Idea | **Priority:** High
+**Status:** Done | **Priority:** High
 **Roadmap:** [[Roadmap]] | **Parent:** —
 
 Redesign the agent workflow to support the user's actual needs: free-flowing idea capture, concurrent execution, plan approval, post-development review, and priority-based visibility.
 
-## User Requirements
+## Design: Product Engineer
 
-1. **Free space for ideas** — always available to submit ideas for later implementation. Idea capture triggers planning but does not consume resources needed for submitting more ideas.
-2. **Approve plans before execution** — review implementation plans before any code is written.
-3. **See plans needing approval, organised by priority** — a single view of all plans awaiting approval, sorted by score/priority.
-4. **Approve work after development and testing before merge** — review the built feature, test it, and approve before it goes to main.
-5. **Track work in progress** — a space to see all ideas in various stages, ensuring the right things are being prioritised.
+The old Roadmap Agent + Dev Agent split has been replaced by a single **Product Engineer** agent per feature. Each Claude Code Desktop session handles one feature end-to-end: plan → build → test → ship.
 
-## Current Pain Points
+### Key Changes
 
-- The Dev Agent (claude-code-action) cannot test — it pushes code it can't verify
-- Feedback loop is slow: comment → workflow triggers → agent runs → pushes → user pulls and tests
-- Single Claude Code Desktop session for dev means no concurrency
-- The Roadmap Agent session is also the only place to submit ideas — if it's busy planning, idea capture is blocked
+- **Single agent per feature** — no handoff between Roadmap Agent and Dev Agent
+- **Claude Code Desktop sessions** — no claude-code-action dependency
+- **Plan mode for approval** — agent enters plan mode, user clicks Approve button
+- **Git worktrees** — isolated concurrent development per feature
+- **Single-port dev server** — chess-api serves both API and client static files via `CLIENT_DIR`
+- **Playwright + Claude vision** — automated browser testing with visual analysis
+- **GitHub Project board** — fully automated tracking (agent manages all fields)
 
-## Design Questions (to resolve before planning)
+### Status Lifecycle
 
-- Should the Dev Agent be Claude Code Desktop (tight build→test loop) or claude-code-action (async concurrency) or both?
-- How should the user be notified when plans need approval? (GitHub notifications? Project board view? Both?)
-- How should the user be notified when work is ready for review?
-- Should the Roadmap Agent run as an always-on session or be started on demand?
-- What does "approve work before merge" look like? (PR review? Issue comment? Project board field?)
+Idea → Planned → In Development → Ready for Testing → Testing → Done
+
+### Configuration
+
+- **Project repo:** `bh679/chess-project` — contains CLAUDE.md, settings.json, .gitignore
+- **Permissions:** `.claude/settings.json` — pre-approved tool access for new sessions
+- **Port tracking:** `./ports/<session-id>.json` — coordination between concurrent sessions
+
+### Documentation
+
+- Product Engineer CLAUDE.md: `bh679/chess-project/CLAUDE.md`
+- Wiki editing guide: `bh679/chess-client.wiki/CLAUDE.md`
+
+## User Requirements (met)
+
+1. **Free space for ideas** — start a new session anytime
+2. **Approve plans before execution** — plan mode with Approve button
+3. **See plans needing approval, organised by priority** — GitHub Project board
+4. **Approve work after development and testing before merge** — agent presents results in session, user confirms merge
+5. **Track work in progress** — GitHub Project board with automated status updates
 
 ## Dependencies
 
-- None — this is a foundational workflow change that other features will build on
+- None — this is a foundational workflow change that other features build on

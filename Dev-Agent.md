@@ -1,6 +1,8 @@
+> **OBSOLETE:** This page describes the old Dev Agent (claude-code-action), which has been merged into the **Product Engineer** workflow. See [[Workflow-Redesign]] for the new design.
+
 [[Home]] · [[Agents]] · Dev Agent
 
-**Status:** Idea | **Priority:** High
+**Status:** Obsolete | **Priority:** High
 
 _Full name: Dev Agent. Previously "Feature Agent", "Feature Builder Agent", "Roadmap Automation"._
 

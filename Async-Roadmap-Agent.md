@@ -1,6 +1,8 @@
+> **OBSOLETE:** This page describes the Async Roadmap Agent concept, which has been superseded by the **Product Engineer** workflow. See [[Workflow-Redesign]] for the new design.
+
 [[Home]] · [[Roadmap]] · Async Roadmap Agent
 
-**Status:** Idea | **Priority:** Low
+**Status:** Obsolete | **Priority:** Low
 **Roadmap:** [[Roadmap]] | **Parent:** [[Roadmap Agent]]
 
 Async version of the [[Roadmap Agent]] that works through GitHub Issues and Actions instead of requiring a live Claude Code session. The user collaborates via issue comments and @mentions rather than direct conversation.

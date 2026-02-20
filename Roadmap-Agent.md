@@ -1,6 +1,8 @@
+> **OBSOLETE:** This page describes the old Roadmap Agent, which has been replaced by the **Product Engineer** workflow. See [[Workflow-Redesign]] for the new design.
+
 [[Home]] · [[Agents]] · Roadmap Agent
 
-**Status:** In Development | **Priority:** High
+**Status:** Obsolete | **Priority:** High
 
 The Roadmap Agent is the project strategist — an AI agent that manages the full feature lifecycle from suggestion through to completion. It runs as an interactive Claude Code session.
 
