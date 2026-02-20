@@ -37,6 +37,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 
 ## Analysis
 - [[Feature: Board Analysis]] — Stockfish-powered post-game analysis with move classification, accuracy, and critical moments
+- [[Feature: Arrow Overlays]] — SVG arrow overlays for engine best-move visualization (blue) and user annotations (red)
 
 ## Persistence
 - [[Feature: Local Storage]] — local-first game persistence with automatic save

@@ -1,6 +1,6 @@
 [[Home]] · [[Roadmap]] · Arrow Tools
 
-**Status:** Planned | **Priority:** Medium | **Approved:** No
+**Status:** Done | **Priority:** Medium | **Approved:** Yes
 **Roadmap:** [[Roadmap]] | **Parent:** —
 
 Draw arrows and highlight squares on the board for analysis and planning, using right-click interactions like chess.com and Lichess.
