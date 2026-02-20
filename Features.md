@@ -27,7 +27,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Player Configuration]] — editable names, player type toggling, ELO display
 
 ## Visual Customisation
-- [[Feature: Art Styles]] — four piece design themes (Classic, Pixel, Neo, Fish)
+- [[Feature: Art Styles]] — eight piece design themes (Classic, Sovereign, Staunton, Gothic, Kawaii, Pixel, Neo, Fish)
 - [[Feature: Move Animations]] — smooth piece movement and last-move highlighting
 
 ## Game History
@@ -47,6 +47,6 @@ Comprehensive documentation of all implemented features in the Chess client appl
 
 ## UI & Settings
 - [[Feature: Captured Pieces]] — captured pieces display with material advantage indicator
-- [[Feature: Settings Panel]] — configurable game options and preferences
+- [[Feature: Settings Panel]] — bottom sheet overlay with Game, Players, and Display sections
 - [[Feature: Responsive Design]] — mobile, tablet, and desktop layout support
 - [[Feature: Archive Browser]] — navigate to previous deployed versions
