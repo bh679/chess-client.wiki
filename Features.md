@@ -8,6 +8,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Chess Board]] — interactive board with drag-and-drop, click-to-move, and touch support
 - [[Feature: Game Rules Engine]] — move validation, check/checkmate/stalemate detection, draw conditions
 - [[Feature: Piece Promotion]] — modal dialog for pawn promotion choices
+- [[Feature: Premoves]] — queue a move during opponent's turn, auto-executes when your turn begins
 
 ## Game Modes
 - [[Feature: Standard Chess]] — classic chess with standard starting position
