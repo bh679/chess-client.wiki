@@ -33,6 +33,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Game Browser]] — browse and filter local and public game history
 - [[Feature: Replay Viewer]] — step-through game playback with clock reconstruction
 - [[Feature: Review on Main Board]] — replay saved games directly on the full-size main board
+- [[Feature: Move Strip Drag Scroll]] — click-and-drag scrolling for replay move history strips
 
 ## Analysis
 - [[Feature: Board Analysis]] — Stockfish-powered post-game analysis with move classification, accuracy, and critical moments
