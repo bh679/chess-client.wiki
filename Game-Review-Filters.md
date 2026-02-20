@@ -1,61 +1,94 @@
-[[Home]] · [[Roadmap]] · Game Review Filters
+[[Home]] · [[Features]] · Game Review Filters
 
-**Status:** Planned | **Priority:** Medium | **Approved:** No
-**Roadmap:** [[Roadmap]] | **Parent:** —
+# Feature: Game Review Filters
 
-Add filter controls to the Game Browser (Game History modal) so users can narrow down the game list by completion status, winner, player type, and other criteria.
+**Status:** Implemented | **Module:** `js/browser.js`, `css/style.css` | **Category:** Game History
 
-## Workflow
-1. User opens the Game History modal
-2. A filter bar appears above the game list (below the My Games / Public tabs)
-3. User selects one or more filters (e.g. "Completed", "White wins", "Human vs AI")
-4. The game list updates in real-time to show only matching games
-5. Filters persist while the modal is open but reset when closed
-6. Pagination updates to reflect the filtered count
+## Overview
 
-## Filters
+Client-side filter controls for the Game History modal, allowing users to narrow down games by ownership, completion status, time control, player name, result, player type, game type, and ELO range. Uses a two-tier UI: a quick filter row (always visible) and an expandable advanced panel.
 
-### Requested
-- **Completion status** — Completed, In Progress, Abandoned
-- **Winner** — White wins, Black wins, Draw
-- **Human involved** — Human vs Human, Human vs AI, AI vs AI
+## User-Facing Behaviour
 
-### Suggested (for approval)
-- [ ] **Time control** — filter by time control type (e.g., none, 5+0, 10+0)
-- [ ] **Move count range** — short games (<20 moves), medium (20-40), long (40+)
-- [ ] **Date range** — today, this week, this month, all time
-- [ ] **Player name search** — text search across white/black player names
+- **My Games / All Games toggle** — filters to own games (default) or shows all public games
+- **History / Live toggle** — shows completed games (default) or in-progress games only
+- **Time Control dropdown** — filter by time control (e.g. Bullet 1+0), dynamically populated from game data
+- **Player search** — combo box with datalist of all player names, filters by prefix
+- **Advanced panel** — expandable section with Result, Player Type, Game Type, and ELO Range filters
+- **Badge indicator** — green badge on the expand chevron shows count of active advanced filters
+- **Clear All** — resets all filters to defaults (My Games + History active)
+- Filters apply in real-time as the user changes them
+- Pagination updates to reflect filtered results
+- Replaces the old "My Games" / "Public" tabs
 
-## Repos Affected
-- `bh679/Chess` — client UI filter controls and client-side filtering logic
+## Technical Details
 
-## Implementation Approach
-- Add a filter bar DOM section in `GameBrowser._buildDOM()` using dropdown selects or toggle buttons
-- Filtering is done **client-side** — the browser already fetches all games and filters by `MIN_DISPLAY_MOVES`. Add additional filter predicates on the same array before slicing for pagination.
-- No API changes needed — all required data (result, white/black isAI, timeControl, moveCount, startTime) is already returned by the `list` and `list-all` endpoints.
-- Filter state stored as properties on the `GameBrowser` instance, reset in `open()`
+### File: `js/browser.js`
 
-## Dependencies
-- None — the Game Browser and API already exist and return all needed data
+| Method | Purpose |
+|--------|---------|
+| `_buildFilterBar()` | Creates the two-tier filter DOM: quick row + advanced panel |
+| `_applyFilters()` | Applies all active filters to the game list and re-renders |
+| `_populateDynamicFilters()` | Populates TC dropdown and player datalist from loaded game data |
+| `_onFilterChange()` | Handler for any filter change — syncs state and applies |
+| `_syncFilterDOM()` | Reads current DOM values into the `_filters` state object |
+| `_updateToggleBtn()` | Updates toggle button text and active/inactive visual state |
+| `_updateAdvancedToggle()` | Updates chevron direction and badge count |
+| `_advancedFilterCount()` | Counts non-default advanced filter values |
+| `_hasActiveFilters()` | Checks if any filter differs from defaults |
+| `_resetFilters()` | Resets all filters to defaults and syncs DOM |
 
-## Files Likely Affected
+### Filter State
 
-### Chess (client)
-- `js/browser.js` — add filter bar DOM, filter state, predicate logic in `_loadPage()`
-- `css/browser.css` (or inline styles) — styling for filter controls
+```javascript
+_filters = {
+  result: '',        // '' | 'white' | 'black' | 'draw' | 'abandoned'
+  playerType: '',    // '' | 'hvh' | 'hvai' | 'aivai'
+  timeControl: '',   // '' | specific TC string
+  gameType: '',      // '' | 'standard' | 'chess960'
+  me: true,          // true = My Games, false = All Games
+  showLive: false,   // false = History (completed), true = Live (in-progress)
+  eloMin: '',        // min ELO filter
+  eloMax: '',        // max ELO filter
+  playerSearch: ''   // player name prefix search
+}
+```
 
-## Approval
-- **Proposed by:** Roadmap Agent
-- **Date:** 2026-02-17
-- **Approved:** No
-- **Approved by:** —
-- **Approval date:** —
+### File: `css/style.css`
 
-### What's being approved
-- [ ] Implementation approach (client-side filtering, no API changes)
-- [ ] Filter list — confirm which suggested filters to include
-- [ ] Files affected
-- [ ] Priority is appropriate
+Added `/* --- Browser Filters --- */` section (~200 lines) with:
+- Shared base style for all quick-row controls matching `#new-game` button (`border-radius: 6px`, `background: #272522`, `border: 1px solid #4a4744`)
+- Active toggle state: green background (`#4a9e5c`)
+- Advanced panel: 2-column grid layout
+- Custom SVG dropdown arrows
+- Green badge for advanced filter count
 
-### Notes
-_The suggested filters (time control, move count range, date range, player name search) need user approval. Check the boxes for filters you want included._
+## Screenshots
+
+![Default state — My Games and History active](images/game-review-filters-default.png)
+
+Default state: "My Games" and "History" toggles are both green (active). The old tabs are gone.
+
+![All Games mode with game list](images/game-review-filters-all-games.png)
+
+"All Games" mode showing all public completed games with pagination.
+
+![Advanced filter panel expanded](images/game-review-filters-advanced.png)
+
+Advanced panel expanded showing Result, Player Type, Game Type, and ELO Range filters.
+
+## Configuration
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| My Games | Active (green) | Show only own games |
+| History | Active (green) | Show completed games only |
+| All other filters | Off / "All" | No filtering applied |
+
+Filters reset when the Game History modal is closed and reopened.
+
+## Integration
+
+- **GameDatabase** (`js/database.js`) — uses `listAllGames()` to load all games, `isOwnGame()` to determine ownership
+- **GameBrowser** (`js/browser.js`) — filters are part of the browser class, applied before pagination
+- **Game History modal** — filters appear between the modal header and the game list

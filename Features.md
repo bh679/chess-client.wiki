@@ -32,6 +32,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 
 ## Game History
 - [[Feature: Game Browser]] — browse and filter local and public game history
+- [[Feature: Game Review Filters]] — two-tier filter controls (quick row + advanced panel) for narrowing game history by ownership, status, time control, player, result, and more
 - [[Feature: Replay Viewer]] — step-through game playback with clock reconstruction
 - [[Feature: Review on Main Board]] — replay saved games directly on the full-size main board
 - [[Feature: Move Strip Drag Scroll]] — click-and-drag scrolling for replay move history strips
