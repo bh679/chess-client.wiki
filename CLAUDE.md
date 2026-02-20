@@ -53,6 +53,17 @@ When a feature is implemented and merged, document it in the appropriate Feature
 
     <Key classes, methods, and their purposes. Use tables for clarity.>
 
+    ## Screenshots
+
+    *(For front-end features only — omit this section for backend-only changes.)*
+
+    ![<Description of screenshot>](images/<feature-slug>-<step>.png)
+
+    <Brief caption explaining what the screenshot shows.>
+
+    *(Copy final Playwright screenshots from `test-results/` into `./images/` and reference them here.
+    Use descriptive filenames: `<feature-slug>-default.png`, `<feature-slug>-active.png`, etc.)*
+
     ## Configuration
 
     <Settings, defaults, and storage locations. Use a table if multiple settings.>
