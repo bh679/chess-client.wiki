@@ -32,6 +32,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 ## Game History
 - [[Feature: Game Browser]] — browse and filter local and public game history
 - [[Feature: Replay Viewer]] — step-through game playback with clock reconstruction
+- [[Feature: Review on Main Board]] — replay saved games directly on the full-size main board
 
 ## Persistence
 - [[Feature: Local Storage]] — local-first game persistence with automatic save
