@@ -34,6 +34,9 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Replay Viewer]] — step-through game playback with clock reconstruction
 - [[Feature: Review on Main Board]] — replay saved games directly on the full-size main board
 
+## Analysis
+- [[Feature: Board Analysis]] — Stockfish-powered post-game analysis with move classification, accuracy, and critical moments
+
 ## Persistence
 - [[Feature: Local Storage]] — local-first game persistence with automatic save
 - [[Feature: Server Sync]] — background synchronisation with chess-api server
