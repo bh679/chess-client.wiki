@@ -6,7 +6,7 @@
 
 ## Overview
 
-A chess.com-style post-game summary screen that displays per-player accuracy percentages and a breakdown of move classifications across 10 types. The summary auto-triggers after every game ends and is also available via a "Game Summary" button when reviewing past games.
+A chess.com-style post-game summary screen that displays per-player accuracy percentages and a breakdown of move classifications across 10 types. Accuracy is calculated using a win-probability-based formula (matching chess.com/lichess), where each move's accuracy is derived from expected points lost rather than raw centipawn loss. The summary auto-triggers after every game ends and is also available via a "Game Summary" button when reviewing past games.
 
 ## User-Facing Behaviour
 
@@ -54,12 +54,12 @@ A chess.com-style post-game summary screen that displays per-player accuracy per
 
 | Addition | Purpose |
 |---|---|
-| `CACHE_VERSION = 2` | Invalidates old 5-type cached results |
+| `CACHE_VERSION = 3` | Invalidates old cached results (bumped for accuracy formula change) |
 | `MATERIAL_VALUES` | Piece values for sacrifice detection |
 | `_winProbability(cp)` | Sigmoid win probability: `1 / (1 + 10^(-cp/400))` |
 | `_countMaterial(fen)` | Parse FEN for piece material totals |
 | `_classifyMove(prevFen, currFen, posIdx, positions)` | Extended to produce 10 classification types |
-| `_calculateAccuracy()` | Updated with all 10 type counters |
+| `_calculateAccuracy()` | Win-probability-based per-move accuracy with all 10 type counters |
 
 ### File: `js/app.js` (wiring)
 
@@ -86,7 +86,7 @@ Complete summary showing player accuracy (65.6% vs 90.6%), classification grid w
 | Setting | Default | Storage |
 |---|---|---|
 | Analysis depth | 18 | Hardcoded in `triggerPostGameSummary()` |
-| Cache version | 2 | `CACHE_VERSION` in `analysis.js` |
+| Cache version | 3 | `CACHE_VERSION` in `analysis.js` |
 | Always-shown types | Best, Good, Inaccuracy, Mistake, Blunder | Hardcoded in `_renderBody()` |
 
 ## Integration
