@@ -16,6 +16,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Combat Animations]] — dramatic capture animations with sprite effects
 
 ## AI System
+- [[Feature: AI Engine Selection]] — per-side engine selection with 4 backends (Stockfish, Fairy-Stockfish, Lozza, Random)
 - [[Feature: AI Opponents]] — Stockfish WASM engine with configurable ELO per side
 - [[Feature: AI vs AI]] — watch two AI opponents play each other
 - [[Feature: Stockfish Version Display]] — dynamic engine name and version from UCI handshake
