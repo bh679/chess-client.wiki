@@ -35,7 +35,7 @@
 - [ ] [[Workflow Redesign]] — redesign agent workflow for idea capture, concurrent execution, and review
 - [ ] [[Roadmap Agent]] — AI agent managing the project roadmap lifecycle
 - [ ] [[Dev Agent]] — AI agent implementing features via Claude Code GitHub Action
-- [ ] [[Blogging Agent]] — AI agent publishing weekly development blog posts
+- [x] [[Blogging Agent]] — AI agent publishing weekly development blog posts
 - [ ] [[Async Roadmap Agent]] — autonomous version monitoring GitHub Issues and wiki edits
 
 ## Tooling & Infrastructure

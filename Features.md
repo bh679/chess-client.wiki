@@ -52,6 +52,9 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Local Storage]] — local-first game persistence with automatic save
 - [[Feature: Server Sync]] — background synchronisation with chess-api server
 
+## Automation
+- [[Feature: Blogging Agent]] — automated weekly development blog posts via GitHub Actions and Anthropic API
+
 ## UI & Settings
 - [[Feature: Captured Pieces]] — captured pieces display with material advantage indicator
 - [[Feature: Settings Panel]] — bottom sheet overlay with Game, Players, and Display sections
