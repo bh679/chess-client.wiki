@@ -13,6 +13,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 ## Game Modes
 - [[Feature: Standard Chess]] — classic chess with standard starting position
 - [[Feature: Chess960]] — Fischer Random Chess with randomized back rank
+- [[Feature: Live Multiplayer]] — real-time online play via WebSocket with room codes, quick match, and server-authoritative game state
 - [[Feature: Combat Animations]] — dramatic capture animations with sprite effects
 
 ## AI System
