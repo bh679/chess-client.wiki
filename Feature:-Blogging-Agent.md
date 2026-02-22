@@ -14,7 +14,7 @@ Automated weekly blog post generation via GitHub Actions. Every Monday, the agen
 - **Repo:** [`bh679/chess-client`](https://github.com/bh679/chess-client)
 - **Schedule:** Every Monday at 9:00 AM UTC
 - **Output:** `blog/posts/YYYY-MM-DD.md`
-- **Data sources:** Chess project board (GraphQL), git log, merged PRs, closed issues
+- **Data sources:** Chess project board (GraphQL), git log (chess-client + chess-api), merged PRs, closed issues
 - **State tracking:** `blog/state.json` — snapshot for weekly diffing
 
 ### 2. All-Projects Blog (cross-project)
@@ -47,7 +47,7 @@ The Chess script reuses the same GraphQL query pattern as `update-scores.sh`.
 
 ### Blog Generation
 
-The workflow calls the Anthropic API directly (`claude-sonnet-4-20250514`) with a prompt that includes:
+The workflow uses [`anthropics/claude-code-action@v1`](https://github.com/anthropics/claude-code-action) with a Claude Max subscription OAuth token. Claude Code receives:
 - The collected data as JSON
 - Previous blog posts for style reference
 - Structured instructions for the blog format
@@ -73,19 +73,19 @@ summary: "..."
 |---------|-------|----------|
 | Chess blog schedule | Monday 9am UTC | `.github/workflows/weekly-blog.yml` |
 | All-projects schedule | Monday 10am UTC | `weekly-blog/.github/workflows/weekly-blog.yml` |
-| AI model | claude-sonnet-4-20250514 | Workflow YAML |
+| AI engine | `claude-code-action@v1` (OAuth) | Workflow YAML |
 | WordPress publishing | Disabled | `vars.WP_ENABLED` (future) |
 
 ### Required Secrets
 
 | Secret | Repos | Purpose |
 |--------|-------|---------|
-| `ANTHROPIC_API_KEY` | chess-client, weekly-blog | Anthropic API access |
+| `CLAUDE_CODE_OAUTH_TOKEN` | chess-client, weekly-blog | Claude Max subscription OAuth token (via `claude setup-token`) |
 | `PROJECT_PAT` | chess-client, weekly-blog | GitHub PAT for project board GraphQL |
 
 ## Integration
 
 - **Project Board** — reads all items and field values via GraphQL API
 - **GitHub Events API** — (all-projects only) reads activity across all bh679 repos
-- **Anthropic API** — generates blog content via Claude Sonnet
+- **Claude Code Action** — generates blog content via Claude Max subscription (OAuth token)
 - **WordPress REST API** — future integration for publishing to WordPress
