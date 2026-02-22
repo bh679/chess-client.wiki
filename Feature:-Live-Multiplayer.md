@@ -52,7 +52,8 @@ Three modal views: menu (quick match / create / join), waiting (room code displa
 
 - `startMultiplayerGame(color, fen, timeControl, opponentName)` — sets up board, timer, and UI for multiplayer
 - `buildMultiplayerGameRecord(result, reason)` — builds game record from chess.js history for post-game analysis
-- `multiplayerActive` flag — prevents `startNewGame()` race condition when joining via URL
+- `multiplayerActive` flag — set `true` immediately when joining (manual code entry, URL `?room=` param, or `game_start` event) to prevent `startNewGame()` from racing and overwriting multiplayer state with local bot settings
+- `mp.onError` handler — resets `multiplayerActive` on pre-game errors (room not found, room full) so the user can start a local game
 - Event handler wiring for all multiplayer events
 
 ### File: `js/board.js` (additions)
