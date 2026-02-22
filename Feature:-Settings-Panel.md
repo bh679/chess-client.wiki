@@ -64,6 +64,22 @@ When settings are open on mobile:
 - The board's `touch-action` changes to `pan-y` so touch scrolling works
 - Settings panel gets `flex-shrink: 0` to maintain its size
 
+## Footer
+
+The settings panel includes a footer bar with links and version info:
+
+- **GitHub** — external link to the repository
+- **Archive** — dropdown menu to navigate between deployed versions
+- **Version number** — current app version in monospace font
+
+All footer items use `--text-muted` (#666) with smooth hover transitions (color brightening + subtle underline on links/button).
+
+## Screenshots
+
+![Settings footer](images/settings-footer.png)
+
+Settings panel footer showing GitHub link, Archive button, and version number.
+
 ## Integration
 
 - **`js/app.js`** — manages panel visibility, handles all settings changes
