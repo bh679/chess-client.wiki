@@ -60,3 +60,5 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Settings Panel]] — bottom sheet overlay with Game, Players, and Display sections
 - [[Feature: Responsive Design]] — mobile, tablet, and desktop layout support
 - [[Feature: Archive Browser]] — navigate to previous deployed versions
+
+- [[Feature: Friendly New Game Button]]
