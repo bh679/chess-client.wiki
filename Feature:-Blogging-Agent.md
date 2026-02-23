@@ -65,20 +65,56 @@ The workflow uses [`anthropics/claude-code-action@v1`](https://github.com/anthro
 - Previous blog posts (from wiki) for style reference
 - Structured instructions for the wiki page format
 
-### Wiki Page Format
+### Blog Writing Guidelines
+
+These guidelines are embedded in both workflow prompts and govern how Claude generates each post.
+
+**Structure:**
+1. Breadcrumb line
+2. H1 title — sharp and descriptive
+3. Link to relevant project(s)
+
+**Headings (H2):**
+- Tell the full story in the headings, as short as possible
+- Short, sharp, to the point
+- Use subheadings (H3) the same way if needed
+
+**For every heading section:**
+- Short paragraph (1-5 sentences) OR concise bullet points — no fluff
+- Include an image every second heading
+- Bullet points show extent of content — can link to feature docs
+- End each section with a relevant call to action
+
+**Paragraphs:** 1-5 sentences only. Short, engaging, no fluff.
+
+**Ending:** Call to action — "Try the latest here" with a link, and identify a target audience to share with.
+
+No YAML frontmatter — wiki pages use breadcrumb navigation instead.
+
+### Wiki Page Template
 
 ```markdown
 [[Home]] · [[Development-Blog]] · Blog: YYYY-MM-DD
 
-# Post Title
+# Sharp Descriptive Title
 
-## Completed This Week
-## Progress
+[Chess](https://brennan.games/chess/) | [GitHub](https://github.com/bh679/chess-client)
+
+## Heading Tells the Full Story
+Short paragraph. 1-5 sentences max.
+
+## Another Section With Image
+![description](image-url)
+- Concise bullet points
+- Link to [[Feature:-Name]] docs
+
 ## Coming Up
-## Stats
-```
+What's next.
 
-No YAML frontmatter — wiki pages use breadcrumb navigation instead.
+---
+**Try the latest:** [brennan.games/chess](https://brennan.games/chess/)
+Share this with [target audience].
+```
 
 ### Wiki Page Naming
 
