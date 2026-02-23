@@ -62,58 +62,29 @@ Workflow run
 
 The workflow uses [`anthropics/claude-code-action@v1`](https://github.com/anthropics/claude-code-action) with a Claude Max subscription OAuth token. A specific Claude Code version (v2.1.18) is installed to avoid an AJV SDK validation bug in newer versions. Claude Code receives:
 - The collected data as JSON
+- Blog writing guidelines from a template file (`blog-post-guidelines.md`)
+- Blog index page template from a template file (`blog-index-template.md`)
 - Previous blog posts (from wiki) for style reference
-- Structured instructions for the wiki page format
 
-### Blog Writing Guidelines
+### Template Files
 
-These guidelines are embedded in both workflow prompts and govern how Claude generates each post.
+Guidelines and templates are stored as separate files in each repo so they can be updated independently of the workflow YAML.
 
-**Structure:**
-1. Breadcrumb line
-2. H1 title — sharp and descriptive
-3. Link to relevant project(s)
+| File | Location | Purpose |
+|------|----------|---------|
+| `blog-post-guidelines.md` | `chess-client/blog/`, `weekly-blog/` | Writing style, structure, headings, formatting rules |
+| `blog-index-template.md` | `chess-client/blog/`, `weekly-blog/` | Development-Blog.md index page format |
 
-**Headings (H2):**
-- Tell the full story in the headings, as short as possible
-- Short, sharp, to the point
-- Use subheadings (H3) the same way if needed
+The workflow prompt instructs Claude to read these files as its first two steps before generating any content.
 
-**For every heading section:**
-- Short paragraph (1-5 sentences) OR concise bullet points — no fluff
-- Include an image every second heading
-- Bullet points show extent of content — can link to feature docs
-- End each section with a relevant call to action
+### Blog Index Format
 
-**Paragraphs:** 1-5 sentences only. Short, engaging, no fluff.
-
-**Ending:** Call to action — "Try the latest here" with a link, and identify a target audience to share with.
-
-No YAML frontmatter — wiki pages use breadcrumb navigation instead.
-
-### Wiki Page Template
+The `Development-Blog.md` index page uses H2 headings with wiki-links:
 
 ```markdown
-[[Home]] · [[Development-Blog]] · Blog: YYYY-MM-DD
-
-# Sharp Descriptive Title
-
-[Chess](https://brennan.games/chess/) | [GitHub](https://github.com/bh679/chess-client)
-
-## Heading Tells the Full Story
-Short paragraph. 1-5 sentences max.
-
-## Another Section With Image
-![description](image-url)
-- Concise bullet points
-- Link to [[Feature:-Name]] docs
-
-## Coming Up
-What's next.
-
----
-**Try the latest:** [brennan.games/chess](https://brennan.games/chess/)
-Share this with [target audience].
+## [[Blog:-YYYY-MM-DD|Blog Post Title]]
+YYYY-MM-DD — Chess
+1-2 sentence abstract describing the key changes.
 ```
 
 ### Wiki Page Naming
