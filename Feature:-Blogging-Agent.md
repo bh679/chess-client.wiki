@@ -81,16 +81,16 @@ The workflow prompt instructs Claude to read these files as its first two steps 
 
 ### Blog Index Format
 
-Index pages use H2 headings with wiki-links (title only, no dates in the link):
+Index pages use H2 headings with standard markdown links (NOT `[[wiki-link]]` syntax, which doesn't work reliably in H2 headings):
 
 ```markdown
-## [[Blog:-Title-Slug|Blog Post Title]]
+## [Blog Post Title](/bh679/chess-project/wiki/Blog:-Title-Slug)
 YYYY-MM-DD — Chess
 1-2 sentence abstract describing the key changes.
 ```
 
-- Chess blog index: `Development-Blog.md` (separate page)
-- Weekly blog index: `Home.md` (the wiki home page IS the index)
+- Chess blog index: `Development-Blog.md` (separate page), links use `/bh679/chess-project/wiki/Blog:-...`
+- Weekly blog index: `Home.md` (the wiki home page IS the index), links use `/bh679/weekly-blog/wiki/Blog:-...`
 
 ### Wiki Page Naming
 
