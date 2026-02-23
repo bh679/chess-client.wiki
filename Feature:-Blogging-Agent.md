@@ -14,23 +14,24 @@ Automated weekly blog post generation via GitHub Actions. Every Monday, the agen
 - **Workflow:** [`bh679/chess-client`](https://github.com/bh679/chess-client) → `.github/workflows/weekly-blog.yml`
 - **Schedule:** Every Monday at 9:00 AM UTC
 - **Publishes to:** [chess-project wiki](https://github.com/bh679/chess-project/wiki/Development-Blog)
-- **Wiki pages:** `Blog:-YYYY-MM-DD.md` (index: `Development-Blog.md`)
+- **Wiki pages:** `Blog:-<Title-Slug>.md` (index: `Development-Blog.md`)
 - **Data sources:** Chess project board (GraphQL), git log (chess-client + chess-api), merged PRs, closed issues
 - **State tracking:** `blog/state.json` in chess-client repo — snapshot for weekly diffing
 
 ### 2. All-Projects Blog (cross-project)
 - **Workflow:** [`bh679/weekly-blog`](https://github.com/bh679/weekly-blog) → `.github/workflows/weekly-blog.yml`
 - **Schedule:** Every Monday at 10:00 AM UTC
-- **Publishes to:** [weekly-blog wiki](https://github.com/bh679/weekly-blog/wiki/Development-Blog)
-- **Wiki pages:** `Blog:-YYYY-MM-DD.md` (index: `Development-Blog.md`)
+- **Publishes to:** [weekly-blog wiki](https://github.com/bh679/weekly-blog/wiki) (Home page is the blog index)
+- **Wiki pages:** `Blog:-<Title-Slug>.md` (index: `Home.md`)
 - **Data sources:** GitHub Events API (all repos), per-repo commits/PRs, Chess project board
 - **State tracking:** `state.json` in weekly-blog repo
 
 ## User-Facing Behaviour
 
 - Blog posts are generated automatically every Monday and published to GitHub wikis
-- Posts are wiki pages with breadcrumb navigation (`[[Home]] · [[Development-Blog]] · Blog: YYYY-MM-DD`)
-- The `Development-Blog` index page is auto-updated with each new post
+- Posts are wiki pages named by title (e.g. `Blog:-User-Accounts-Are-Live.md`)
+- Chess blog: `Development-Blog.md` index is auto-updated with each new post
+- Weekly blog: `Home.md` IS the blog index (no separate Development-Blog page)
 - Both agents support manual triggering via GitHub Actions "Run workflow"
 
 ## Technical Details
@@ -43,9 +44,10 @@ Workflow run
   ├── Clone wiki repo (git clone *.wiki.git)
   ├── Install Claude Code v2.1.18
   └── claude-code-action
+        ├── Read blog-post-guidelines.md + blog-index-template.md
         ├── Read data JSON + existing wiki posts
-        ├── Write new Blog:-YYYY-MM-DD.md to wiki-checkout/
-        ├── Update Development-Blog.md index
+        ├── Write new Blog:-<Title-Slug>.md to wiki-checkout/
+        ├── Update index page (Development-Blog.md or Home.md)
         ├── Update state.json in source repo
         ├── git push wiki-checkout (wiki repo)
         └── git push source repo (state only)
@@ -79,17 +81,20 @@ The workflow prompt instructs Claude to read these files as its first two steps 
 
 ### Blog Index Format
 
-The `Development-Blog.md` index page uses H2 headings with wiki-links:
+Index pages use H2 headings with wiki-links (title only, no dates in the link):
 
 ```markdown
-## [[Blog:-YYYY-MM-DD|Blog Post Title]]
+## [[Blog:-Title-Slug|Blog Post Title]]
 YYYY-MM-DD — Chess
 1-2 sentence abstract describing the key changes.
 ```
 
+- Chess blog index: `Development-Blog.md` (separate page)
+- Weekly blog index: `Home.md` (the wiki home page IS the index)
+
 ### Wiki Page Naming
 
-`Blog:-YYYY-MM-DD.md` → renders as "Blog: YYYY-MM-DD" in the GitHub wiki sidebar. This follows the existing `Feature:-Name.md` convention used in the Chess Wiki.
+`Blog:-<Title-Slug>.md` — blog posts are named by title, not date. The title is converted to a hyphenated slug (e.g. `Blog:-User-Accounts-Are-Live.md`). This follows the `Feature:-Name.md` convention used in the Chess Wiki.
 
 ## Configuration
 
