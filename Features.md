@@ -56,6 +56,9 @@ Comprehensive documentation of all implemented features in the Chess client appl
 ## Automation
 - [[Feature: Blogging Agent]] — automated weekly development blog posts via GitHub Actions and Anthropic API
 
+## User Management
+- [[Feature: User Accounts]] — local auth, user profiles with Glicko-2 ratings, friends, settings sync, and game claiming
+
 ## UI & Settings
 - [[Feature: Captured Pieces]] — captured pieces display with material advantage indicator
 - [[Feature: Settings Panel]] — bottom sheet overlay with Game, Players, and Display sections
