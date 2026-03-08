@@ -17,6 +17,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Live Multiplayer]] — real-time online play via WebSocket with room codes, quick match, and server-authoritative game state
 - [[Feature: Video Call Mode]] — live peer-to-peer video calling during matches using WebRTC
 - [[Feature: Video Board Squares]] — camera feeds displayed as a mosaic across the board (white player on light squares, black player on dark squares)
+- [[Feature: Video Feed Color Tint]] — board-colored tint overlay on video feeds indicating whose turn it is (10% active, 30% waiting)
 - [[Feature: Active Games & Pending Challenges]] — view unfinished games and pending challenges in the Live tab with rejoin and cancel actions
 - [[Feature: Combat Animations]] — dramatic capture animations with sprite effects
 
