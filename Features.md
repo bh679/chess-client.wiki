@@ -72,6 +72,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: New Game Menu]] — multi-step wizard for starting games: opponent selection, time control categories, game settings
 - [[Feature: Responsive Design]] — mobile, tablet, and desktop layout support
 - [[Feature: Safari CSS Fix]] — cross-browser layout compatibility fix for Safari
+- [[Feature: Review Analysis Bug Fix]] — suppress error dialog during multiplayer shared post-game review
 - [[Feature: Archive Browser]] — navigate to previous deployed versions
 
 - [[Feature: Deployment Status Page]] — real-time deployment progress page with step-by-step status, history, and auto-redirect
