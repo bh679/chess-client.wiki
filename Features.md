@@ -16,6 +16,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Chess960]] — Fischer Random Chess with randomized back rank
 - [[Feature: Live Multiplayer]] — real-time online play via WebSocket with room codes, quick match, and server-authoritative game state
 - [[Feature: Video Call Mode]] — live peer-to-peer video calling during matches using WebRTC
+- [[Feature: Active Games & Pending Challenges]] — view unfinished games and pending challenges in the Live tab with rejoin and cancel actions
 - [[Feature: Combat Animations]] — dramatic capture animations with sprite effects
 
 ## AI System
