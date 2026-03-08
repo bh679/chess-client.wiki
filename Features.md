@@ -65,6 +65,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Settings Panel]] — bottom sheet overlay with Game, Players, and Display sections
 - [[Feature: New Game Menu]] — multi-step wizard for starting games: opponent selection, time control categories, game settings
 - [[Feature: Responsive Design]] — mobile, tablet, and desktop layout support
+- [[Feature: Safari CSS Fix]] — cross-browser layout compatibility fix for Safari
 - [[Feature: Archive Browser]] — navigate to previous deployed versions
 
 - [[Feature: Friendly New Game Button]]
