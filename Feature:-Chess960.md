@@ -49,8 +49,28 @@ Chess960 uses the same castling destination squares as standard chess (g1/c1 for
 
 Stored in runtime state (not persisted to localStorage — resets each session).
 
+## Multiplayer Chess960
+
+In multiplayer mode, the Chess960 position is generated **server-side** (in `rooms.js`) and sent to both clients via the `game_start` WebSocket message. This ensures both players see the same randomized layout.
+
+- **Server generates FEN** — `rooms.js: generateChess960FEN()` uses the same algorithm as the client
+- **Both players receive identical FEN** — sent via `game_start` payload with `chess960: true`
+- **Client loads server FEN** — `game.newGame(chess960, fen)` accepts an optional FEN parameter; when provided (multiplayer), it loads the server's FEN directly instead of generating a new one
+- **Rematch** — generates a fresh Chess960 position server-side for each rematch
+
+### Screenshots
+
+![Player 1 (White) - Chess960 multiplayer](images/chess960-mp-fix-p1.png)
+
+Player 1 sees a randomized back rank from white's perspective.
+
+![Player 2 (Black) - Chess960 multiplayer](images/chess960-mp-fix-p2.png)
+
+Player 2 sees the same position from black's perspective (board flipped).
+
 ## Integration
 
-- **`js/game.js`** — `generateChess960()` and `newGame({chess960: true})`
-- **`js/app.js`** — game type toggle, settings checkbox, pre-game label
+- **`js/game.js`** — `_generateChess960FEN()`, `newGame(chess960, fen)` — accepts optional server FEN for multiplayer
+- **`js/app.js`** — game type toggle, settings checkbox, `startMultiplayerGame()` passes chess960 flag and FEN
 - **`js/database.js`** — stores `gameType: 'chess960'` and the starting FEN
+- **`rooms.js`** (server) — `generateChess960FEN()`, creates Chess960 rooms, sends FEN to both players
