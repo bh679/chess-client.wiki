@@ -18,7 +18,9 @@ After a multiplayer game ends, both players automatically enter a shared review 
   - Green arrows for white player's annotations
   - Purple arrows for black player's annotations
 - Engine analysis started by one player is shared with the other (the peer's analysis is suppressed to avoid duplicates)
+- Engine analysis is re-shared when the peer joins review, so cached analysis is never missed
 - Arrow annotations work correctly on both white's and black's flipped board views
+- Toggling an arrow off (drawing it again) correctly removes it from both players' boards
 
 ## Technical Details
 
@@ -30,7 +32,7 @@ Key state variables for shared review:
 - `lastMultiplayerGameRecord` — stores the game record after multiplayer game ends for auto-enter
 
 Key integrations:
-- `mp.onReviewEntered` — auto-calls `enterReplayMode()` for the peer
+- `mp.onReviewEntered` — auto-calls `enterReplayMode()` for the peer; re-shares cached analysis with newly joined peer
 - `mp.onReviewNavigate` — syncs ply position, uses `isRemoteNavigation` flag to prevent echo
 - `mp.onReviewArrow` — adds/removes peer arrows via `ArrowOverlay`
 - `mp.onReviewAnalysis` — applies shared analysis results from peer
@@ -49,7 +51,7 @@ Three-tier SVG rendering stack: engine arrows (bottom) → peer arrows (middle) 
 
 ### File: `js/board.js`
 
-- Arrow callback hooks (`onUserArrowDrawn`, `onUserHighlightToggled`) fire when user draws annotations
+- Arrow callback hooks (`onUserArrowDrawn`, `onUserHighlightToggled`) fire when user draws annotations; `onUserArrowDrawn` now receives an `action` param (`'added'`/`'removed'`) for accurate peer sync
 - `setFlipped()` propagates flip state to ArrowOverlay
 - `_buildGrid()` re-appends the arrow overlay SVG after clearing the container (prevents SVG destruction on board flip)
 
