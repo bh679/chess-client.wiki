@@ -6,13 +6,13 @@
 
 ## Overview
 
-Adds a user-adjustable "Board Tint" slider to the Display settings that controls the opacity of board-colored tint overlays on the video board. The default was increased from 10% to 55% to make the board pattern more visible over webcam feeds.
+Adds a user-adjustable "Board Tint" slider to the Display settings that controls the opacity of board-colored tint overlays on the video board. The default was increased from 10% to 55%, then later to 75%, to make the board pattern more visible over webcam feeds.
 
 ## User-Facing Behaviour
 
 - A "Board Tint" slider appears in Settings → Display, below the art style picker
 - Slider range: 0% (fully transparent) to 100% (fully opaque), in 5% steps
-- Default value: 55%
+- Default value: 75%
 - Dragging the slider updates the tint in real-time during video board sessions
 - The setting persists across sessions via server sync
 
@@ -48,7 +48,7 @@ Slider dragged down to 30%, showing the value label updates in real-time.
 
 | Setting | Default | Storage | Description |
 |---------|---------|---------|-------------|
-| `boardTint` | `55` | `/api/chess/settings` | Tint overlay opacity percentage (0–100) |
+| `boardTint` | `75` | `/api/chess/settings` | Tint overlay opacity percentage (0–100) |
 
 ## Integration
 

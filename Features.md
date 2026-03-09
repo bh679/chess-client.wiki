@@ -37,7 +37,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 
 ## Visual Customisation
 - [[Feature: Art Styles]] — eight piece design themes (Classic, Sovereign, Staunton, Gothic, Kawaii, Pixel, Neo, Fish)
-- [[Feature: Board Tint Opacity]] — adjustable tint overlay opacity for video board mode (0-100%, default 55%)
+- [[Feature: Board Tint Opacity]] — adjustable tint overlay opacity for video board mode (0-100%, default 75%)
 - [[Feature: Move Animations]] — smooth piece movement and last-move highlighting
 
 ## Game History
