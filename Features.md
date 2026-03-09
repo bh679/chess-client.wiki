@@ -19,6 +19,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Video Board Squares]] — camera feeds displayed as a mosaic across the board (white player on light squares, black player on dark squares)
 - [[Feature: Post-Game Shared Review]] — synchronized post-game review with shared navigation, peer annotation arrows, and collaborative analysis
 - [[Feature: Video Feed Color Tint]] — board-colored tint overlay on video feeds indicating whose turn it is (10% active, 30% waiting)
+- [[Feature: Face Tracking Video Centering]] — real-time face detection (MediaPipe) centers and normalizes faces on the board; white offset left, black offset right
 - [[Feature: Hide Video Popup on Board]] — hides the floating video popup when video board mode is active to avoid redundancy
 - [[Feature: Active Games & Pending Challenges]] — view unfinished games and pending challenges in the Live tab with rejoin and cancel actions
 - [[Feature: Combat Animations]] — dramatic capture animations with sprite effects
