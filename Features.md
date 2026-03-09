@@ -22,6 +22,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Face Tracking Video Centering]] — real-time face detection (MediaPipe) centers and normalizes faces on the board; white offset left, black offset right
 - [[Feature: Hide Video Popup on Board]] — hides the floating video popup when video board mode is active to avoid redundancy
 - [[Feature: WebRTC ICE Fix]] — ICE candidate queuing prevents race-condition drops; dynamic TURN server config for NAT traversal
+- [[Feature: Cropped Video Stream]] — face-tracked 480×480 canvas stream transmitted over WebRTC; local-only face tracking; both players see identical output regardless of board size
 - [[Feature: Active Games & Pending Challenges]] — view unfinished games and pending challenges in the Live tab with rejoin and cancel actions
 - [[Feature: Combat Animations]] — dramatic capture animations with sprite effects
 
