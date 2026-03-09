@@ -33,6 +33,7 @@ WebRTC peer connection manager. Wraps `RTCPeerConnection` with media stream hand
 | `handleIceCandidate(candidate)` | Adds ICE candidate for NAT traversal |
 | `toggleAudio()` / `toggleVideo()` | Enable/disable media tracks |
 | `stop()` | Cleanup all streams and connection |
+| `hasIceServers()` | Whether ICE servers have been fetched from server |
 | `static isSupported()` | Feature detection for WebRTC |
 
 ### File: `js/video-ui.js`
@@ -60,6 +61,20 @@ The "Enable Video Call" checkbox appears below Time Control in the Play Online d
 ![Enable Video Call in Play with Friend dialog](images/video-call-mode-friend.png)
 
 The same checkbox in the Play with Friend dialog, available when creating a room.
+
+## Changelog
+
+### v1.33 — Connection Reliability Fix
+
+Fixed intermittent failure where players could see their own camera but not their opponent's video feed.
+
+**Root cause:** Race condition in `startCall()` — when the non-initiator's `fetchIceServers()` HTTP request was in flight, the opponent's `rtc_offer` could arrive via WebSocket. `handleOffer()` would create a working peer connection, but then `startCall()` would overwrite it with a new empty one.
+
+**Fixes applied:**
+- `startCall()` now checks if `handleOffer()` already created a peer connection with `remoteDescription` set, and returns early
+- ICE candidates arriving before any peer connection exists are now queued instead of silently dropped
+- ICE servers are pre-fetched at camera preview confirm time, eliminating the async gap
+- Diagnostic logging added (`[VideoChat]` prefix) for ICE state, connection state, and remote track events
 
 ## Configuration
 
