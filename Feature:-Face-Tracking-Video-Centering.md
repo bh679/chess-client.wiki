@@ -68,9 +68,10 @@ Video board before horizontal offset was applied — both feeds centered.
 |---|---|---|
 | `offsetX` (light/white) | -19 | Horizontal offset percentage (negative = left) |
 | `offsetX` (dark/black) | 19 | Horizontal offset percentage (positive = right) |
-| `TARGET_FACE_FRACTION` | 0.45 | Target face size as fraction of frame |
+| `TARGET_FACE_FRACTION` | 0.4 | Target face size as fraction of frame |
 | `DETECTION_INTERVAL_MS` | 100 | Face detection runs every 100ms (~10 FPS) |
-| `SMOOTHING_FACTOR` | 0.15 | EMA factor for smooth tracking |
+| `SMOOTHING_FACTOR` | 0.08 | EMA factor for position (translate) smoothing |
+| `SCALE_SMOOTHING_FACTOR` | 0.04 | EMA factor for scale (zoom) smoothing — more aggressive to prevent bouncy zoom |
 | `MIN_SCALE` / `MAX_SCALE` | 1.0 / 3.0 | Zoom range limits |
 
 ## Integration
