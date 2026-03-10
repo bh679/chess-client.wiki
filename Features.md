@@ -54,6 +54,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 
 ## Analysis
 - [[Feature: Post-Game Summary]] — chess.com-style summary screen with per-player accuracy and 10 move classification types; auto-triggers after every game
+- [[Feature: Average Move Time]] — per-player average time between moves displayed in the post-game summary
 - [[Feature: Board Analysis]] — Stockfish-powered post-game analysis with move classification, accuracy, and critical moments
 - [[Feature: Arrow Overlays]] — SVG arrow overlays for engine best-move visualization (blue) and user annotations (red)
 - [[Feature: Evaluation Bar]] — vertical evaluation bar showing which side is winning, with live eval during play and full analysis in review
