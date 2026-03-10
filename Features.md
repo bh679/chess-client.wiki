@@ -90,6 +90,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Archive Browser]] — navigate to previous deployed versions
 
 - [[Feature: Deployment Status Page]] — real-time deployment progress page with step-by-step status, history, and auto-redirect
+- [[Feature: Deploy Script Git Reset]] — deploy script uses `git fetch + reset --hard` to prevent failures when production has local modifications
 
 - [[Feature: Friendly New Game Button]]
 - [[Feature: Video Toggle Style]] — Chess960 and Board-Face toggle buttons in new game menu with full multiplayer chess960 support
