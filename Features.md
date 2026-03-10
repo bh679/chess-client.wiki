@@ -85,6 +85,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Safari CSS Fix]] — cross-browser layout compatibility fix for Safari
 - [[Feature: Safari Module Cache Fix]] — bumps browser.js import version to ?v=4, fixing stale Safari module cache that caused empty board and gameBrowser.setMultiplayerClient error
 - [[Feature: Review Analysis Bug Fix]] — suppress error dialog during multiplayer shared post-game review
+- [[Feature: Result Format Standardization]] — standardize game results to chess notation, fixing wrong winner in timeout modal
 - [[Feature: Archive Browser]] — navigate to previous deployed versions
 
 - [[Feature: Deployment Status Page]] — real-time deployment progress page with step-by-step status, history, and auto-redirect
