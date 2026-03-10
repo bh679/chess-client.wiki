@@ -72,6 +72,9 @@ Comprehensive documentation of all implemented features in the Chess client appl
 ## User Management
 - [[Feature: User Accounts]] — local auth, user profiles with Glicko-2 ratings, friends, settings sync, and game claiming
 
+## Observability
+- [[Feature: Game Error Reports]] — client-side diagnostic event collector for debugging WebRTC video, JS errors, and game lifecycle issues in production
+
 ## UI & Settings
 - [[Feature: Captured Pieces]] — captured pieces display with material advantage indicator
 - [[Feature: Settings Panel]] — bottom sheet overlay with Game, Players, and Display sections
