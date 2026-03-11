@@ -39,6 +39,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 
 ## Time Controls
 - [[Feature: Time Controls]] — preset and custom time controls with increment support
+- [[Feature: Custom Time Controls for Friend Games]] — set any minutes+increment when creating a friend game; supports time odds (different time per player) with correct clock assignment after random color flip
 
 ## Player Management
 - [[Feature: Player Configuration]] — editable names, player type toggling, ELO display
