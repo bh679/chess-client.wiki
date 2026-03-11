@@ -97,3 +97,4 @@ Comprehensive documentation of all implemented features in the Chess client appl
 
 - [[Feature: Friendly New Game Button]]
 - [[Feature: Video Toggle Style]] — Chess960 and Board-Face toggle buttons in new game menu with full multiplayer chess960 support
+- [[Feature: Board-Face Default On]] — Board-Face enabled by default when starting online or friend multiplayer games
