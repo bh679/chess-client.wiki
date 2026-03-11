@@ -38,12 +38,22 @@ Added `.pgs-timing` styles using CSS grid (`grid-template-columns: 1fr auto 1fr`
 
 The "Avg Move Time" row appears between the accuracy percentages and the move classification breakdown.
 
+## Bug Fixes (v1.49.0000)
+
+Three bugs fixed in PR #110:
+
+1. **Avg time missing during analysis** — `_renderProgressiveBody` didn't include the timing row. Fixed by adding it between the accuracy row and classification grid (same position as `_renderBody`), so it shows immediately when the summary opens.
+
+2. **"Analyzing game..." text persisted after analysis** — Missing `.pgs-progress-text.hidden { display: none }` CSS rule. The progress bar had its own rule but the text element didn't, so `classList.add('hidden')` had no visual effect. Bug introduced by PR #97 (Progressive Game Summary).
+
+3. **Multiplayer games never showed avg time** — `buildMultiplayerGameRecord` built moves without `timestamp` and omitted `startTime`. Fixed by tracking `multiplayerGameStartTime` and `multiplayerMoveTimes[]` during live games, populated via `startMultiplayerGame()`, `board.onMove`, and `mp.onOpponentMove`.
+
 ## Configuration
 
 No configuration required. The feature activates automatically when move timestamp data is present.
 
 ## Integration
 
-- **post-game-summary.js** — renders the timing row in `_renderBody()`
-- **gameRecord.moves** — reads `timestamp` field from each move (set by `app.js` via `Date.now()`)
-- **gameRecord.startTime** — used as the baseline for the first move's time calculation
+- **post-game-summary.js** — renders the timing row in both `_renderBody()` and `_renderProgressiveBody()`
+- **gameRecord.moves** — reads `timestamp` field from each move (set by `app.js` via `Date.now()` for local games, `multiplayerMoveTimes[]` for online games)
+- **gameRecord.startTime** — used as the baseline for the first move's time calculation (`g.createdAt` for local, `multiplayerGameStartTime` for online)
