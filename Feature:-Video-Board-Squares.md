@@ -26,6 +26,7 @@ During multiplayer video call games, camera feeds are displayed as a mosaic acro
 |-------|--------|---------|
 | `VideoBoard` | `constructor(boardEl)` | Caches board element reference |
 | | `enable(localStream, remoteStream, playerColor)` | Builds the video layer, assigns streams by colour |
+| | `reset(localStream, remoteStream, playerColor)` | Re-initialises for a new game (e.g. rematch with swapped colours) — reuses existing DOM layer |
 | | `updateRemoteStream(stream, playerColor)` | Updates remote feed (arrives after connection) |
 | | `updateLocalStream(stream, playerColor)` | Updates local feed (e.g., camera toggle) |
 | | `disable()` | Removes video layer, restores normal board |
@@ -62,6 +63,17 @@ Pawn on e2 selected with semi-transparent highlight. Legal move dots visible on 
 
 No user-facing configuration. Video board mode activates automatically when a video call is active during a multiplayer game.
 
+## Rematch Behaviour
+
+When a rematch starts, colours swap (white becomes black and vice versa). The `reset()` method handles this cleanly:
+
+1. Stops face tracking and releases the off-screen tracking video
+2. Updates `_playerColor` to the new colour
+3. Reassigns local and remote streams to the correct light/dark video elements
+4. Restarts face tracking — the `onCroppedStreamReady` callback fires again to update the WebRTC track
+
+The server includes `videoEnabled` in the `rematch_start` payload so the client knows whether to call `reset()` (if the board is still active) or re-request the camera (if the WebRTC connection dropped during the inter-game period).
+
 ## Integration
 
 | Module | Interaction |
@@ -69,4 +81,5 @@ No user-facing configuration. Video board mode activates automatically when a vi
 | `video-chat.js` | Provides `onLocalStream` and `onRemoteStream` callbacks that feed into VideoBoard |
 | `video-ui.js` | Floating PiP overlay continues to work alongside board video |
 | `board.js` | No changes — VideoBoard operates on the same DOM container |
-| `app.js` | Wires VideoBoard to video chat lifecycle events |
+| `app.js` | Wires VideoBoard to video chat lifecycle events; calls `reset()` on rematch |
+| `rooms.js` (server) | Sends `videoEnabled` in `rematch_start` so client can re-establish video |
