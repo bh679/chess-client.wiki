@@ -73,6 +73,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 ## Persistence
 - [[Feature: Local Storage]] — local-first game persistence with automatic save
 - [[Feature: Server Sync]] — background synchronisation with chess-api server
+- [[Feature: Multiplayer Move Logging]] — multiplayer games persist all moves to local database for replay, game browser history, and server sync
 
 ## Automation
 - [[Feature: Blogging Agent]] — automated weekly development blog posts via GitHub Actions and Anthropic API
