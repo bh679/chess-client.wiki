@@ -19,6 +19,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Video Board Squares]] — camera feeds displayed as a mosaic across the board (white player on light squares, black player on dark squares)
 - [[Feature: Multiplayer Reconnection]] — auto-reconnect with exponential backoff, heartbeat monitoring, and connection status indicators
 - [[Feature: Reconnect Move Replay Fix]] — fixes "Invalid move" crash on reconnect; board and move strip now restore correctly after reconnection
+- [[Feature: WS Reconnect Game Fix]] — resilient reconnect when server can't find session in room map; client retries joinRoom before giving up
 - [[Feature: Post-Game Shared Review]] — synchronized post-game review with shared navigation, peer annotation arrows, and collaborative analysis
 - [[Feature: Video Feed Color Tint]] — board-colored tint overlay on video feeds indicating whose turn it is (10% active, 30% waiting)
 - [[Feature: Face Tracking Video Centering]] — real-time face detection (MediaPipe) centers and normalizes faces on the board; white offset left, black offset right
