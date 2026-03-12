@@ -104,6 +104,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Lobby Issue Flag]] — ⚑ issue report button in the waiting room (while waiting for opponent) and in the lobby panel (once both players connect)
 - [[Feature: Lobby Diagnostics Report]] — diagnostic events are flushed with the room code immediately on lobby setup; lobby-only sessions appear in the diagnostics dashboard nav even if no game starts
 - [[Feature: Connection and Video Logging]] — 12 new diagnostic events covering WS reconnect attempts, heartbeat timeouts, room-lost errors, camera acquisition/denial, video call lifecycle, and ICE reconnect; critical failures flush immediately
+- [[Feature: Camera and Connection Diagnostics]] — 6 new diagnostic events for cam mode changes, local/remote stream assignments to displays, video errors, opponent reconnect, and local track end; fixes silent `updateLocalStream` failure and king-cam rematch color swap
 
 ## UI & Settings
 - [[Feature: Captured Pieces]] — captured pieces display with material advantage indicator
