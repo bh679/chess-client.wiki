@@ -37,6 +37,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Cropped Video Stream]] — face-tracked 480×480 canvas stream transmitted over WebRTC; local-only face tracking; both players see identical output regardless of board size
 - [[Feature: Video Chat Reliability]] — Chrome-compatible face tracking, race condition fix for remote stream on joiners, face tracking fallback, iOS Safari play() fix
 - [[Feature: WebRTC ICE Race Fix]] — ensures TURN servers are always fetched before RTCPeerConnection is created in handleOffer(); fixes no-opponent-video on mobile/NAT connections
+- [[Feature: Cam Button Lobby Sync]] — cam mode button changes sync between both lobby players in real time; video display and WebRTC track switch correctly on both ends
 - [[Feature: Active Games & Pending Challenges]] — view unfinished games and pending challenges in the Live tab with rejoin and cancel actions
 - [[Feature: Combat Animations]] — dramatic capture animations with sprite effects
 
