@@ -106,6 +106,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Connection and Video Logging]] — 12 new diagnostic events covering WS reconnect attempts, heartbeat timeouts, room-lost errors, camera acquisition/denial, video call lifecycle, and ICE reconnect; critical failures flush immediately
 - [[Feature: Camera and Connection Diagnostics]] — 6 new diagnostic events for cam mode changes, local/remote stream assignments to displays, video errors, opponent reconnect, and local track end; fixes silent `updateLocalStream` failure and king-cam rematch color swap
 - [[Feature: TURN Server Diagnostics]] — records which TURN provider (Cloudflare, Metered, HMAC, STUN-only) is used in `ice_servers_config` diagnostic events; displayed on the diagnostics dashboard
+- [[Feature: Waiting Board Fade]] — board fades to 30% opacity and locks interaction immediately when a room is created, matching the lobby behaviour; clears automatically when a new local game is started
 
 ## UI & Settings
 - [[Feature: Captured Pieces]] — captured pieces display with material advantage indicator
