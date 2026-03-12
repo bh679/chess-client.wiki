@@ -15,6 +15,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Standard Chess]] — classic chess with standard starting position
 - [[Feature: Chess960]] — Fischer Random Chess with randomized back rank
 - [[Feature: Live Multiplayer]] — real-time online play via WebSocket with room codes, quick match, and server-authoritative game state
+- [[Feature: Green Copy Link Button]] — waiting room copy link button styled green for visual prominence
 - [[Feature: Pre-Game Settings Lobby]] — lobby phase for Friends mode where both players negotiate time control, Chess960, and colors before starting; video connects at lobby entry
 - [[Feature: Lobby Redesign]] — inline lobby panel below the board (replaces modal); room code in header; pieces faded to 30% opacity; camera feed on board squares during pre-game; dynamic ready labels
 - [[Feature: Lobby Flash on Board Touch]] — lobby panel pulses with a glowing border ring when the board is tapped during the pre-game lobby, directing attention to the Ready button
