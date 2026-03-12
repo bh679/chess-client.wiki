@@ -115,3 +115,4 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Video Toggle Style]] — Chess960 and Board-Face toggle buttons in new game menu with full multiplayer chess960 support
 - [[Feature: Board-Face Default On]] — Board-Face enabled by default when starting online or friend multiplayer games
 - [[Feature: Waiting Lobby Settings]] — inline lobby panel opens immediately when host creates a Friend game; TC and Variant (Chess960) configurable while waiting for opponent; settings persist when opponent joins
+- [[Feature: Waiting Lobby Share Button]] — room code displayed as a single full-width copy button; clicking copies the share URL; Cancel button removed for a cleaner waiting state
