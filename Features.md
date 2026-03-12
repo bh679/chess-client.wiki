@@ -102,6 +102,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Issue Flag Button]] — soft-red flag icon in multiplayer games; users can report issues with category checkboxes and a description; supports multiple reports per game
 - [[Feature: Lobby Issue Flag]] — ⚑ issue report button in the waiting room (while waiting for opponent) and in the lobby panel (once both players connect)
 - [[Feature: Lobby Diagnostics Report]] — diagnostic events are flushed with the room code immediately on lobby setup; lobby-only sessions appear in the diagnostics dashboard nav even if no game starts
+- [[Feature: Connection and Video Logging]] — 12 new diagnostic events covering WS reconnect attempts, heartbeat timeouts, room-lost errors, camera acquisition/denial, video call lifecycle, and ICE reconnect; critical failures flush immediately
 
 ## UI & Settings
 - [[Feature: Captured Pieces]] — captured pieces display with material advantage indicator
