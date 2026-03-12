@@ -111,6 +111,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 ## UI & Settings
 - [[Feature: Captured Pieces]] — captured pieces display with material advantage indicator
 - [[Feature: Settings Panel]] — bottom sheet overlay with Game, Players, and Display sections
+- [[Feature: Sound Effects]] — piano sound feedback for moves, captures, check, and game events
 - [[Feature: New Game Menu]] — multi-step wizard for starting games: opponent selection, time control categories, game settings
 - [[Feature: Responsive Design]] — mobile, tablet, and desktop layout support
 - [[Feature: Safari CSS Fix]] — cross-browser layout compatibility fix for Safari
