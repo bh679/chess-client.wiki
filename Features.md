@@ -17,6 +17,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Live Multiplayer]] — real-time online play via WebSocket with room codes, quick match, and server-authoritative game state
 - [[Feature: Pre-Game Settings Lobby]] — lobby phase for Friends mode where both players negotiate time control, Chess960, and colors before starting; video connects at lobby entry
 - [[Feature: Lobby Redesign]] — inline lobby panel below the board (replaces modal); room code in header; pieces faded to 30% opacity; camera feed on board squares during pre-game; dynamic ready labels
+- [[Feature: Lobby Flash on Board Touch]] — lobby panel pulses with a glowing border ring when the board is tapped during the pre-game lobby, directing attention to the Ready button
 - [[Feature: Video Call Mode]] — live peer-to-peer video calling during matches using WebRTC
 - [[Feature: Video Board Squares]] — camera feeds displayed as a mosaic across the board (white player on light squares, black player on dark squares)
 - [[Feature: King Cam Mode]] — each player's webcam face appears inside their king piece on the board, framed by a crown portrait SVG with circular face window; cycling button selects Board Face / King Cam / No Cam
