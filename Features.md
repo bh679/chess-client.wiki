@@ -93,6 +93,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 ## Observability
 - [[Feature: Game Error Reports]] — client-side diagnostic event collector for debugging WebRTC video, JS errors, and game lifecycle issues in production
 - [[Feature: Issue Flag Button]] — soft-red flag icon in multiplayer games; users can report issues with category checkboxes and a description; supports multiple reports per game
+- [[Feature: Lobby Issue Flag]] — ⚑ issue report button in the waiting room (while waiting for opponent) and in the lobby panel (once both players connect)
 
 ## UI & Settings
 - [[Feature: Captured Pieces]] — captured pieces display with material advantage indicator
