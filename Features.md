@@ -21,6 +21,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Lobby Board Sync]] — board orientation, chess960 position, and timer display all reflect lobby settings in real time (color swap flips board, TC change shows clock, chess960 toggle resets position)
 - [[Feature: Simplify Friend Modal]] — Play with Friend modal stripped to Create Room + Join only; camera mode moved to lobby panel (Board Face / King Cam / No Cam)
 - [[Feature: Lobby Name Fix]] — board is now flipped to the player's colour on lobby entry, so name changes display at the correct position (opponent's slot at top, own slot at bottom)
+- [[Feature: Lobby Button Redesign]] — lobby setting controls have labels removed, uniform 36px height, full-width layout, and updated text (Chess/Chess960, I am White/I am Black, Board - Face/King - Cam/Split Cam/No-Cam; TC shows full name like "Rapid 5+0")
 - [[Feature: Video Call Mode]] — live peer-to-peer video calling during matches using WebRTC
 - [[Feature: Video Board Squares]] — camera feeds displayed as a mosaic across the board (white player on light squares, black player on dark squares)
 - [[Feature: King Cam Mode]] — each player's webcam face appears inside their king piece on the board, framed by a crown portrait SVG with circular face window; cycling button selects Board Face / King Cam / No Cam
