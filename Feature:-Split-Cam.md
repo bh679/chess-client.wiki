@@ -6,7 +6,7 @@
 
 ## Overview
 
-Split Cam is a camera mode for multiplayer games where the chess board is divided into two vertical halves: white player's live camera feed on the left, black player's live camera feed on the right. Board color tints (`--board-light` for the left, `--board-dark` for the right) fade over each half to indicate whose turn it is, matching the color language used in Board Face mode.
+Split Cam is a camera mode for multiplayer games where the chess board is divided into two vertical halves: white player's live camera feed on the left, black player's live camera feed on the right. The board's checker pattern (both light and dark squares at 0.55 opacity) overlays both camera feeds, keeping the board readable while showing the video beneath.
 
 ## User-Facing Behaviour
 
@@ -37,17 +37,19 @@ Split Cam is a camera mode for multiplayer games where the chess board is divide
 - `.split-cam-layer` — absolute-positioned layer inside `.board`, inserted before all squares
 - `.split-cam-left-mask` / `.split-cam-right-mask` — `overflow:hidden` clips each feed to exactly 50% width
 - `.split-cam-left-feed` / `.split-cam-right-feed` — `object-fit:cover` video fills the half
-- `.split-cam-left-tint` — uses `var(--board-light)` at ~0.55 opacity
-- `.split-cam-right-tint` — uses `var(--board-dark)` at ~0.55 opacity
-- `.board.split-cam-active .square` — transparent background, `z-index:1` so pieces sit above the video
-- `.board.lobby-active .split-cam-left-tint, .board.lobby-active .split-cam-right-tint` — tints suppressed during lobby
+- `.split-cam-left-tint` / `.split-cam-right-tint` — hidden (`display: none`); checker pattern provides the color overlay
+- `.board.split-cam-active .square.light` — `rgba(240, 217, 181, 0.55)` — board-light color at 55% opacity over camera
+- `.board.split-cam-active .square.dark` — `rgba(181, 136, 99, 0.55)` — board-dark color at 55% opacity over camera
+- `.board.split-cam-active .square` — `z-index:1` so pieces sit above the video layer
+- `.board.lobby-active .split-cam-left-tint, .board.lobby-active .split-cam-right-tint` — no-op (tint divs hidden)
 
 ### Integration (`js/app.js`)
 
 - `splitCam` is instantiated alongside `videoBoard` and `kingCam`
-- `applyCamMode('split-cam')` — disables videoBoard/kingCam, enables splitCam, sets tints
+- `applyCamMode('split-cam')` — disables videoBoard/kingCam, calls `board.render()` to clear king-cam pieces, enables splitCam
 - `onGameStart` reconciliation block — if `video_start` fired before cam mode was changed in lobby, detects the mismatch and switches to the correct mode
 - `onVideoStart` — if `activeCamMode === 'split-cam'`, calls `splitCam.enable()`
+- `onLocalStream` — if `splitCam.isActive()`, calls `updateLocalStream()`; if `kingCam.isActive()`, calls `kingCam.updateLocalStream()`
 - `onRemoteStream` — if `splitCam.isActive()`, routes remote stream to `updateRemoteStream()`
 - `onEndCall` / `onVideoEnded` — calls `splitCam.disable()`
 - `updateTurnTint` sites — all call `splitCam.updateTurnTint()` alongside videoBoard
