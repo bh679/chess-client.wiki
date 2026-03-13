@@ -58,6 +58,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Timer Instant End Fix]] — board is immediately disabled when a player's clock reaches 0:00, preventing any extra move after timeout
 - [[Feature: TC Odds You Opponent Labels]] — custom TC modal shows "Your time" / "Opponent's time" instead of "White minutes" / "Black minutes" when opened from the multiplayer lobby
 - [[Feature: Odds Default Time]] — odds mode defaults to 2min (you) vs 5min (opponent) instead of 10/5
+- [[Feature: Odds TC Player-Relative Refactor]] — refactored entire odds time control system from color-based (white/black) to player-relative (creator/opponent) naming; removed swap hack; context-dependent labels per game mode
 
 ## Player Management
 - [[Feature: Player Configuration]] — editable names, player type toggling, ELO display
