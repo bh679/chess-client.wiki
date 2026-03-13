@@ -6,34 +6,37 @@
 
 ## Overview
 
-When the custom time control modal is opened from the multiplayer lobby with "Different time per player" enabled, the per-player time labels now show **"Your time (min):"** and **"Opponent's time (min):"** based on the player's assigned color, instead of always showing "White minutes:" / "Black minutes:".
+When the custom time control modal is opened from the multiplayer lobby with "Different time per player" enabled, the per-player time labels always show **"Your time (min):"** on top and **"Opponent's time (min):"** below — regardless of the player's color or whether a color has been assigned yet.
 
 ## User-Facing Behaviour
 
-- White player opening the custom TC modal in the lobby sees: `Your time (min):` / `Opponent's time (min):`
-- Black player sees: `Opponent's time (min):` / `Your time (min):`
-- On modal close (OK or Cancel), labels reset to `White minutes:` / `Black minutes:` for non-lobby use (single-player, shared device)
+- Labels are stable: "Your time (min):" always on top, "Opponent's time (min):" always below
+- Labels do not change when the player swaps colors in the lobby
+- On modal close (OK or Cancel), labels reset to `White minutes:` / `Black minutes:` for non-lobby use
 
 ## Technical Details
 
 ### File: `js/multiplayer-ui.js`
 
-In the `inlineTcSelect` `change` event listener, when `value === 'custom'`, the player's color is read from `_lobbyState?.color ?? mp.color` and the labels are updated before showing the modal:
+When `value === 'custom'` in the `inlineTcSelect` change handler, labels are set unconditionally (no color check):
 
 ```js
-const playerColor = this._lobbyState?.color ?? this.mp.color;
-if (playerColor === 'w') {
-  whiteLabel.textContent = 'Your time (min):';
-  blackLabel.textContent = "Opponent's time (min):";
-} else if (playerColor === 'b') {
-  whiteLabel.textContent = "Opponent's time (min):";
-  blackLabel.textContent = 'Your time (min):';
-}
+document.getElementById('custom-white-label').textContent = 'Your time (min):';
+document.getElementById('custom-black-label').textContent = "Opponent's time (min):";
 ```
 
-The underlying input IDs (`custom-white-minutes`, `custom-black-minutes`) and TC string format (`wMin/bMin+increment`) are unchanged — only the display labels are updated.
+`applyCustomTc` sends the entered values as-is without color-based reordering, since color may not be defined when the TC is set (e.g. single player in waiting room):
+
+```js
+applyCustomTc(yourMin, opponentMin, increment) {
+  const tcString = yourMin === opponentMin
+    ? `${yourMin}+${increment}`
+    : `${yourMin}/${opponentMin}+${increment}`;
+  ...
+}
+```
 
 ## Integration
 
 - Label reset on close is handled by existing code in `app.js` (`customTimeOk` and `customTimeCancel` handlers)
-- Works in both waiting state (creator) and full lobby state (both players joined), since `mp.color` is set on `room_created`
+- The creator is always assigned as `room.white` on the server, so "Your time" input maps correctly to the white clock by default
