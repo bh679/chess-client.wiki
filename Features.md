@@ -132,3 +132,5 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Waiting Lobby Settings]] — inline lobby panel opens immediately when host creates a Friend game; TC and Variant (Chess960) configurable while waiting for opponent; settings persist when opponent joins
 - [[Feature: Waiting Lobby Share Button]] — room code displayed as a single full-width copy button; clicking copies the share URL; Cancel button removed for a cleaner waiting state
 - [[Feature: Public Lobbies]] — hosts toggle a globe button to make their waiting room discoverable; other players see public rooms in the Play with Friend menu and can join with one click
+- [[Feature: Waiting Room Color Pick]] — host can choose I am White / I am Black / Random Color in the waiting room; board flips live to preview the perspective; color preference is honoured when opponent joins
+- [[Feature: Lobby Player Names]] — board shows "You"/"Opponent" immediately in the waiting room and lobby, matching in-game display; opponent's actual name shown if set via name-change
