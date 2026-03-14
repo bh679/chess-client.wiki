@@ -29,7 +29,8 @@ Adds a red "Exit Current Game" button to the bottom of the new game menu's oppon
 ### File: `js/app.js`
 
 - `newGameMenu.showExitButton()` is called before `newGameMenu.open()` in both active-game paths (multiplayer and local game in progress)
-- `newGameMenu.onExit(() => startNewGame())` — resets the board to the default fresh state
+- `newGameMenu.onExit(...)` — when `multiplayerActive` is true, stops lobby polling, cancels/resigns the room, disconnects WebSocket, and resets multiplayer state before calling `startNewGame()`
+- `mp.onConnected` guard — if the server auto-reconnects us to a room but `multiplayerActive` is false (user intentionally exited), sends `cancel_room` to clean up the orphaned room on the server
 
 ## Screenshots
 
@@ -47,6 +48,8 @@ No configuration or settings. The button appearance is driven purely by the `sho
 
 ## Integration
 
-- **`app.js`** — detects active game state and calls `showExitButton()` before opening the menu
+- **`app.js`** — detects active game state and calls `showExitButton()` before opening the menu; handles full multiplayer cleanup (cancel/resign, disconnect, reset state) when exiting
 - **`new-game-menu.js`** — manages button visibility via `showExitButton()` and `close()`
 - **`startNewGame()`** — called on exit to reset board and game state to initial fresh state
+- **`multiplayer.js`** — `cancelPendingRoom()` sends `cancel_room` to server; `disconnect()` closes WebSocket cleanly
+- **`rooms.js` (chess-api)** — `cancelRoom()` handles both `waiting` and `lobby` status rooms, notifying the opponent before cleanup
