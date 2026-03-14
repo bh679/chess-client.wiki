@@ -6,11 +6,11 @@
 
 ## Overview
 
-Client-side diagnostics dashboard served at `/dashboard`. Displays diagnostic events, WebRTC connection summaries, game navigation, category filters, and issue reports. Replaces the previous server-rendered HTML dashboard that was served under `/api/chess/diagnostics`.
+Client-side diagnostics dashboard served as a static page at `dashboard.html`. Displays diagnostic events, WebRTC connection summaries, game navigation, category filters, and issue reports. Accessible directly without a server route.
 
 ## User-Facing Behaviour
 
-- Navigate to `/dashboard` to view diagnostics for the most recent game
+- Navigate to `dashboard.html` to view diagnostics for the most recent game
 - Use `?gameId=N` or `?roomCode=X` query params to view specific games/rooms
 - Click category filter pills (lifecycle, webrtc, move, error) to show/hide event types
 - Expand individual event rows to see formatted JSON data
@@ -56,11 +56,11 @@ Dashboard showing 8 diagnostic events across lifecycle, webrtc, move, and error 
 
 | Setting | Value | Location |
 |---------|-------|----------|
-| Dashboard URL | `/dashboard` | `chess-api/index.js` route |
+| Dashboard URL | `dashboard.html` | Static file in chess-client |
 | API base | `/api/chess/diagnostics` | `js/dashboard.js` constant |
 
 ## Integration
 
 - **chess-api `routes/diagnostics.js`** — all API endpoints now return JSON (previously the main GET returned HTML)
-- **chess-api `index.js`** — `/dashboard` route serves `dashboard.html` before the SPA catch-all
+- **chess-api `index.js`** — `/dashboard` server route removed; `dashboard.html` served directly as a static file
 - **`js/diagnostics.js`** (client collector) — unchanged, still POSTs events to the same API endpoint
