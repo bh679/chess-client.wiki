@@ -138,3 +138,4 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Lobby Player Names]] — board shows "You"/"Opponent" immediately in the waiting room and lobby, matching in-game display; opponent's actual name shown if set via name-change
 - [[Feature: Resign on New Game]] — clicking New Game during an active multiplayer game prompts to resign; confirms resign, disconnects, and opens the new game menu
 - [[Feature: Extract Replay Controller]] — extracted ~500 lines of replay-mode code from app.js into ReplayController ES6 class module; pure refactor with dependency injection callbacks for analysis integration
+- [[Feature: Extract LiveMoveBar]] — extracted ~320 lines of live move bar and live review logic from app.js into LiveMoveBar ES6 class module; pure refactor with dependency injection and onExitReview/onNeedEval callbacks
