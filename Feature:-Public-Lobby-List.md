@@ -2,7 +2,7 @@
 
 # Feature: Public Lobby List
 
-**Status:** Implemented | **Module:** `js/app.js`, `css/style.css`, `index.html` | **Category:** Multiplayer
+**Status:** Implemented | **Module:** `js/ui-controller.js`, `js/new-game-menu.js` | **Category:** Multiplayer
 
 ## Overview
 
@@ -11,8 +11,8 @@ Surfaces available public multiplayer lobbies directly below the chess board whe
 ## User-Facing Behaviour
 
 - An "Open Games" panel appears below the board when one or more players have created a public lobby and are waiting for an opponent
-- Each row shows the host's name and time control (e.g. "Opponent — 5+0"), with a **Join** button on the right
-- The panel auto-polls every 15 seconds — no manual refresh needed
+- Each row shows the host's name, time control, variant, and camera mode (e.g. `Alice — 5+0 · King·Cam`); camera mode is omitted when the default (Board-Face) is selected
+- The panel auto-polls every 5 seconds — no manual refresh needed; name changes from the host appear within 5 seconds
 - The panel is completely hidden when there are no available public lobbies
 - The panel hides automatically when the local player is in a multiplayer game or pre-game lobby
 - Clicking **Join** enters the pre-game lobby immediately; polling stops
@@ -25,7 +25,7 @@ Surfaces available public multiplayer lobbies directly below the chess board whe
 |--------|---------|
 | `publicLobbiesPanel` | DOM ref to `#public-lobbies-panel` |
 | `publicLobbiesList` | DOM ref to `#public-lobbies-list` |
-| `startPublicLobbyPolling()` | Connects WS if needed, fires immediate fetch, starts 15s interval |
+| `startPublicLobbyPolling()` | Connects WS if needed, fires immediate fetch, starts 5s interval |
 | `stopPublicLobbyPolling()` | Clears interval, hides panel |
 | `fetchPublicLobbies()` | Calls `mp.requestPublicRooms()` via WebSocket |
 | `renderPublicLobbies(rooms)` | Renders lobby rows; hides panel when empty or in-game |
@@ -53,7 +53,7 @@ After clicking Join, the player enters the pre-game lobby with Ready buttons; th
 
 ## Configuration
 
-No user-configurable settings. Poll interval is hardcoded to 15 seconds.
+No user-configurable settings. Poll interval is hardcoded to 5 seconds.
 
 ## Integration
 
