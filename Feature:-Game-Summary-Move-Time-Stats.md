@@ -37,7 +37,7 @@ The timing row in the post-game summary is tappable. Each tap cycles through fiv
 
 ### File: `css/style.css`
 
-`.pgs-timing-tappable` adds `cursor: pointer`, `user-select: none`, and `:active { opacity: 0.6 }`.
+`.pgs-timing-tappable` adds `cursor: pointer`, `user-select: none`, `touch-action: manipulation` (removes the 300ms mobile tap delay), and `:active { opacity: 0.6 }`.
 
 ## Screenshots
 
