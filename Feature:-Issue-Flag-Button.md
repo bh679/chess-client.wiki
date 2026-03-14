@@ -13,7 +13,7 @@ A soft-red flag icon appears next to the "Connected" status in multiplayer games
 - A small flag icon (⚑) appears next to "Connected" status during multiplayer games
 - The button automatically expands to a prominent "Submit Issue" button when connection or JS errors are auto-detected
 - Clicking the flag instantly creates an issue report on the server, then opens a 2-step feedback modal:
-  - **Step 1:** Category checkboxes — Connection issue, Gameplay issue, Something missing, Other (plus Audio/video for camera games)
+  - **Step 1:** Category checkboxes — Audio/video issue, Connection issue, Gameplay issue, Something missing, Other
   - **Step 2:** Free-text description field
 - Both steps have Skip buttons; submitting without categories or a description is allowed
 - After submitting, the button shows a green checkmark (✓) to confirm
