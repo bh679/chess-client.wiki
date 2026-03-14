@@ -18,6 +18,7 @@ Client-side diagnostics dashboard served as a static page at `dashboard.html`. D
 - Color-coded status pills indicate game state (complete, abandoned, connection failed, ongoing)
 - WebRTC summary bar shows TURN config, ICE state, connection state, and video status per session
 - Copy JSON button exports all diagnostic data to clipboard
+- Client and API version numbers are shown in the header (e.g. `client v1.90.0000 · api v1.38.0000`)
 
 ## Technical Details
 
@@ -45,6 +46,8 @@ Standalone HTML page with embedded dark theme CSS. Loads `js/dashboard.js` as an
 |----------|---------|
 | `GET /api/chess/diagnostics` | Main data (events, game, issues) — supports `?gameId`, `?roomCode` |
 | `GET /api/chess/diagnostics/nav` | Recent games list for navigation sidebar |
+| `GET /api/chess/health` | API version number (shown in header) |
+| `GET /package.json` | Client version number (shown in header) |
 
 ## Screenshots
 
