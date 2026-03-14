@@ -141,6 +141,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Waiting Room Color Pick]] — host can choose I am White / I am Black / Random Color in the waiting room; board flips live to preview the perspective; color preference is honoured when opponent joins
 - [[Feature: Lobby Player Names]] — board shows "You"/"Opponent" immediately in the waiting room and lobby, matching in-game display; opponent's actual name shown if set via name-change
 - [[Feature: Resign on New Game]] — clicking New Game during an active multiplayer game prompts to resign; confirms resign, disconnects, and opens the new game menu
+- [[Feature: Exit Current Game]] — after confirming resign/abandon, the new game menu shows a red "Exit Current Game" button; clicking it resets the board to a fresh start state without starting a new game
 - [[Feature: Extract Replay Controller]] — extracted ~500 lines of replay-mode code from app.js into ReplayController ES6 class module; pure refactor with dependency injection callbacks for analysis integration
 - [[Feature: Extract LiveMoveBar]] — extracted ~320 lines of live move bar and live review logic from app.js into LiveMoveBar ES6 class module; pure refactor with dependency injection and onExitReview/onNeedEval callbacks
 - [[Feature: Extract UIController]] — extracted 14 UI functions and 4 state variables from app.js into UIController ES6 class; app.js reduced from 2,690 → 2,246 lines
