@@ -82,7 +82,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Post-Game Summary]] — chess.com-style summary screen with per-player accuracy and 10 move classification types; auto-triggers after every game
 - [[Feature: Multiplayer Game Summary Fix]] — coordinate-based move replay in `buildMultiplayerGameRecord` prevents "Invalid move" crash and blank game summary after multiplayer games
 - [[Feature: Progressive Game Summary]] — counts and accuracy populate live as each move is analyzed, with grey-and-flash animation on change
-- [[Feature: Average Move Time]] — per-player average time between moves displayed in the post-game summary
+- [[Feature: Game Summary Move Time Stats]] — tap the timing row in the post-game summary to cycle through 5 per-player stats: avg, median, longest, shortest, total moves
 - [[Feature: Board Analysis]] — Stockfish-powered post-game analysis with move classification, accuracy, and critical moments
 - [[Feature: Arrow Overlays]] — SVG arrow overlays for engine best-move visualization (blue) and user annotations (red)
 - [[Feature: Evaluation Bar]] — vertical evaluation bar showing which side is winning, with live eval during play and full analysis in review
