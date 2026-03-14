@@ -89,6 +89,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Evaluation Bar]] — vertical evaluation bar showing which side is winning, with live eval during play and full analysis in review
 - [[Feature: Analysis Controller]] — refactored analysis display logic from app.js into dedicated AnalysisController ES6 module with shared constants
 - [[Feature: Settings Controller]] — all settings panel logic extracted from app.js into a dedicated SettingsController ES6 module; ~450 lines removed from app.js
+- [[Feature: Replay UI Below Board]] — consolidated replay/analysis controls into live-move-bar below the board; removed duplicate `#replay-controls` section that appeared above the board
 
 ## Navigation
 - [[Feature: URL Routing]] — hash-based URL routing for shareable game links and browser back/forward navigation
