@@ -20,6 +20,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Lobby Redesign]] — inline lobby panel below the board (replaces modal); room code in header; pieces faded to 30% opacity; camera feed on board squares during pre-game; dynamic ready labels
 - [[Feature: Lobby Flash on Board Touch]] — lobby panel pulses with a glowing border ring when the board is tapped during the pre-game lobby, directing attention to the Ready button
 - [[Feature: Lobby Board Sync]] — board orientation, chess960 position, and timer display all reflect lobby settings in real time (color swap flips board, TC change shows clock, chess960 toggle resets position)
+- [[Feature: Simplify New Game Menu]] — Online button creates a room immediately; Vs Friend renamed to Join A Game (join-only flow); redundant Create Room button removed
 - [[Feature: Simplify Friend Modal]] — Play with Friend modal stripped to Create Room + Join only; camera mode moved to lobby panel (Board Face / King Cam / No Cam)
 - [[Feature: Lobby Name Fix]] — board is now flipped to the player's colour on lobby entry, so name changes display at the correct position (opponent's slot at top, own slot at bottom)
 - [[Feature: Lobby Button Redesign]] — lobby setting controls have labels removed, uniform 36px height, full-width layout, and updated text (Chess/Chess960, I am White/I am Black, Board - Face/King - Cam/Split Cam/No-Cam; TC shows full name like "Rapid 5+0")
