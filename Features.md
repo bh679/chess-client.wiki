@@ -118,6 +118,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Track Ended Reason]] — `local_track_ended` events now include a `reason` field (`user`, `muted`, `visibility`, `ended`) to diagnose camera drops, especially on iOS Safari; also adds a distinct `local_track_muted` event
 - [[Feature: Waiting Board Fade]] — board fades to 30% opacity and locks interaction immediately when a room is created, matching the lobby behaviour; clears automatically when a new local game is started
 - [[Feature: Diagnostics Dashboard]] — client-side diagnostics dashboard at `/dashboard` with dark theme UI; displays session events, WebRTC summaries, game navigation, category filters, and issue reports
+- [[Feature: Video Lobby Fix]] — guards against duplicate WebRTC signaling that caused video/audio to fail in the lobby; server prevents duplicate `video_start` broadcasts, client prevents redundant `startCall()` and rejects stale SDP answers
 
 ## UI & Settings
 - [[Feature: Captured Pieces]] — captured pieces display with material advantage indicator
