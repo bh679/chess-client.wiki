@@ -64,6 +64,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 
 ## Player Management
 - [[Feature: Player Configuration]] — editable names, player type toggling, ELO display
+- [[Feature: Player Name Cache]] — player name cached in localStorage, pre-fills automatically on return
 - [[Feature: Multiplayer Player Bar Fix]] — player name bars reposition to match the flipped board when playing as black; "You" always appears adjacent to your pieces
 - [[Feature: Multiplayer Name Editor]] — click own name to edit display name with real-time broadcast; opponent name and player icons blocked during live games
 
