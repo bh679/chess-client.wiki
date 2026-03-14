@@ -117,6 +117,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: TURN Server Diagnostics]] — records which TURN provider (Cloudflare, Metered, HMAC, STUN-only) is used in `ice_servers_config` diagnostic events; displayed on the diagnostics dashboard
 - [[Feature: Track Ended Reason]] — `local_track_ended` events now include a `reason` field (`user`, `muted`, `visibility`, `ended`) to diagnose camera drops, especially on iOS Safari; also adds a distinct `local_track_muted` event
 - [[Feature: Waiting Board Fade]] — board fades to 30% opacity and locks interaction immediately when a room is created, matching the lobby behaviour; clears automatically when a new local game is started
+- [[Feature: Diagnostics Dashboard]] — client-side diagnostics dashboard at `/dashboard` with dark theme UI; displays session events, WebRTC summaries, game navigation, category filters, and issue reports
 
 ## UI & Settings
 - [[Feature: Captured Pieces]] — captured pieces display with material advantage indicator
