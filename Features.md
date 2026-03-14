@@ -53,6 +53,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: AI Opponents]] — Stockfish WASM engine with configurable ELO per side
 - [[Feature: AI vs AI]] — watch two AI opponents play each other
 - [[Feature: Stockfish Version Display]] — dynamic engine name and version from UCI handshake
+- [[Feature: AI Lobby Names Fix]] — board flips when user plays Black vs AI; engine name shown immediately (before load) so stale multiplayer names never appear; "Start" button replaces "Ready" in AI context
 
 ## Time Controls
 - [[Feature: Time Controls]] — preset and custom time controls with increment support
