@@ -87,6 +87,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Board Analysis]] — Stockfish-powered post-game analysis with move classification, accuracy, and critical moments
 - [[Feature: Arrow Overlays]] — SVG arrow overlays for engine best-move visualization (blue) and user annotations (red)
 - [[Feature: Evaluation Bar]] — vertical evaluation bar showing which side is winning, with live eval during play and full analysis in review
+- [[Feature: Analysis Controller]] — refactored analysis display logic from app.js into dedicated AnalysisController ES6 module with shared constants
 
 ## Navigation
 - [[Feature: URL Routing]] — hash-based URL routing for shareable game links and browser back/forward navigation
