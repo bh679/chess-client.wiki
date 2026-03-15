@@ -6,16 +6,16 @@
 
 ## Overview
 
-When the user is in an online game, lobby, or waiting room, the "New Game" button is replaced by a red "Exit Game" button. Clicking it shows a confirmation dialog and then exits cleanly to a fresh local game — the same outcome as the "Exit Current Game" option inside the New Game menu.
+When the user is in an online game, lobby, waiting room, post-game summary, or shared replay, the "New Game" button is replaced by a red "Exit Game" button. Clicking it shows a confirmation dialog and then exits cleanly to a fresh local game — the same outcome as the "Exit Current Game" option inside the New Game menu.
 
 ## User-Facing Behaviour
 
 - In normal (non-multiplayer) state, the **"New Game"** button (blue) appears in the header as usual
 - As soon as the user enters a waiting room, lobby, or active online game, the button swaps to **"Exit Game"** (red/danger style) in the same position
+- The Exit Game button **stays visible** through the post-game summary and shared replay — it only reverts to New Game when the user explicitly exits
 - Clicking "Exit Game" shows a confirmation: *"Exit the current online game?"*
 - Cancelling the dialog does nothing — the game continues
 - Confirming exits the session: disconnects from the server, stops timers, hides multiplayer UI, and starts a fresh local game
-- When the game ends normally (opponent wins, draw, connection lost), the button automatically reverts to "New Game"
 
 ## Technical Details
 
@@ -28,7 +28,7 @@ When the user is in an online game, lobby, or waiting room, the "New Game" butto
 | `exitGameBtn.addEventListener('click', ...)` | Shows confirmation then calls `hardReset()` |
 | Simplified `newGameBtn` handler | Multiplayer branch removed — now handles local games only |
 
-`setMultiplayerMode(true/false)` is called at all 12 `multiplayerActive` assignment sites: `onRoomCreated`, `onLobbyJoined`, `checkRoomCodeInUrl`, `onFriend` join action, page init with `?room=` URL, `onGameEnd`, post-game `onNewGame`, reconnect failure, `onConnectionLost`, `onError`, and URL join failure.
+`setMultiplayerMode(true/false)` is called at all multiplayer state transitions. Notably, the call that was previously in `onGameEnd` has been moved to `onExitSharedReview` — this ensures the Exit button stays visible through the post-game summary and shared replay, and only reverts to New Game when the user actually leaves.
 
 `hardReset()` (added in PR #177) handles all cleanup: resign/cancel pending room, disconnect, stop video, stop timers, hide multiplayer UI, then call `startNewGame()`.
 
