@@ -48,6 +48,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Active Games & Pending Challenges]] — view unfinished games and pending challenges in the Live tab with rejoin and cancel actions
 - [[Feature: Public Lobby List]] — "Players ready and waiting for a game" panel below the chess board auto-polls every 15s for public lobbies; players can join with one click without the New Game wizard
 - [[Feature: Open Games Listing UI]] — redesigned open games panel: CTA title, larger rounded cards, bigger text, green outlined Join button
+- [[Feature: Public Lobby Default]] — new online games are open to the public by default; globe icon (🌐) in the lobby bar is active when you create a room
 - [[Feature: Combat Animations]] — dramatic capture animations with sprite effects
 
 ## AI System
