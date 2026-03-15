@@ -46,7 +46,8 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Cam Button Lobby Sync]] — cam mode button changes sync between both lobby players in real time; video display and WebRTC track switch correctly on both ends
 - [[Feature: Video Reconnection]] — automatic ICE restart when WebRTC drops mid-game; exponential backoff up to 5 attempts; remote track mute/unmute/ended detection for iOS camera interruptions
 - [[Feature: Active Games & Pending Challenges]] — view unfinished games and pending challenges in the Live tab with rejoin and cancel actions
-- [[Feature: Public Lobby List]] — "Open Games" panel below the chess board auto-polls every 15s for public lobbies; players can join with one click without the New Game wizard
+- [[Feature: Public Lobby List]] — "Players ready and waiting for a game" panel below the chess board auto-polls every 15s for public lobbies; players can join with one click without the New Game wizard
+- [[Feature: Open Games Listing UI]] — redesigned open games panel: CTA title, larger rounded cards, bigger text, green outlined Join button
 - [[Feature: Combat Animations]] — dramatic capture animations with sprite effects
 
 ## AI System
