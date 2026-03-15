@@ -6,22 +6,37 @@
 
 ## Overview
 
-The client now records which TURN server provider is being used in diagnostic events. When fetching ICE servers from the API, the response includes a `turnProvider` field that identifies the active credential mode (Cloudflare, Metered, HMAC, or STUN-only). This is logged in the `ice_servers_config` diagnostic event and displayed on the server's diagnostics dashboard.
+The client records detailed TURN server information in diagnostic events when video is enabled. This covers which TURN provider is active, which specific TURN server URLs are configured, and whether a relay candidate was successfully gathered — confirming the TURN server is reachable.
 
 ## User-Facing Behaviour
 
 - No visible UI change for players
-- Diagnostics dashboard (accessed by developers) now shows the TURN provider name in the WebRTC summary bar (e.g., `TURN off [stun-only]` or `TURN [cloudflare] ✓ (2 relay)`)
+- Diagnostics dashboard (accessed by developers) shows the TURN provider name in the WebRTC summary bar (e.g., `TURN off [stun-only]` or `TURN [cloudflare] ✓ (2 relay)`)
+- `ice_servers_config` event now includes `turnUrls` — the sanitized list of TURN server hostnames
+- `turn_candidate_gathered` event fires when a relay ICE candidate is gathered, confirming TURN reachability
 
 ## Technical Details
 
 ### File: `js/video-chat.js`
 
-`fetchIceServers()` now parses both the new `{ iceServers, turnProvider }` response format and the legacy flat-array format for backward compatibility. The `turnProvider` string is extracted and passed to `diagnostics.iceServersConfig()`.
+`fetchIceServers()` parses both the new `{ iceServers, turnProvider }` response format and the legacy flat-array format. It extracts TURN server URLs, strips embedded credentials (all `turn:user:pass@host` formats), and passes sanitized URLs to `diagnostics.iceServersConfig()`.
+
+The `onicecandidate` handler in `_createPeerConnection()` now detects relay-type candidates and calls `diagnostics.turnCandidateGathered()`.
 
 ### File: `js/diagnostics.js`
 
-`iceServersConfig(count, hasTurn, turnProvider)` now accepts a third parameter and includes it in the `ice_servers_config` event data sent to the server.
+`iceServersConfig(count, hasTurn, turnProvider, turnUrls)` includes sanitized TURN URLs in the `ice_servers_config` event.
+
+`turnCandidateGathered(protocol)` records a `turn_candidate_gathered` event when a relay ICE candidate is gathered.
+
+### Diagnostic Events
+
+| Event | When | Data |
+|-------|------|------|
+| `ice_servers_config` | ICE config fetched | `count`, `hasTurn`, `turnProvider`, `turnUrls[]` |
+| `turn_candidate_gathered` | Relay candidate gathered | `protocol` (udp/tcp) |
+
+**Diagnosing TURN failures:** If `ice_servers_config` shows `hasTurn: true` but no `turn_candidate_gathered` follows, the TURN server is unreachable for that session.
 
 ## Screenshots
 
