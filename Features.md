@@ -146,6 +146,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Resign on New Game]] — clicking New Game during an active multiplayer game prompts to resign; confirms resign, disconnects, and opens the new game menu
 - [[Feature: Exit Current Game]] — after confirming resign/abandon, the new game menu shows a red "Exit Current Game" button; clicking it resets the board to a fresh start state without starting a new game
 - [[Feature: Hard Reset]] — consolidated cleanup that fully resets game state, network, video, and UI when exiting multiplayer; preserves settings and account
+- [[Feature: Exit Game Button]] — New Game button contextually becomes a red "Exit Game" button during online games, lobbies, and waiting rooms; clicking confirms and exits cleanly to a fresh local game
 - [[Feature: Extract Replay Controller]] — extracted ~500 lines of replay-mode code from app.js into ReplayController ES6 class module; pure refactor with dependency injection callbacks for analysis integration
 - [[Feature: Extract LiveMoveBar]] — extracted ~320 lines of live move bar and live review logic from app.js into LiveMoveBar ES6 class module; pure refactor with dependency injection and onExitReview/onNeedEval callbacks
 - [[Feature: Extract UIController]] — extracted 14 UI functions and 4 state variables from app.js into UIController ES6 class; app.js reduced from 2,690 → 2,246 lines
