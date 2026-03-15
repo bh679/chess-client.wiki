@@ -158,3 +158,4 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Game Title/Status in Waiting Room & Lobby]] — header status bar shows "Hosting · 5+0" in the waiting room and "vs Name · 5+0" in the lobby; updates live as settings change; browser tab title mirrors the state
 - [[Feature: Per-Player Connection Status]] — two separate inline connection dots, one next to each player's name; visible in waiting room (host only), lobby, and in-game; non-connected states show text label + colored dot (e.g. `Disconnected ●` in red)
 - [[Feature: Rematch Fix]] — rematch button text resets to "Rematch" on every game-over; each rematch creates a fresh room with a new ID and clean state
+- [[Feature: Open Game Names]] — open game labels show the host's actual name (fallback: "Opponent"); name changes update in real-time; camera mode shown as suffix when active
