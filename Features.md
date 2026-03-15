@@ -153,3 +153,4 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Lobby Performance]] — diff-based lobby list rendering, event-driven dev mode check, idle-aware database sync, and reduced polling overhead
 - [[Feature: Lobby Icon Elo Reset Fix]] — resets player icons to 🌐 and hides elo bars when entering a multiplayer lobby after an AI game; also fixes name swap when switching colours in the lobby
 - [[Feature: Connection Status in Lobby]] — connection status label (Connected, Reconnecting, Opponent disconnected) now appears inside the lobby panel as well as during active games
+- [[Feature: Game Title/Status in Waiting Room & Lobby]] — header status bar shows "Hosting · 5+0" in the waiting room and "vs Name · 5+0" in the lobby; updates live as settings change; browser tab title mirrors the state
