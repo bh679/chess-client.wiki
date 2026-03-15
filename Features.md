@@ -150,3 +150,4 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Extract LiveMoveBar]] — extracted ~320 lines of live move bar and live review logic from app.js into LiveMoveBar ES6 class module; pure refactor with dependency injection and onExitReview/onNeedEval callbacks
 - [[Feature: Extract UIController]] — extracted 14 UI functions and 4 state variables from app.js into UIController ES6 class; app.js reduced from 2,690 → 2,246 lines
 - [[Feature: Lobby Performance]] — diff-based lobby list rendering, event-driven dev mode check, idle-aware database sync, and reduced polling overhead
+- [[Feature: Lobby Icon Elo Reset Fix]] — resets player icons to 🌐 and hides elo bars when entering a multiplayer lobby after an AI game; also fixes name swap when switching colours in the lobby
