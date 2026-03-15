@@ -60,6 +60,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Time Controls]] — preset and custom time controls with increment support
 - [[Feature: Custom Time Controls for Friend Games]] — set any minutes+increment when creating a friend game; supports time odds (different time per player) with correct clock assignment after random color flip
 - [[Feature: Timer Instant End Fix]] — board is immediately disabled when a player's clock reaches 0:00, preventing any extra move after timeout
+- [[Feature: Clock Timeout Fix]] — closes four race conditions where moves could still complete after timeout (drag-drop, in-flight animations, queued premoves, multiplayer 0ms clock window)
 - [[Feature: TC Odds You Opponent Labels]] — custom TC modal shows "Your time" / "Opponent's time" instead of "White minutes" / "Black minutes" when opened from the multiplayer lobby
 - [[Feature: Odds Default Time]] — odds mode defaults to 2min (you) vs 5min (opponent) instead of 10/5
 - [[Feature: Odds TC Player-Relative Refactor]] — refactored entire odds time control system from color-based (white/black) to player-relative (creator/opponent) naming; removed swap hack; context-dependent labels per game mode
