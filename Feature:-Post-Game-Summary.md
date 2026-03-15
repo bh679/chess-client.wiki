@@ -19,6 +19,7 @@ A chess.com-style post-game summary screen that displays per-player accuracy per
 - Three action buttons: **Game Review** (enters replay mode), **New Game** (starts fresh), **Close** (dismisses modal)
 - **"Game Summary" button** appears in the main-board replay controls and full-screen replay viewer after analysis completes
 - Clicking the backdrop closes the modal
+- After closing the summary in a multiplayer game, a **"Summary" button** appears next to the Rematch button — clicking it reopens the same modal without re-running analysis
 
 ## Move Classification Types
 
@@ -45,6 +46,7 @@ A chess.com-style post-game summary screen that displays per-player accuracy per
 | `show(gameRecord, analysisResult)` | Display with pre-computed analysis |
 | `showWithAnalysis(record, engine, serverId, callbacks)` | Run analysis then display |
 | `close()` | Hide the modal |
+| `reopen()` | Re-show the modal without rebuilding DOM (used by multiplayer Summary button) |
 | `isOpen()` | Check if modal is visible |
 | `_buildDOM()` | Create DOM structure (overlay, content, header, progress, body, actions) |
 | `_renderResult(gameRecord)` | Set header text from game result |
@@ -70,6 +72,8 @@ A chess.com-style post-game summary screen that displays per-player accuracy per
 | `triggerPostGameSummary()` | Creates engine, sets callbacks, triggers analysis |
 | Auto-trigger after game-over | Called after checkmate/stalemate/timeout detection |
 | `replaySummaryBtn` | "Game Summary" button in main-board replay controls |
+| `mpSummaryBtn` | "Summary" button in multiplayer rematch controls; calls `postGameSummary.reopen()` |
+| `onClose` callback | Calls `mpUI.showSummaryButton()` to reveal Summary button after modal is dismissed |
 
 ## Screenshots
 
