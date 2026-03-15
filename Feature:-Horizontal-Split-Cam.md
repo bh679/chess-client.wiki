@@ -6,13 +6,13 @@
 
 ## Overview
 
-Adds a "Top / Bottom" camera mode to the cam mode cycle. The top half of the board shows the black player's live video feed; the bottom half shows the white player's. This complements the existing "Side / Side" mode (formerly "Split Cam"), which splits the board left/right. The rename of "Split Cam" → "Side / Side" was also part of this change.
+Adds a "Top / Bottom" camera mode to the cam mode cycle. The local player's camera always appears on the bottom half of the board; the remote player's on the top half. This matches the board orientation where the local player's pieces are always at the bottom. Complements the existing "Side / Side" mode (formerly "Split Cam"), which splits the board left/right.
 
 ## User-Facing Behaviour
 
 - Cam mode cycle: **Board Face → King Cam → Side / Side → Top / Bottom → No-Cam**
 - "Side / Side" — left half = white player, right half = black player (unchanged behaviour, renamed)
-- "Top / Bottom" — top half = black player, bottom half = white player
+- "Top / Bottom" — bottom half = local player, top half = remote player (regardless of color)
 - Board square tints (light/dark semi-transparent overlays) are applied in both split modes
 - Turn tinting highlights whose turn it is in both modes
 - Mode is synced between both lobby players in real time
@@ -25,15 +25,16 @@ New `SplitCamH` class mirroring `SplitCam` with vertical (top/bottom) orientatio
 
 | Method | Purpose |
 |--------|---------|
-| `enable(local, remote, color)` | Attach top/bottom video feeds to the board overlay |
+| `enable(local, remote, color)` | Attach local feed to bottom, remote feed to top |
 | `disable()` | Remove overlay and detach feeds |
-| `updateLocalStream(stream, color)` | Route local camera to the correct half |
-| `updateRemoteStream(stream, color)` | Route remote camera to the correct half |
+| `updateLocalStream(stream, color)` | Route local camera to bottom half |
+| `updateRemoteStream(stream, color)` | Route remote camera to top half |
 | `setTintEnabled(bool)` | Toggle semi-transparent board square overlay |
-| `updateTurnTint(color, activeColor)` | Highlight active player's half |
+| `updateTurnTint(turn, playerColor)` | Highlight active player's half using `playerColor` to determine local vs remote |
 | `isActive()` | Returns true when this mode is active |
 
-- `_topVideo` = black player's feed; `_bottomVideo` = white player's feed
+- `_topVideo` = remote player's feed; `_bottomVideo` = local player's feed
+- Local player is always at bottom regardless of color, matching board orientation
 - Board element gets class `split-cam-h-active` when enabled
 
 ### File: `css/style.css`
