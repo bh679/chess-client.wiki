@@ -112,6 +112,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 ## User Management
 - [[Feature: User Accounts]] — local auth, user profiles with Glicko-2 ratings, friends, settings sync, and game claiming
 - [[Feature: Game History Multi-Select Filter]] — result filter in game history is a multi-select dropdown; abandoned games hidden by default
+- [[Feature: Account Name as Player Name]] — multiplayer name inputs auto-populate with the account's display name when signed in
 
 ## Observability
 - [[Feature: Game Error Reports]] — client-side diagnostic event collector for debugging WebRTC video, JS errors, and game lifecycle issues in production
@@ -130,6 +131,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Captured Pieces]] — captured pieces display with material advantage indicator
 - [[Feature: Settings Panel]] — bottom sheet overlay with Game, Players, and Display sections
 - [[Feature: Sound Effects]] — piano sound feedback for moves, captures, check, and game events
+- [[Feature: Volume Controls]] — separate Game Sounds and Voice volume sliders in settings (0–100%, persists across reloads)
 - [[Feature: New Game Menu]] — multi-step wizard for starting games: opponent selection, time control categories, game settings
 - [[Feature: Responsive Design]] — mobile, tablet, and desktop layout support
 - [[Feature: Safari CSS Fix]] — cross-browser layout compatibility fix for Safari
