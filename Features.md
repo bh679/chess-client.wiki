@@ -75,7 +75,8 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Multiplayer Name Editor]] — click own name to edit display name with real-time broadcast; opponent name and player icons blocked during live games
 
 ## Visual Customisation
-- [[Feature: Art Styles]] — eight piece design themes (Classic, Sovereign, Staunton, Gothic, Kawaii, Pixel, Neo, Fish)
+- [[Feature: Art Styles]] — piece design themes (Classic, Staunton, Gothic, Chessmaster)
+- [[Feature: Chessmaster Art Style]] — SNES Chessmaster pixel art sprites with transparent backgrounds
 - [[Feature: Board Tint Opacity]] — adjustable tint overlay opacity for video board mode (0-100%, default 75%)
 - [[Feature: Move Animations]] — smooth piece movement and last-move highlighting
 
