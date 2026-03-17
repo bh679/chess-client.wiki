@@ -29,6 +29,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: King Cam Mode]] — each player's webcam face appears inside their king piece on the board, framed by a crown portrait SVG with circular face window; cycling button selects Board Face / King Cam / No Cam
 - [[Feature: Split Cam]] — camera mode where the left half of the board shows white player's live feed and the right half shows black player's; board color tints indicate whose turn it is (renamed to "Side / Side")
 - [[Feature: Horizontal Split Cam]] — Top / Bottom cam mode: local player's feed always on bottom half, remote player always on top; complements the existing Side / Side mode
+- [[Feature: Tile Cam]] — each of the 64 board tiles shows its own complete camera feed; white player fills all light squares, black player fills all dark squares (like 32 small monitors per colour)
 - [[Feature: Split-Cam Color Fix]] — fixes camera feeds vanishing in Side by Side / Top-Bottom modes when board is re-oriented due to a color preference change in the lobby
 - [[Feature: Multiplayer Reconnection]] — auto-reconnect with exponential backoff, heartbeat monitoring, and connection status indicators
 - [[Feature: Reconnect Move Replay Fix]] — fixes "Invalid move" crash on reconnect; board and move strip now restore correctly after reconnection
