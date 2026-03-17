@@ -39,7 +39,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 - [[Feature: Post-Game Shared Review]] — synchronized post-game review with shared navigation, peer annotation arrows, and collaborative analysis
 - [[Feature: Video Feed Color Tint]] — board-colored tint overlay on video feeds indicating whose turn it is (10% active, 30% waiting)
 - [[Feature: Face Tracking Video Centering]] — real-time face detection (MediaPipe) centers and normalizes faces on the board; white offset left, black offset right
-- [[Feature: Hide Video Popup on Board]] — hides the floating video popup when video board mode is active to avoid redundancy
+- [[Feature: Remove Video Overlay]] — removed floating video overlay and camera preview modal; video controls (mic, camera, end-call) moved to a "Video Call" section in settings panel, visible only during active calls
 - [[Feature: WebRTC ICE Fix]] — ICE candidate queuing prevents race-condition drops; dynamic TURN server config for NAT traversal
 - [[Feature: Cropped Video Stream]] — face-tracked 480×480 canvas stream transmitted over WebRTC; local-only face tracking; both players see identical output regardless of board size
 - [[Feature: Video Chat Reliability]] — Chrome-compatible face tracking, race condition fix for remote stream on joiners, face tracking fallback, iOS Safari play() fix
