@@ -77,6 +77,7 @@ Comprehensive documentation of all implemented features in the Chess client appl
 ## Visual Customisation
 - [[Feature: Art Styles]] — piece design themes (Classic, Staunton, Gothic, Chessmaster)
 - [[Feature: Chessmaster Art Style]] — SNES Chessmaster pixel art sprites with transparent backgrounds
+- [[Feature: Chessmaster 3D Piece Rendering]] — Chessmaster pieces scaled 2x and depth-sorted for an isometric 3D look
 - [[Feature: Board Tint Opacity]] — adjustable tint overlay opacity for video board mode (0-100%, default 75%)
 - [[Feature: Move Animations]] — smooth piece movement and last-move highlighting
 
